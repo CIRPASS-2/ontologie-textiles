@@ -10,6 +10,7 @@ from rdflib.compare import isomorphic
 from owlrl import DeductiveClosure, RDFS_Semantics, OWLRL_Semantics
 
 from migration import issue26_scope as scope
+from migration import issue27_disjointness as issue27
 
 ROOT = Path(__file__).resolve().parents[1]
 T, D = scope.TXT, scope.DPP
@@ -54,8 +55,8 @@ def test_exact_delta_from_verified_integration_candidate():
     for path in sorted(ROOT.glob('ontology/textile-*.ttl')):
         rel = path.relative_to(ROOT).as_posix()
         old = Graph().parse(data=baseline(rel).decode(), format='turtle')
-        assert isomorphic(Graph().parse(path), scope.expected_graph(old, rel)), rel
-        assert path.read_bytes() == scope.expected_bytes(baseline(rel), rel), rel
+        assert isomorphic(Graph().parse(path), issue27.expected_graph(scope.expected_graph(old, rel), rel)), rel
+        assert path.read_bytes() == issue27.cumulative_bytes(baseline(rel), rel), rel
     assert (ROOT/scope.EXAMPLE).read_bytes() == scope.expected_example(baseline(scope.EXAMPLE))
 
 

@@ -46,3 +46,18 @@ Common is the canonical shared ontology. The Connector document is a separate
 complete compatibility representation, not a Common import shim. Both use the
 existing `txtcon:` namespace and import the approved SI MIREOT. A consumer
 should select the appropriate document and catalogue for its purpose.
+
+## Durability disjointness (Issue #27)
+
+Durability declares ObservedDegradationPhenomenon disjoint with
+ObservedPerformanceParameter, so the commitment applies to both the standalone
+Durability import closure and the complete ontology network. Structure and
+Indicator retain their existing pairwise disjointness lists.
+
+A performance characteristic, a degradation phenomenon, a structural
+characteristic and a failure mode represent distinct modelling categories.
+PillingResistance remains a SurfacePerformanceParameter; Pilling remains an
+ObservedDegradationPhenomenon. Separate aspect individuals may concern the same
+textile product. Inspection and assessment activities, observations, results and
+quantitative values remain separate resources connected through the existing
+Context and Assessment patterns.

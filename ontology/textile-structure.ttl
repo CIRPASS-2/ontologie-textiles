@@ -661,7 +661,7 @@ txtstr:TextileStructureCharacteristic a owl:Class ;
     rdfs:subClassOf dpp:Property ;
     txtcon:evidenceStatus txtcon:reconstructedEvidence ;
     txtcon:modellingNote "Modelled as a subclass of dpp:Property because instances are linked from products through a subproperty of dpp:hasProperty."@en,
-        "Structural characteristics are disjoint from observed performance parameters, degradation phenomena and failure modes. For example, pilling resistance is a structure/resistance characteristic, while pilling is an observed degradation phenomenon."@en,
+        "Structural characteristics are disjoint from observed performance parameters, degradation phenomena and failure modes. For example, fabric mass per unit area is a structural characteristic; pilling resistance is an observed performance parameter, while pilling is an observed degradation phenomenon."@en,
         "Structural superclass introduced to organise the module; not necessarily a verbatim JRC term."@en,
         "This is the top-level class for structural characteristics in the textile structure module. It should not be used for observed durability performance parameters themselves."@en ;
     txtcon:sourceLocator "JRC Annex 13.10.2, Tables 177-182, printed pages 486-495; captions at lines 11873-11907."@en ;

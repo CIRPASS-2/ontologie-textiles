@@ -593,3 +593,27 @@ Core imports Common and the bounded DPP and MAT subsets; it does not import
 these domain modules. Context already reaches Textile Core through its Durability
 and Process imports, so its import declarations remain unchanged. No import
 cycle is introduced.
+
+## Performance characteristics and degradation phenomena (Issue #27)
+
+`txtdur:ObservedDegradationPhenomenon` and
+`txtdur:ObservedPerformanceParameter` are disjoint, including when only
+Durability and its imports are loaded. Keep a `txtdur:Pilling` individual
+separate from a `txtdur:PillingResistance` individual, even when both concern
+the same textile product, as in [example 4](../examples/example-04-durability-v1.1.2.ttl).
+PillingResistance remains a durability performance characteristic, not a
+`txtstr:TextileStructureCharacteristic`. Fabric mass per unit area is an example
+of a structural characteristic. Failure modes remain distinct from these
+categories under the existing network disjointness axioms.
+
+An inspection target does not become a performance parameter merely because it
+is inspected. Use `txtass:resultForAssessedAspect` to relate a measurement or
+test result to a Pilling instance, as in
+[example 12](../examples/example-12-assessed-aspects-v2.1.0-dev.ttl). Keep the
+phenomenon, inspection or assessment activity, observation and result distinct.
+Do not use `txtass:assessesPerformanceParameter`, `txtass:measuresPerformanceParameter`
+or `txtass:criterionForPerformanceParameter` for a degradation phenomenon: their
+ranges infer ObservedPerformanceParameter membership and would conflict with
+its phenomenon type. The existing `txtdur:hasDegradationExpression` can connect
+a performance characteristic to a separate phenomenon instance; the class-level
+`txtdur:typicalDegradationExpression` annotation does not imply shared membership.

@@ -1,5 +1,5 @@
 """Issue 17 care-symbol modelling and compatibility checks."""
-from migration.issue26_scope import expected_bytes
+from migration.issue27_disjointness import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
 from pathlib import Path

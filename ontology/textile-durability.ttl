@@ -190,11 +190,11 @@ txtdur:SeamSlippage a owl:Class ;
 txtdur:SurfaceFailureMode a owl:Class ;
     rdfs:label "Surface failure mode"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Category of failure modes primarily affecting the textile surface. Borderline surface phenomena that are also assessed as performance parameters should remain under ObservedDegradationPhenomenon to preserve the module disjointness pattern."@en ;
+    rdfs:comment "Category of failure modes primarily affecting the textile surface. Surface degradation phenomena used as inspection targets remain under ObservedDegradationPhenomenon and are not thereby observed performance parameters."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-durability> ;
     rdfs:subClassOf txtdur:FailureMode ;
     txtcon:evidenceStatus txtcon:reconstructedEvidence ;
-    txtcon:modellingNote "This class is available for strict failure modes. Pilling and fuzzing/matting are intentionally kept as observed degradation phenomena when they are used as inspection parameters."@en ;
+    txtcon:modellingNote "This class is available for strict failure modes. Pilling and fuzzing/matting remain observed degradation phenomena when inspected or assessed; assessment-target use does not change their classification."@en ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:modellingAbstraction .
 
@@ -598,6 +598,7 @@ txtdur:StructuralFailureMode a owl:Class ;
     txtcon:sourceType txtcon:modellingAbstraction .
 
 txtdur:ObservedDegradationPhenomenon a owl:Class ;
+    owl:disjointWith txtdur:ObservedPerformanceParameter ;
     rdfs:label "Observed degradation phenomenon"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     rdfs:comment "Observable phenomenon indicating physical deterioration of a textile material or product. It is distinct from the performance characteristic used to assess resistance to that deterioration."@en ;
@@ -642,7 +643,7 @@ txtdur:FailureMode a owl:Class ;
     vann:preferredNamespaceUri "https://w3id.org/eudpp/textile-durability#" ;
     rdfs:comment "Assessment methods, measurement results, thresholds and quantitative values are intentionally outside this module and should be represented in the textile assessment module."@en,
         "If durability parameter names or failure-mode names are needed as controlled data values in application profiles, a separate SKOS codelist can be derived from this OWL hierarchy without replacing the OWL classes."@en,
-        "ObservedDegradationPhenomenon is not declared disjoint with ObservedPerformanceParameter, because degradation phenomena such as pilling can also be handled as observed performance parameters in inspection contexts."@en,
+        "ObservedDegradationPhenomenon is disjoint with ObservedPerformanceParameter. A degradation phenomenon may be an inspection or assessment target without being a performance characteristic. Represent the phenomenon and the characteristic used to assess resistance to it as separate individuals, even when they concern the same textile product."@en,
         "The alignment to dpp:Durability entails that textile durability is also a dpp:QualityIndicator and dpp:QuantitativeProperty. This inherited classification denotes a measurable quality characteristic and remains distinct from txtcon:QuantitativeValue."@en,
         "The module covers tactile, functional, structural, visual and surface degradation concepts such as RoughOrStiffFabric, LossOfComfort, ElasticityLoss, FuzzingOrMatting, ColourDepthEvenness and FabricSmoothness."@en,
         "The module keeps Durability and IntrinsicDurability as explicit OWL classes and represents observed performance parameters and failure modes as OWL classes rather than SKOS concepts."@en,
