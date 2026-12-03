@@ -1,5 +1,5 @@
 """Issue 14: distinguish reuse and preparing waste for reuse."""
-from migration.issue27_disjointness import cumulative_bytes as expected_bytes
+from migration.issue28_process_types import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL

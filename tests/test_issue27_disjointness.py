@@ -10,6 +10,7 @@ from rdflib.collection import Collection
 from rdflib.compare import isomorphic
 
 from migration import issue27_disjointness as delta
+from migration import issue28_process_types as issue28
 from migration import phase4_contract as p4
 from scripts.validate_public import catalogue_import_closure
 
@@ -60,8 +61,8 @@ def test_exact_delta_preserves_issue26_and_every_other_canonical_axiom():
     for path in sorted(ROOT.glob('ontology/textile-*.ttl')):
         rel = path.relative_to(ROOT).as_posix()
         old = graph(rel, prior=True)
-        assert isomorphic(graph(rel), delta.expected_graph(old, rel)), rel
-        assert path.read_bytes() == delta.expected_bytes(baseline(rel), rel), rel
+        assert isomorphic(graph(rel), issue28.expected_graph(delta.expected_graph(old, rel), rel)), rel
+        assert path.read_bytes() == issue28.expected_bytes(delta.expected_bytes(baseline(rel), rel), rel), rel
         # All hierarchies, imports and class definitions outside the four
         # approved annotation literals remain protected by the exact delta.
         for predicate in (RDFS.subClassOf, OWL.imports):

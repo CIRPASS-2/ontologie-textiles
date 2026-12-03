@@ -79,7 +79,7 @@ txtrep:TextileRefurbishmentEvent a owl:Class ;
     rdfs:comment "A concrete textile refurbishment occurrence that is both a textile process execution and an instance of the EU DPP RefurbishmentEvent semantics."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-repairability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtrep:RefurbishmentProcess ;
+            owl:someValuesFrom txtrep:RefurbishmentProcess ;
             owl:onProperty txtprc:executesProcessType ],
         dpp:RefurbishmentEvent,
         txtrep:LifeExtensionProductEvent ;
@@ -93,7 +93,7 @@ txtrep:TextileRemanufacturingEvent a owl:Class ;
     rdfs:comment "A concrete textile remanufacturing occurrence that is both a textile process execution and an instance of the EU DPP RemanufacturingEvent semantics."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-repairability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtrep:RemanufacturingProcess ;
+            owl:someValuesFrom txtrep:RemanufacturingProcess ;
             owl:onProperty txtprc:executesProcessType ],
         dpp:RemanufacturingEvent,
         txtrep:LifeExtensionProductEvent ;
@@ -107,7 +107,7 @@ txtrep:TextileRepairEvent a owl:Class ;
     rdfs:comment "A concrete textile repair occurrence that is both a textile process execution and an instance of the EU DPP RepairEvent semantics."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-repairability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtprc:RepairProcess ;
+            owl:someValuesFrom txtprc:RepairProcess ;
             owl:onProperty txtprc:executesProcessType ],
         dpp:RepairEvent,
         txtrep:LifeExtensionProductEvent ;
@@ -121,7 +121,7 @@ txtrep:TextileUpgradingEvent a owl:Class ;
     rdfs:comment "A concrete textile upgrading occurrence that is both a textile process execution and an instance of the EU DPP UpgradingEvent semantics."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-repairability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtrep:UpgradeProcess ;
+            owl:someValuesFrom txtrep:UpgradeProcess ;
             owl:onProperty txtprc:executesProcessType ],
         dpp:UpgradingEvent,
         txtrep:LifeExtensionProductEvent ;

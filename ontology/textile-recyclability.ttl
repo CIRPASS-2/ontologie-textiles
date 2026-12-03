@@ -31,7 +31,7 @@ txtrec:ChemicalRecyclingRoute a owl:Class ;
     rdfs:comment "Recycling route whose principal recycling stage chemically transforms textile inputs to recover polymeric, cellulosic or other material feedstock."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-recyclability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtprc:ChemicalRecyclingProcess ;
+            owl:someValuesFrom txtprc:ChemicalRecyclingProcess ;
             owl:onProperty txtrec:usesRecyclingProcessType ],
         txtrec:RecyclingRoute ;
     txtcon:sourceLocator "JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 13.10.1.14, printed pages 481-482, lines 11685-11730; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546."@en ;
@@ -53,7 +53,7 @@ txtrec:MechanicalRecyclingRoute a owl:Class ;
     rdfs:comment "Recycling route whose principal recycling stage mechanically transforms textile inputs into reusable fibres or materials."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-recyclability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtprc:MechanicalRecyclingProcess ;
+            owl:someValuesFrom txtprc:MechanicalRecyclingProcess ;
             owl:onProperty txtrec:usesRecyclingProcessType ],
         txtrec:RecyclingRoute ;
     txtcon:sourceLocator "JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 13.10.1.14, printed pages 481-482, lines 11685-11730; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546."@en ;
@@ -76,7 +76,7 @@ txtrec:TextileChemicalRecyclingEvent a owl:Class ;
     rdfs:comment "Textile recycling event executing the chemical recycling process type."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-recyclability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtprc:ChemicalRecyclingProcess ;
+            owl:someValuesFrom txtprc:ChemicalRecyclingProcess ;
             owl:onProperty txtprc:executesProcessType ],
         txtrec:TextileRecyclingEvent ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -88,7 +88,7 @@ txtrec:TextileMechanicalRecyclingEvent a owl:Class ;
     rdfs:comment "Textile recycling event executing the mechanical recycling process type."@en ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-recyclability> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:hasValue txtprc:MechanicalRecyclingProcess ;
+            owl:someValuesFrom txtprc:MechanicalRecyclingProcess ;
             owl:onProperty txtprc:executesProcessType ],
         txtrec:TextileRecyclingEvent ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -1610,7 +1610,7 @@ txtrec:usesRecyclingProcessType a owl:ObjectProperty ;
     rdfs:label "uses recycling process type"@en ;
     dcterms:source <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf>,
         <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a recycling route to its principal recycling process type."@en ;
+    rdfs:comment "Relates a recycling route to an individual representing its principal recycling process type, classified by the appropriate recycling process class. Use a process-type individual rather than an OWL process class IRI as the value."@en ;
     rdfs:domain txtrec:RecyclingRoute ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-recyclability> ;
     rdfs:range txtprc:RecyclingProcess ;

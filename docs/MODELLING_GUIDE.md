@@ -617,3 +617,31 @@ ranges infer ObservedPerformanceParameter membership and would conflict with
 its phenomenon type. The existing `txtdur:hasDegradationExpression` can connect
 a performance characteristic to a separate phenomenon instance; the class-level
 `txtdur:typicalDegradationExpression` annotation does not imply shared membership.
+
+## Process-type individuals and existential restrictions (Issue #28)
+
+Use a process class to classify an individual describing a process type, and
+link the concrete execution to that individual. For example:
+
+```turtle
+ex:repair a txtrep:TextileRepairEvent ;
+    txtprc:executesProcessType ex:repairType .
+ex:repairType a txtprc:RepairProcess .
+```
+
+The process class, process-type individual and concrete execution have distinct
+roles. Do not use the process class IRI itself as the individual value.
+[Example 09](../examples/example-09-repairability-v1.1.2.ttl) and
+[example 11](../examples/example-11-textile-recyclability-v1.1.2.ttl) retain their
+explicitly typed process-type individuals. Recycling routes likewise relate to
+individuals typed with the appropriate recycling process class.
+
+The specialised event and mechanical/chemical recycling-route restrictions use
+`owl:someValuesFrom`. Under OWL semantics, each instance must have at least one
+value belonging to the filler class. This does not require an explicit RDF
+assertion, a unique value or automatic creation of a named witness. An OWL RL
+materialiser may leave the witness unrepresented; that absence is not a
+restriction violation. These are subclass conditions, not sufficient definitions
+for classifying an occurrence as a specialised event or a route. They do not
+constrain every additional value to the same filler class. Existing property
+ranges and process execution/product event hierarchies continue to apply.

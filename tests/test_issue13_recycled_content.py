@@ -19,7 +19,7 @@ ROOT = m.ROOT
 
 def test_exact_approved_delta_and_domain():
     old = p4.expected_graphs()['ontology/textile-recyclability.ttl']
-    expected = p4.issue26.expected_graph(p4.issue13_expected_graph(old), 'ontology/textile-recyclability.ttl')
+    expected = p4.issue28.expected_graph(p4.issue26.expected_graph(p4.issue13_expected_graph(old), 'ontology/textile-recyclability.ttl'), 'ontology/textile-recyclability.ttl')
     actual = Graph().parse(ROOT / 'ontology/textile-recyclability.ttl')
     assert isomorphic(actual, expected)
     domains = list(actual.objects(R.hasRecycledContentDeclaration, RDFS.domain))
@@ -100,6 +100,7 @@ def test_cumulative_contract_rejects_unapproved_recyclability_change():
     expected = p4.issue26.expected_graph(
         p4.issue13_expected_graph(p4.expected_graphs()['ontology/textile-recyclability.ttl']),
         'ontology/textile-recyclability.ttl')
+    expected = p4.issue28.expected_graph(expected, 'ontology/textile-recyclability.ttl')
     actual = Graph().parse(ROOT / 'ontology/textile-recyclability.ttl')
     assert isomorphic(actual, expected)
     expected.add((R.preConsumerRecycledContent, RDFS.comment, Literal('unapproved', lang='en')))

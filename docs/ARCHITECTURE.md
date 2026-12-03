@@ -61,3 +61,15 @@ ObservedDegradationPhenomenon. Separate aspect individuals may concern the same
 textile product. Inspection and assessment activities, observations, results and
 quantitative values remain separate resources connected through the existing
 Context and Assessment patterns.
+
+## Process types and executions (Issue #28)
+
+Process classes classify individuals representing process types; a concrete
+process execution is a separate occurrence linked to such an individual by
+`txtprc:executesProcessType`. Recycling routes use `txtrec:usesRecyclingProcessType`
+for their principal process-type individual. The specialised event and route
+classes require an instance of the appropriate process class through
+`owl:someValuesFrom`, rather than a fixed class IRI used as an individual.
+These existential subclass conditions preserve the event and process hierarchies.
+They do not require explicit RDF links, unique values or a materialised named
+witness. OWL RL materialisation alone does not construct an existential witness.

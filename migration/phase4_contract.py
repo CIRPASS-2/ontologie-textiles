@@ -14,6 +14,7 @@ from migration import integration_contract as p1
 from migration import phase3_preflight as p3
 from migration import issue26_scope as issue26
 from migration import issue27_disjointness as issue27
+from migration import issue28_process_types as issue28
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='ce6d4a9b74c0abb70d86e93a3d2cce22f140a0d2'
@@ -172,7 +173,7 @@ def restore_phase3(graph,path):
         target=issue17_expected_graph(issue14_expected_graph(target))
     if path == 'ontology/textile-core.ttl':
         target=issue15_expected_graph(target)
-    target=issue27.expected_graph(issue26.expected_graph(target,path),path)
+    target=issue28.expected_graph(issue27.expected_graph(issue26.expected_graph(target,path),path),path)
     p1.require(isomorphic(graph,target),'Unauthorized Phase 4 graph: '+path)
     return old_graph(path)
 
@@ -290,7 +291,7 @@ def validate():
             g = issue17_expected_graph(issue14_expected_graph(g))
         if path == 'ontology/textile-core.ttl':
             g = issue15_expected_graph(g)
-        g=issue27.expected_graph(issue26.expected_graph(g,path),path)
+        g=issue28.expected_graph(issue27.expected_graph(issue26.expected_graph(g,path),path),path)
         actual=p1.parse_turtle((ROOT/path).read_text(encoding='utf8'),path)
         p1.require(isomorphic(actual,g),'Unauthorized canonical RDF difference (Phase 4): '+path)
     actual_shacl={path.relative_to(ROOT).as_posix()

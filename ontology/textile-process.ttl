@@ -828,7 +828,7 @@ txtprc:concernsProduct a owl:ObjectProperty ;
 txtprc:executesProcessType a owl:ObjectProperty ;
     rdfs:label "executes process type"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a concrete textile process execution to the textile process type that it instantiates."@en ;
+    rdfs:comment "Relates a concrete textile process execution to an individual representing its textile process type, classified by the appropriate textile process class. Use a process-type individual rather than an OWL process class IRI as the value."@en ;
     rdfs:domain txtprc:TextileProcessExecution ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-process> ;
     rdfs:range txtprc:TextileProcess ;
