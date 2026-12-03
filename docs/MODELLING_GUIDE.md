@@ -548,3 +548,48 @@ candidates and the limits of study-scope and technology status, see the
 Care instructions may refer to controlled care-symbol concepts without asserting
 a care execution. See [issue 17](ISSUE17_CARE_SYMBOLS.md) for pilot references,
 source limitations and the future CORE labelling boundary.
+
+## Product scope of assessments, durability and indicators
+
+`txtass:assessesProduct` assesses a `txt:TextileProduct`. The same broad textile
+scope applies to `txtdur:hasDurabilityAspect`,
+`txtdur:hasObservedPerformanceParameter`, `txtdur:hasObservedDegradationPhenomenon`,
+`txtdur:hasFailureMode` and `txtdur:hasExternalDamage`; to `txtind:concernsProduct`, `txtind:isIndicatorOf`
+and its inverse `txtind:hasIndicator`; and to `txtrec:assessesRecyclabilityOf`,
+`txtrec:hasRecyclabilityAspect` and `txtrec:hasRecyclabilityAssessment`.
+Fibres, yarns and fabrics represented as products can use these relations,
+as can apparel. A textile component represented as a product can be assessed
+through the same pattern. Example 17 explicitly declares its textile product.
+
+These domains and ranges infer textile-product membership. They do not validate
+composition or prove that a supplied product meets the TextileProduct definition.
+Do not use these relations to describe a non-textile component, packaging,
+associated product or substance unless it independently qualifies as a textile
+product. Repairability retains its explicit `txt:TextileApparel` scope.
+
+The generic SoC qualification and part relations retain their current scopes:
+a non-textile component can itself be a product with nested parts. Neither a
+part nor a substance becomes a textile product merely by belonging to a textile
+product. The recycled-content declaration union still includes both generic
+products and material constituents. Textile-fibre mass fractions also retain
+their generic product scope, so a reported fraction does not by itself establish
+TextileProduct membership.
+
+`txtdur:hasExternalDamage` links the textile product to its external damage
+characteristic. The characteristic, any observation, the assessment execution
+and its result remain distinct resources; the product-facing link does not
+classify an observation or result as a product.
+
+`txtctx:hasContextObservation` and its inverse `txtctx:observationOf` use a union
+of `txt:TextileProduct` and `txtprc:TextileProcessExecution` for the observed
+subject. Context observations remain information about that subject. The process
+branch is preserved: observing a textile process execution does not classify it
+as a textile product. Membership in the union alone does not choose either
+branch for an otherwise untyped subject.
+
+Assessment, Durability and Indicator each directly import Textile Core to make
+the product hierarchy available when a module is loaded individually. Textile
+Core imports Common and the bounded DPP and MAT subsets; it does not import
+these domain modules. Context already reaches Textile Core through its Durability
+and Process imports, so its import declarations remain unchanged. No import
+cycle is introduced.

@@ -1,4 +1,5 @@
 """Issue 15: bounded CORE reuse and scope clarification regressions."""
+from migration.issue26_scope import expected_bytes
 import subprocess
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, Literal, URIRef
@@ -57,4 +58,4 @@ def test_unrelated_graphs_and_examples_unchanged():
     for directory in ('ontology', 'shacl', 'examples'):
         for path in (ROOT / directory).glob('*.ttl'):
             if path.name in ('textile-core.ttl', 'textile-process.ttl', 'example-20-care-symbols.ttl'): continue
-            assert path.read_bytes() == baseline(path.relative_to(ROOT).as_posix())
+            assert path.read_bytes() == expected_bytes(baseline(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())

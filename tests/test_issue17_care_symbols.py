@@ -1,4 +1,5 @@
 """Issue 17 care-symbol modelling and compatibility checks."""
+from migration.issue26_scope import expected_bytes
 import subprocess
 import pytest
 from pathlib import Path
@@ -77,7 +78,7 @@ def test_dependencies_shapes_and_unrelated_modules_unchanged():
     for directory in ('mireot','dependencies/current-core','ontology'):
         for path in (ROOT/directory).glob('*'):
             if not path.is_file() or path.name=='textile-process.ttl': continue
-            assert path.read_bytes() == base(path.relative_to(ROOT).as_posix())
+            assert path.read_bytes() == expected_bytes(base(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())
     names = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', BASE, '--', 'shacl/'], cwd=ROOT, text=True).splitlines()
     expected = {name: base(name) for name in names if name.endswith('.ttl')}
     actual = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in (ROOT/'shacl').rglob('*.ttl') if path.is_file()}

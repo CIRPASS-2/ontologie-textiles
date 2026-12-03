@@ -1,3 +1,4 @@
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpp: <https://w3id.org/eudpp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -110,7 +111,7 @@ txtass:assessesProduct a owl:ObjectProperty ;
     rdfs:comment "Relates an assessment execution to the product being assessed, including a product that is used as a component of another product."@en ;
     rdfs:domain txtass:AssessmentExecution ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-assessment> ;
-    rdfs:range dpp:Product ;
+    rdfs:range txt:TextileProduct ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:modellingAbstraction .
 
@@ -619,7 +620,8 @@ txtasscs:ThresholdComparisonOperatorScheme a skos:ConceptScheme ;
     vann:preferredNamespaceUri "https://w3id.org/eudpp/textile-assessment#" ;
     rdfs:comment "Quantitative results, quantitative parameter settings and thresholds use txtcon:QuantitativeValue and SI Digital Framework units through the Textile Common pattern; categorical parameter settings use SKOS concepts."@en,
         "The module separates reusable methods and standards, concrete assessment executions, and the results produced by those executions."@en ;
-    owl:imports <https://w3id.org/eudpp/textile-common>,
+    owl:imports <https://w3id.org/eudpp/textile-core>,
+        <https://w3id.org/eudpp/textile-common>,
         <https://w3id.org/eudpp/textile-dpp-mireot>,
         <https://w3id.org/eudpp/textile-durability>,
         <https://w3id.org/eudpp/textile-event-mireot> ;

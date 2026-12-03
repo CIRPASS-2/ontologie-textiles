@@ -1,3 +1,4 @@
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpp: <https://w3id.org/eudpp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -233,7 +234,7 @@ txtdur:hasDurabilityAspect a owl:ObjectProperty ;
     rdfs:label "has durability aspect"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     rdfs:comment "Relates a textile product to a durability aspect relevant to its assessment or declaration."@en ;
-    rdfs:domain dpp:Product ;
+    rdfs:domain txt:TextileProduct ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-durability> ;
     rdfs:range txtdur:Durability ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -242,8 +243,8 @@ txtdur:hasDurabilityAspect a owl:ObjectProperty ;
 txtdur:hasExternalDamage a owl:ObjectProperty ;
     rdfs:label "has external damage"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a textile product or product observation to external damage occurring during use."@en ;
-    rdfs:domain dpp:Product ;
+    rdfs:comment "Relates a textile product to an external damage characteristic occurring during use. A concrete observation, assessment execution and assessment result are represented separately in the textile context and assessment modules."@en ;
+    rdfs:domain txt:TextileProduct ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-durability> ;
     rdfs:range txtdur:ExternalDamage ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -263,7 +264,7 @@ txtdur:hasFailureMode a owl:ObjectProperty ;
     rdfs:label "has failure mode"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     rdfs:comment "Relates a textile product to a failure mode observed, expected or considered relevant for that product."@en ;
-    rdfs:domain dpp:Product ;
+    rdfs:domain txt:TextileProduct ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-durability> ;
     rdfs:range txtdur:FailureMode ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -273,7 +274,7 @@ txtdur:hasObservedDegradationPhenomenon a owl:ObjectProperty ;
     rdfs:label "has observed degradation phenomenon"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     rdfs:comment "Relates a product to a degradation phenomenon observed or considered relevant for that product. A concrete observation, test and result should be represented in the textile assessment module."@en ;
-    rdfs:domain dpp:Product ;
+    rdfs:domain txt:TextileProduct ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-durability> ;
     rdfs:range txtdur:ObservedDegradationPhenomenon ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -283,7 +284,7 @@ txtdur:hasObservedPerformanceParameter a owl:ObjectProperty ;
     rdfs:label "has observed performance parameter"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     rdfs:comment "Relates a textile product to an observed performance parameter relevant to its durability assessment."@en ;
-    rdfs:domain dpp:Product ;
+    rdfs:domain txt:TextileProduct ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-durability> ;
     rdfs:range txtdur:ObservedPerformanceParameter ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
@@ -646,7 +647,8 @@ txtdur:FailureMode a owl:Class ;
         "The module covers tactile, functional, structural, visual and surface degradation concepts such as RoughOrStiffFabric, LossOfComfort, ElasticityLoss, FuzzingOrMatting, ColourDepthEvenness and FabricSmoothness."@en,
         "The module keeps Durability and IntrinsicDurability as explicit OWL classes and represents observed performance parameters and failure modes as OWL classes rather than SKOS concepts."@en,
         "This module represents durability constructs, observed performance parameter types and failure mode types as OWL classes. It intentionally does not introduce SKOS codelists for these concepts in the core ontology."@en ;
-    owl:imports <https://w3id.org/eudpp/textile-common>,
+    owl:imports <https://w3id.org/eudpp/textile-core>,
+        <https://w3id.org/eudpp/textile-common>,
         <https://w3id.org/eudpp/textile-dpp-mireot> ;
     owl:priorVersion <https://w3id.org/eudpp/textile-durability/dev/integration-2026-11.2> ;
     owl:versionIRI <https://w3id.org/eudpp/textile-durability/dev/integration-2026-11.3> ;

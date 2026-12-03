@@ -141,6 +141,8 @@ def cumulative_protected_hashes(original_names, packaged, areas):
             from migration.refresh_publication import check_shacl_guide
             check_shacl_guide((ROOT/name).read_text('utf8'))
         else:
+            from migration.issue26_scope import EXAMPLE, expected_example
+            if name==EXAMPLE:data=expected_example(data)
             assert (ROOT/name).read_bytes()==data, name
     import re
     guide=(ROOT/'examples/README.md').read_text('utf8')

@@ -1,3 +1,4 @@
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpp: <https://w3id.org/eudpp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -210,7 +211,7 @@ txtind:hasIndicator a owl:ObjectProperty ;
     rdfs:label "has indicator"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     rdfs:comment "Relates a product to an indicator that describes or interprets it."@en ;
-    rdfs:domain dpp:Product ;
+    rdfs:domain txt:TextileProduct ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-indicator> ;
     rdfs:range txtind:Indicator ;
     owl:inverseOf txtind:isIndicatorOf ;
@@ -304,7 +305,7 @@ txtind:concernsProduct a owl:ObjectProperty ;
     rdfs:comment "Relates an indicator to the product that it describes or interprets."@en ;
     rdfs:domain txtind:Indicator ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-indicator> ;
-    rdfs:range dpp:Product ;
+    rdfs:range txt:TextileProduct ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:modellingAbstraction .
 
@@ -324,7 +325,7 @@ txtind:isIndicatorOf a owl:ObjectProperty ;
     rdfs:comment "Relates an indicator to the product that it describes or interprets."@en ;
     rdfs:domain txtind:Indicator ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-indicator> ;
-    rdfs:range dpp:Product ;
+    rdfs:range txt:TextileProduct ;
     rdfs:subPropertyOf txtind:concernsProduct ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:modellingAbstraction .
@@ -395,7 +396,8 @@ txtind:Indicator a owl:Class ;
     vann:preferredNamespaceUri "https://w3id.org/eudpp/textile-indicator#" ;
     rdfs:comment "This module does not assert a subclass alignment to dpp:QualityIndicator. CORE dpp:QuantitativeProperty, a superclass of dpp:QualityIndicator, represents a quantitative property or measurand of a product. Textile txtcon:QuantitativeValue represents a structured numerical value with a measurement unit and, optionally, a quantity kind. These roles are distinct; the CORE hierarchy alone does not establish their equivalence or justify an Indicator alignment."@en,
         "This module models interpretive or calculated indicators. It does not treat a raw assessment result, a durability characteristic, a threshold or a quantitative value as an indicator."@en ;
-    owl:imports <https://w3id.org/eudpp/textile-assessment>,
+    owl:imports <https://w3id.org/eudpp/textile-core>,
+        <https://w3id.org/eudpp/textile-assessment>,
         <https://w3id.org/eudpp/textile-common>,
         <https://w3id.org/eudpp/textile-dpp-mireot>,
         <https://w3id.org/eudpp/textile-durability> ;

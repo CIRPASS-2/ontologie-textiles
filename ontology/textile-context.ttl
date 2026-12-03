@@ -1,3 +1,4 @@
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpp: <https://w3id.org/eudpp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -226,7 +227,7 @@ txtctx:frequencyOfUse a skos:Concept,
 txtctx:hasContextObservation a owl:ObjectProperty ;
     rdfs:label "has context observation"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a product or a concrete textile process execution to a context observation applying to it."@en ;
+    rdfs:comment "Relates a textile product or a concrete textile process execution to a context observation applying to it."@en ;
     rdfs:domain _:na28fd3c649554e6cb5a900ff416e8bbdb1 ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-context> ;
     rdfs:range txtctx:TextileContextObservation ;
@@ -313,7 +314,7 @@ txtctx:moistureExposure a skos:Concept,
 txtctx:observationOf a owl:ObjectProperty ;
     rdfs:label "observation of"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a textile context observation to the product or process execution to which it applies."@en ;
+    rdfs:comment "Relates a textile context observation to the textile product or textile process execution to which it applies."@en ;
     rdfs:domain txtctx:TextileContextObservation ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-context> ;
     rdfs:range _:na28fd3c649554e6cb5a900ff416e8bbdb1 ;
@@ -575,7 +576,7 @@ txtctx:ContextFactorScheme a skos:ConceptScheme ;
 _:na28fd3c649554e6cb5a900ff416e8bbdb6 rdf:first txtprc:TextileProcessExecution ;
     rdf:rest () .
 
-_:na28fd3c649554e6cb5a900ff416e8bbdb7 rdf:first dpp:Product ;
+_:na28fd3c649554e6cb5a900ff416e8bbdb7 rdf:first txt:TextileProduct ;
     rdf:rest _:na28fd3c649554e6cb5a900ff416e8bbdb6 .
 
 _:na28fd3c649554e6cb5a900ff416e8bbdb1 a owl:Class ;

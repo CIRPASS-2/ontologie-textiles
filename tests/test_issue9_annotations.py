@@ -166,7 +166,7 @@ def test_core_con_property_boundary_and_local_relationships():
     assert (dpp.concernsProduct, RDFS.range, dpp.Product) in source
     assert not list(runtime.triples((dpp.concernsProduct, None, None)))
     assert (ind.concernsProduct, RDFS.domain, ind.Indicator) in runtime
-    assert (ind.concernsProduct, RDFS.range, dpp.Product) in runtime
+    assert (ind.concernsProduct, RDFS.range, textile.TextileProduct) in runtime
     assert (proc.concernsProduct, RDFS.domain, proc.TextileProcessExecution) in runtime
     assert (proc.concernsProduct, RDFS.range, textile.TextileProduct) in runtime
     assert (ind.isIndicatorOf, RDFS.subPropertyOf, ind.concernsProduct) in runtime

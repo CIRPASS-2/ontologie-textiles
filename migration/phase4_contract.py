@@ -12,6 +12,7 @@ from rdflib.namespace import DCTERMS, SH, XSD
 from rdflib.collection import Collection
 from migration import integration_contract as p1
 from migration import phase3_preflight as p3
+from migration import issue26_scope as issue26
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='ce6d4a9b74c0abb70d86e93a3d2cce22f140a0d2'
@@ -170,6 +171,7 @@ def restore_phase3(graph,path):
         target=issue17_expected_graph(issue14_expected_graph(target))
     if path == 'ontology/textile-core.ttl':
         target=issue15_expected_graph(target)
+    target=issue26.expected_graph(target,path)
     p1.require(isomorphic(graph,target),'Unauthorized Phase 4 graph: '+path)
     return old_graph(path)
 
@@ -287,6 +289,7 @@ def validate():
             g = issue17_expected_graph(issue14_expected_graph(g))
         if path == 'ontology/textile-core.ttl':
             g = issue15_expected_graph(g)
+        g=issue26.expected_graph(g,path)
         actual=p1.parse_turtle((ROOT/path).read_text(encoding='utf8'),path)
         p1.require(isomorphic(actual,g),'Unauthorized canonical RDF difference (Phase 4): '+path)
     actual_shacl={path.relative_to(ROOT).as_posix()
@@ -298,7 +301,9 @@ def validate():
         p1.require((ROOT/path).read_bytes()==blob(BASE,path),
                    'Protected SHACL bytes changed: '+path)
     for path in ISSUE20_RECORDS:
-        p1.require((ROOT/path).is_file() and (ROOT/path).read_bytes()==blob(SOURCE,path),
+        expected_record=blob(SOURCE,path)
+        if path==issue26.EXAMPLE:expected_record=issue26.expected_example(expected_record)
+        p1.require((ROOT/path).is_file() and (ROOT/path).read_bytes()==expected_record,
                    'Approved issue 20 source record changed: '+path)
     actual=p1.parse_turtle((ROOT/SHAPES).read_text(encoding='utf8'),SHAPES)
     p1.require(isomorphic(actual,expected_shapes()),'Unauthorized quantitative SHACL graph')
@@ -354,7 +359,7 @@ def validate():
             p1.require((ROOT/name).read_bytes()==expected_bytes,'Protected file changed: '+name)
     legacy='migration/legacy-soc-attribution.json'
     p1.require((ROOT/legacy).read_bytes()==blob(BASE,legacy),'Protected file changed: '+legacy)
-    for iri,n in [('https://w3id.org/eudpp/textile-assessment',6),('https://w3id.org/eudpp/textile-ontology',20),('https://w3id.org/eudpp/textile-common',2),('https://w3id.org/eudpp/textile-connector',2)]:
+    for iri,n in [('https://w3id.org/eudpp/textile-assessment',8),('https://w3id.org/eudpp/textile-ontology',20),('https://w3id.org/eudpp/textile-common',2),('https://w3id.org/eudpp/textile-connector',2)]:
         p1.require(len(catalogue_import_closure(ROOT/'catalog-v001.xml',iri))==n,'Import closure mismatch: '+iri)
     from migration import phase2b_contract as phase2
     frozen,closure=phase2.check_frozen()

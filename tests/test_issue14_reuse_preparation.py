@@ -1,4 +1,5 @@
 """Issue 14: distinguish reuse and preparing waste for reuse."""
+from migration.issue26_scope import expected_bytes
 import subprocess
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL
@@ -48,7 +49,7 @@ def test_prior_cumulative_graph_can_be_restored():
 
 def test_other_ontologies_and_shapes_are_unchanged():
     for name in ('ontology/textile-recyclability.ttl', 'ontology/textile-repairability.ttl', 'shacl/textile-recyclability-shapes.ttl', 'shacl/textile-quantitative-shapes.ttl'):
-        assert (ROOT / name).read_bytes() == subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT)
+        assert (ROOT / name).read_bytes() == expected_bytes(subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT), name)
     assert (R.TextileWaste, RDFS.subClassOf, T.TextileProduct) in Graph().parse(ROOT / 'ontology/textile-recyclability.ttl')
 
 
