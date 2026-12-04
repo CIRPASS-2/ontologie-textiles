@@ -73,6 +73,20 @@ def test_incomplete_transition_does_not_accept_full_candidate(approved, monkeypa
         contract._validate_phase1_fixture(actual, entries[:1])
 
 
+
+def test_phase1_fixture_rejects_mutated_release_version(approved, monkeypatch):
+    from pathlib import Path
+    baseline, entries, actual = approved
+    original = Path.read_bytes
+    target = contract.ROOT / 'VERSION'
+    def altered(path):
+        data = original(path)
+        return data + b' ' if path == target else data
+    monkeypatch.setattr(Path, 'read_bytes', altered)
+    with pytest.raises(contract.ContractError, match='Protected file changed: VERSION'):
+        contract._validate_phase1_fixture(actual, entries)
+
+
 def test_unmet_precondition_rejected(approved):
     baseline, entries, _ = approved
     bad = replace(entries[0], remove=frozenset({(EX.missing, RDF.type, OWL.Class)}))

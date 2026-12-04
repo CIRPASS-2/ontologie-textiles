@@ -1,4 +1,5 @@
 """Issue 14: distinguish reuse and preparing waste for reuse."""
+from scripts.release_metadata import preserved_bytes
 from migration.issue28_process_types import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
@@ -21,7 +22,11 @@ ROOT = m.ROOT
 
 def test_exact_approved_change_and_class_definitions():
     g = Graph().parse(ROOT / 'ontology/textile-process.ttl')
-    assert isomorphic(g, p4.issue17_expected_graph(p4.issue14_expected_graph(p4.expected_graphs()['ontology/textile-process.ttl'])))
+    from scripts.release_metadata import expected_graph
+    expected = p4.issue17_expected_graph(p4.issue14_expected_graph(p4.expected_graphs()['ontology/textile-process.ttl']))
+    expected = p4.issue28.expected_graph(expected, 'ontology/textile-process.ttl')
+    expected = expected_graph(expected, 'ontology/textile-process.ttl')
+    assert isomorphic(g, expected)
     for t in (P.ReuseProcess, P.PreparingForReuseProcess):
         assert (t, RDF.type, OWL.Class) in g
         assert (t, RDFS.subClassOf, P.EndOfLifeProcess) in g
@@ -49,7 +54,7 @@ def test_prior_cumulative_graph_can_be_restored():
 
 def test_other_ontologies_and_shapes_are_unchanged():
     for name in ('ontology/textile-recyclability.ttl', 'ontology/textile-repairability.ttl', 'shacl/textile-recyclability-shapes.ttl', 'shacl/textile-quantitative-shapes.ttl'):
-        assert (ROOT / name).read_bytes() == expected_bytes(subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT), name)
+        assert (ROOT / name).read_bytes() == preserved_bytes(expected_bytes(subprocess.check_output(['git', 'show', BASE + ':' + name], cwd=ROOT), name), name)
     assert (R.TextileWaste, RDFS.subClassOf, T.TextileProduct) in Graph().parse(ROOT / 'ontology/textile-recyclability.ttl')
 
 

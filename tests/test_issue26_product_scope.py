@@ -1,5 +1,6 @@
 """Issue 26: exact scope delta, module imports and discriminating inference."""
 import subprocess
+from scripts import release_metadata as release
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -57,8 +58,8 @@ def test_exact_delta_from_verified_integration_candidate():
     for path in sorted(ROOT.glob('ontology/textile-*.ttl')):
         rel = path.relative_to(ROOT).as_posix()
         old = Graph().parse(data=baseline(rel).decode(), format='turtle')
-        assert isomorphic(Graph().parse(path), issue28.expected_graph(issue27.expected_graph(scope.expected_graph(old, rel), rel), rel)), rel
-        assert path.read_bytes() == issue28.cumulative_bytes(baseline(rel), rel), rel
+        assert isomorphic(Graph().parse(path), release.expected_graph(issue28.expected_graph(issue27.expected_graph(scope.expected_graph(old, rel), rel), rel), rel)), rel
+        assert path.read_bytes() == release.expected_bytes(issue28.cumulative_bytes(baseline(rel), rel), rel), rel
     assert (ROOT/scope.EXAMPLE).read_bytes() == scope.expected_example(baseline(scope.EXAMPLE))
 
 
@@ -69,7 +70,7 @@ def test_core_external_examples_and_shapes_preserved():
         cwd=ROOT, text=True).splitlines()
     for path in paths:
         if path != scope.EXAMPLE:
-            actual, expected = (ROOT/path).read_bytes(), issue29.expected_bytes(baseline(path), path)
+            actual, expected = (ROOT/path).read_bytes(), release.preserved_bytes(issue29.expected_bytes(baseline(path), path), path)
             if path.startswith('ontology/graphwise-ontology/'):
                 # This preserved reference area uses Git's normal CRLF checkout.
                 actual = actual.replace(b'\r\n', b'\n')

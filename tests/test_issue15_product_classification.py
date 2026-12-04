@@ -1,4 +1,5 @@
 """Issue 15: bounded CORE reuse and scope clarification regressions."""
+from scripts.release_metadata import preserved_bytes
 from migration.issue29_fabric_mass import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
@@ -31,7 +32,9 @@ def test_core_mireot_preserves_complete_authoritative_declaration():
 def test_only_approved_core_comments_changed():
     g = Graph().parse(ROOT / 'ontology/textile-core.ttl')
     old = Graph().parse(data=baseline('ontology/textile-core.ttl').decode('utf8'), format='turtle')
-    assert isomorphic(g, p4.issue15_expected_graph(old))
+    from scripts.release_metadata import expected_graph
+    expected = expected_graph(p4.issue15_expected_graph(old), 'ontology/textile-core.ttl')
+    assert isomorphic(g, expected)
     for term in (T.ReusableTextileAbsorbentHygieneProduct, T.TextileCleaningProduct):
         assert (term, RDFS.subClassOf, T.TextileProduct) in g
         assert 'JRC Textile Preparatory Study scope' in str(g.value(term, RDFS.comment))
@@ -58,4 +61,4 @@ def test_unrelated_graphs_and_examples_unchanged():
     for directory in ('ontology', 'shacl', 'examples'):
         for path in (ROOT / directory).glob('*.ttl'):
             if path.name in ('textile-core.ttl', 'textile-process.ttl', 'example-20-care-symbols.ttl'): continue
-            assert path.read_bytes() == expected_bytes(baseline(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())
+            assert path.read_bytes() == preserved_bytes(expected_bytes(baseline(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())

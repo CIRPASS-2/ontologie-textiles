@@ -1,5 +1,6 @@
 """Issue 27: exact cumulative delta and discriminating OWL RL consequences."""
 from itertools import combinations
+from scripts import release_metadata as release
 from pathlib import Path
 import subprocess
 
@@ -61,8 +62,8 @@ def test_exact_delta_preserves_issue26_and_every_other_canonical_axiom():
     for path in sorted(ROOT.glob('ontology/textile-*.ttl')):
         rel = path.relative_to(ROOT).as_posix()
         old = graph(rel, prior=True)
-        assert isomorphic(graph(rel), issue28.expected_graph(delta.expected_graph(old, rel), rel)), rel
-        assert path.read_bytes() == issue28.expected_bytes(delta.expected_bytes(baseline(rel), rel), rel), rel
+        assert isomorphic(graph(rel), release.expected_graph(issue28.expected_graph(delta.expected_graph(old, rel), rel), rel)), rel
+        assert path.read_bytes() == release.expected_bytes(issue28.expected_bytes(delta.expected_bytes(baseline(rel), rel), rel), rel), rel
         # All hierarchies, imports and class definitions outside the four
         # approved annotation literals remain protected by the exact delta.
         for predicate in (RDFS.subClassOf, OWL.imports):

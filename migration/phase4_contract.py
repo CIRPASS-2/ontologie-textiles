@@ -12,6 +12,7 @@ from rdflib.namespace import DCTERMS, SH, XSD
 from rdflib.collection import Collection
 from migration import integration_contract as p1
 from migration import public_records as records
+from scripts import release_metadata as release
 from migration import phase3_preflight as p3
 from migration import issue26_scope as issue26
 from migration import issue27_disjointness as issue27
@@ -177,6 +178,8 @@ def restore_phase3(graph,path):
     if path == 'ontology/textile-core.ttl':
         target=issue15_expected_graph(target)
     target=issue28.expected_graph(issue27.expected_graph(issue26.expected_graph(target,path),path),path)
+    if (ROOT/'VERSION').read_text('utf8').strip() == release.VERSION:
+        target = release.expected_graph(target, path)
     p1.require(isomorphic(graph,target),'Unauthorized Phase 4 graph: '+path)
     return old_graph(path)
 
@@ -283,8 +286,11 @@ def validate():
     from scripts import generate_common_connector as compat
     from scripts.validate_public import catalogue_import_closure, package_files
     p3.verify_issue16_source();p3.verify_phase2b_commit();phase3_checksums,phase3_closure=verify_phase3_snapshot()
-    p1.require((ROOT/'VERSION').read_bytes()==(VERSION+'\n').encode(),'Package version changed')
-    p1.require((ROOT/'catalog-v001.xml').read_bytes()==expected_catalogue(),'Catalogue transition mismatch')
+    releasing = (ROOT/'VERSION').read_text('utf8').strip() == release.VERSION
+    current_version = release.VERSION if releasing else VERSION
+    p1.require((ROOT/'VERSION').read_bytes()==(current_version+'\n').encode(),'Package version changed')
+    catalogue = release.expected_catalogue(expected_catalogue()) if releasing else expected_catalogue()
+    p1.require((ROOT/'catalog-v001.xml').read_bytes()==catalogue,'Catalogue transition mismatch')
     expected=expected_graphs()
     p1.require({p.relative_to(ROOT).as_posix() for p in (ROOT/'ontology').glob('textile-*.ttl')}==set(expected),'Canonical document inventory changed')
     for path,g in expected.items():
@@ -295,6 +301,8 @@ def validate():
         if path == 'ontology/textile-core.ttl':
             g = issue15_expected_graph(g)
         g=issue28.expected_graph(issue27.expected_graph(issue26.expected_graph(g,path),path),path)
+        if releasing:
+            g = release.expected_graph(g, path)
         actual=p1.parse_turtle((ROOT/path).read_text(encoding='utf8'),path)
         p1.require(isomorphic(actual,g),'Unauthorized canonical RDF difference (Phase 4): '+path)
     actual_shacl={path.relative_to(ROOT).as_posix()
@@ -321,16 +329,19 @@ def validate():
     new_note = b"   elif iri in {'https://w3id.org/eudpp/textile-process#'+name for name in ('CareSymbolConcept','CareSymbolScheme','hasCareSymbol','normalWashMaximum70C','flatDripDrying')}:\n    state='PARTIAL';notes.append('Issue 17 project modelling decision; ISO references are retained in ontology annotations and are not projected as external source evidence.')\n   else: state='PARTIAL';notes.append('Historical modelling or domain-motivation reference remains in the ontology; no independently identified external source relationship is inferred.')"
     p1.require(expected_loader.count(old_note) == 1, 'Issue 17 traceability generator precondition')
     expected_loader = expected_loader.replace(old_note, new_note)
+    if releasing:
+        expected_loader = release.expected_public_loader(expected_loader)
     p1.require((ROOT/public_script).read_bytes()==expected_loader,'Public profile selection changed')
     common=p1.parse_turtle((ROOT/p3.COMMON_PATH).read_text(encoding='utf8'),p3.COMMON_PATH)
     connector=p1.parse_turtle((ROOT/'compat/textile-connector.ttl').read_text(encoding='utf8'),'compat/textile-connector.ttl')
     p1.require((ROOT/'compat/textile-connector.ttl').read_text(encoding='utf8')==compat.render(common),'Connector generation mismatch')
     terms,triples=compat.verify(common,connector)
     prior=URIRef(str(compat.CONNECTOR)+'/dev/'+OLD)
-    p1.require(set(connector.objects(compat.CONNECTOR,OWL.priorVersion))=={prior},'Connector predecessor mismatch')
+    expected_prior = URIRef(str(compat.CONNECTOR)+'/2.0.0') if releasing else prior
+    p1.require(set(connector.objects(compat.CONNECTOR,OWL.priorVersion))=={expected_prior},'Connector predecessor mismatch')
     # Restore the independently authorized .2 header for its existing strict
     # 14-triple verifier; no expectation is obtained from the generator.
-    restored=connector+Graph()
+    restored=(release.restore_graph(connector, 'compat/textile-connector.ttl') if releasing else connector)+Graph()
     subject=compat.CONNECTOR
     for pred,new,old in ((OWL.versionIRI,URIRef(str(subject)+'/dev/'+VERSION),URIRef(str(subject)+'/dev/'+OLD)),
                          (OWL.versionInfo,Literal('Version '+VERSION),Literal('Version '+OLD)),
@@ -369,4 +380,4 @@ def validate():
         p1.require(len(catalogue_import_closure(ROOT/'catalog-v001.xml',iri))==n,'Import closure mismatch: '+iri)
     from migration import phase2b_contract as phase2
     frozen,closure=phase2.check_frozen()
-    return {'version':VERSION,'canonical_graphs':len(expected),'issue9_annotation_added':14,'issue9_annotation_removed':14,'issue12_logical_removed':1,'compatibility_terms':terms,'compatibility_payload_triples':triples,'protected_files':len(names),'frozen_checksums':frozen,'historical_closure':closure,'phase3_checksums':phase3_checksums,'phase3_closure':phase3_closure}
+    return {'version':current_version,'canonical_graphs':len(expected),'issue9_annotation_added':14,'issue9_annotation_removed':14,'issue12_logical_removed':1,'compatibility_terms':terms,'compatibility_payload_triples':triples,'protected_files':len(names),'frozen_checksums':frozen,'historical_closure':closure,'phase3_checksums':phase3_checksums,'phase3_closure':phase3_closure}

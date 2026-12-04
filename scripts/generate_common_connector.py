@@ -15,7 +15,7 @@ COMMON = URIRef('https://w3id.org/eudpp/textile-common')
 CONNECTOR = URIRef('https://w3id.org/eudpp/textile-connector')
 SI = URIRef('https://w3id.org/eudpp/textile-si-mireot')
 NS = Namespace('https://w3id.org/eudpp/textile-connector#')
-VERSION = 'integration-2026-11.3'
+VERSION = '2.1.0'
 OUTPUT = ROOT / 'compat/textile-connector.ttl'
 
 
@@ -41,9 +41,9 @@ def compatibility(common):
         (CONNECTOR, RDF.type, OWL.Ontology),
         (CONNECTOR, RDFS.label, Literal('Textile Connector compatibility ontology', lang='en')),
         (CONNECTOR, RDFS.comment, Literal('Complete compatibility representation of Textile Common using the retained Connector term IRIs.', lang='en')),
-        (CONNECTOR, OWL.versionIRI, URIRef(str(CONNECTOR) + '/dev/' + VERSION)),
+        (CONNECTOR, OWL.versionIRI, URIRef(str(CONNECTOR) + '/' + VERSION)),
         (CONNECTOR, OWL.versionInfo, Literal('Version ' + VERSION)),
-        (CONNECTOR, OWL.priorVersion, URIRef(str(CONNECTOR) + '/dev/integration-2026-11.2')),
+        (CONNECTOR, OWL.priorVersion, URIRef(str(CONNECTOR) + '/2.0.0')),
         (CONNECTOR, OWL.imports, SI),
         (CONNECTOR, DCTERMS.source, COMMON),
     )

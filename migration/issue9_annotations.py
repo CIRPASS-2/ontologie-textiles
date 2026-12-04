@@ -44,7 +44,7 @@ def restore_issue9_graph(graph, relative, already_phase1=False):
     if not already_phase1:
         version = (ROOT/'VERSION').read_text(encoding='utf8').strip()
         try:
-            if version == 'integration-2026-11.3':
+            if version in ('integration-2026-11.3', '2.1.0'):
                 from migration.phase4_contract import restore_phase3
                 graph = restore_phase3(graph, relative)
                 from migration.phase3_preflight import restore_phase2
@@ -79,7 +79,7 @@ def canonical_differences():
         relative = path.relative_to(ROOT).as_posix()
         graph = Graph().parse(path)
         version = (ROOT/'VERSION').read_text(encoding='utf8').strip()
-        if version == 'integration-2026-11.3':
+        if version in ('integration-2026-11.3', '2.1.0'):
             from migration.phase4_contract import restore_phase3
             graph = restore_phase3(graph, relative)
             from migration.phase3_preflight import restore_phase2

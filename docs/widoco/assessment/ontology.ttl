@@ -1,3 +1,4 @@
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpp: <https://w3id.org/eudpp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -110,7 +111,7 @@ txtass:assessesProduct a owl:ObjectProperty ;
     rdfs:comment "Relates an assessment execution to the product being assessed, including a product that is used as a component of another product."@en ;
     rdfs:domain txtass:AssessmentExecution ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-assessment> ;
-    rdfs:range dpp:Product ;
+    rdfs:range txt:TextileProduct ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:modellingAbstraction .
 
@@ -601,7 +602,7 @@ txtasscs:ThresholdComparisonOperatorScheme a skos:ConceptScheme ;
 
 <https://w3id.org/eudpp/textile-assessment> a owl:Ontology ;
     rdfs:label "EU DPP Textile Assessment Ontology"@en ;
-    dcterms:bibliographicCitation "EU DPP Textile Assessment Ontology. Version integration-2026-11.3."@en ;
+    dcterms:bibliographicCitation "EU DPP Textile Assessment Ontology. Version 2.1.0."@en ;
     dcterms:created "2026-03-06"^^xsd:date ;
     dcterms:creator "Elio Hbeich"@en,
         "BOUGACHA Racem"@en,
@@ -612,20 +613,21 @@ txtasscs:ThresholdComparisonOperatorScheme a skos:ConceptScheme ;
     dcterms:description "Ontology module for textile assessment methods, standards, executions, conditions, parameter settings, results, interpretation scales, endpoints and performance thresholds."@en ;
     dcterms:issued "2026-03-06"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-16"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
     dcterms:title "EU DPP Textile Assessment Ontology"@en ;
     vann:preferredNamespacePrefix "txtass" ;
     vann:preferredNamespaceUri "https://w3id.org/eudpp/textile-assessment#" ;
     rdfs:comment "Quantitative results, quantitative parameter settings and thresholds use txtcon:QuantitativeValue and SI Digital Framework units through the Textile Common pattern; categorical parameter settings use SKOS concepts."@en,
         "The module separates reusable methods and standards, concrete assessment executions, and the results produced by those executions."@en ;
-    owl:imports <https://w3id.org/eudpp/textile-common>,
+    owl:imports <https://w3id.org/eudpp/textile-core>,
+        <https://w3id.org/eudpp/textile-common>,
         <https://w3id.org/eudpp/textile-dpp-mireot>,
         <https://w3id.org/eudpp/textile-durability>,
         <https://w3id.org/eudpp/textile-event-mireot> ;
-    owl:priorVersion <https://w3id.org/eudpp/textile-assessment/dev/integration-2026-11.2> ;
-    owl:versionIRI <https://w3id.org/eudpp/textile-assessment/dev/integration-2026-11.3> ;
-    owl:versionInfo "Version integration-2026-11.3" ;
+    owl:priorVersion <https://w3id.org/eudpp/textile-assessment/2.0.0> ;
+    owl:versionIRI <https://w3id.org/eudpp/textile-assessment/2.1.0> ;
+    owl:versionInfo "Version 2.1.0" ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:projectDecision .
 

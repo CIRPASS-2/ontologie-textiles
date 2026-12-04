@@ -1,4 +1,5 @@
 """Issue 28: exact restriction delta and bounded OWL RL entailment controls."""
+from scripts import release_metadata as release
 from pathlib import Path
 import subprocess
 
@@ -40,17 +41,17 @@ def test_exact_delta_preserves_all_other_canonical_axioms_and_earlier_correction
     for path in sorted(ROOT.glob('ontology/textile-*.ttl')):
         rel = path.relative_to(ROOT).as_posix()
         old = Graph().parse(data=baseline(rel).decode(), format='turtle')
-        assert isomorphic(Graph().parse(path), delta.expected_graph(old, rel)), rel
-        assert path.read_bytes() == delta.expected_bytes(baseline(rel), rel), rel
+        assert isomorphic(Graph().parse(path), release.expected_graph(delta.expected_graph(old, rel), rel)), rel
+        assert path.read_bytes() == release.expected_bytes(delta.expected_bytes(baseline(rel), rel), rel), rel
     # Keep the independent earlier authorizations and strict WIDOCO assertions.
     for path in ['migration/issue26_scope.py', 'migration/issue27_disjointness.py',
                  'tests/test_migration_publication.py']:
-        assert (ROOT/path).read_bytes() == baseline(path), path
+        assert (ROOT/path).read_bytes() == release.preserved_bytes(baseline(path), path), path
     paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only',
         delta.BASELINE, '--', 'examples', 'shacl', 'mireot', 'dependencies'],
         cwd=ROOT, text=True).splitlines()
     for path in paths:
-        assert (ROOT/path).read_bytes() == issue29.expected_bytes(baseline(path), path), path
+        assert (ROOT/path).read_bytes() == release.preserved_bytes(issue29.expected_bytes(baseline(path), path), path), path
 
 
 def test_exactly_eight_process_class_hasvalue_patterns_are_replaced():

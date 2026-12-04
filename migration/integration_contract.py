@@ -93,8 +93,8 @@ class _LexicalTurtleParser(SinkParser):
         return super().nodeOrLiteral(text, offset, result)
 
 
-def parse_turtle(data, relative):
-    """Parse Turtle without changing process-global RDFLib configuration."""
+def _parse_source_turtle(data, relative):
+    """Parse source Turtle independently of the candidate-loader entry point."""
     graph = Graph()
     sink = _LexicalSink(graph)
     base = (ROOT / relative).resolve().as_uri()
@@ -103,6 +103,11 @@ def parse_turtle(data, relative):
     for prefix, namespace in parser._bindings.items():
         graph.bind(prefix, namespace)
     return graph
+
+
+def parse_turtle(data, relative):
+    """Parse candidate Turtle without changing process-global RDFLib settings."""
+    return _parse_source_turtle(data, relative)
 
 
 @dataclass(frozen=True)
@@ -250,7 +255,7 @@ def validate(candidate_graphs=None, transitions=None):
         raise ContractError('Optimized Python disables required historical assertions')
     require(candidate_graphs is None and transitions is None,
             'Injected candidates are not accepted by current Phase 2B validation')
-    if (ROOT / 'VERSION').read_text(encoding='utf8').strip() == 'integration-2026-11.3':
+    if (ROOT / 'VERSION').read_text(encoding='utf8').strip() in ('integration-2026-11.3', '2.1.0'):
         from migration.phase4_contract import validate as validate_phase4
         return validate_phase4()
     if (ROOT / 'VERSION').read_text(encoding='utf8').strip() == 'integration-2026-11.2':
@@ -266,7 +271,10 @@ def _validate_phase1_fixture(candidate_graphs, transitions=None):
     # with graph equivalence or a newly computed allowlist.
     protected = mat_alignment.protected_hashes()
     for name in ('VERSION', 'migration/legacy-soc-attribution.json'):
-        frozen = (b'integration-2026-11.3\n' if name == 'VERSION' else
+        # The synthetic graph remains Phase 1; the containing package has the
+        # independently checked 2.1.0 release identity. Keep an exact byte guard.
+        from scripts.release_metadata import VERSION as release_version
+        frozen = ((release_version + '\n').encode('utf8') if name == 'VERSION' else
                   subprocess.check_output(['git', 'show', BASELINE + ':' + name], cwd=ROOT))
         require((ROOT / name).read_bytes() == frozen, 'Protected file changed: ' + name)
     baseline = baseline_graphs()

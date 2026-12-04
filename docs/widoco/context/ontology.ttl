@@ -1,3 +1,4 @@
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dpp: <https://w3id.org/eudpp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -226,7 +227,7 @@ txtctx:frequencyOfUse a skos:Concept,
 txtctx:hasContextObservation a owl:ObjectProperty ;
     rdfs:label "has context observation"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a product or a concrete textile process execution to a context observation applying to it."@en ;
+    rdfs:comment "Relates a textile product or a concrete textile process execution to a context observation applying to it."@en ;
     rdfs:domain _:na28fd3c649554e6cb5a900ff416e8bbdb1 ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-context> ;
     rdfs:range txtctx:TextileContextObservation ;
@@ -313,7 +314,7 @@ txtctx:moistureExposure a skos:Concept,
 txtctx:observationOf a owl:ObjectProperty ;
     rdfs:label "observation of"@en ;
     dcterms:source <https://w3id.org/eudpp/textile-ontology> ;
-    rdfs:comment "Relates a textile context observation to the product or process execution to which it applies."@en ;
+    rdfs:comment "Relates a textile context observation to the textile product or textile process execution to which it applies."@en ;
     rdfs:domain txtctx:TextileContextObservation ;
     rdfs:isDefinedBy <https://w3id.org/eudpp/textile-context> ;
     rdfs:range _:na28fd3c649554e6cb5a900ff416e8bbdb1 ;
@@ -542,7 +543,7 @@ txtctx:ContextFactorScheme a skos:ConceptScheme ;
 
 <https://w3id.org/eudpp/textile-context> a owl:Ontology ;
     rdfs:label "EU DPP Textile Context Ontology"@en ;
-    dcterms:bibliographicCitation "EU DPP Textile Context Ontology. Version integration-2026-11.3."@en ;
+    dcterms:bibliographicCitation "EU DPP Textile Context Ontology. Version 2.1.0."@en ;
     dcterms:created "2026-03-06"^^xsd:date ;
     dcterms:creator "Elio Hbeich"@en,
         "BOUGACHA Racem"@en,
@@ -553,7 +554,7 @@ txtctx:ContextFactorScheme a skos:ConceptScheme ;
     dcterms:description "Ontology module for representing concrete observations, declarations and settings about textile use, care, environmental exposure, storage and user behaviour. Context factor types are represented as SKOS concepts; processes and process parameters remain in TEXTILE_PROCESS."@en ;
     dcterms:issued "2026-03-06"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-10-27"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:source <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf> ;
     dcterms:title "EU DPP Textile Context Ontology"@en ;
     vann:preferredNamespacePrefix "txtctx" ;
@@ -563,9 +564,9 @@ txtctx:ContextFactorScheme a skos:ConceptScheme ;
         <https://w3id.org/eudpp/textile-dpp-mireot>,
         <https://w3id.org/eudpp/textile-durability>,
         <https://w3id.org/eudpp/textile-process> ;
-    owl:priorVersion <https://w3id.org/eudpp/textile-context/dev/integration-2026-11.2> ;
-    owl:versionIRI <https://w3id.org/eudpp/textile-context/dev/integration-2026-11.3> ;
-    owl:versionInfo "Version integration-2026-11.3" ;
+    owl:priorVersion <https://w3id.org/eudpp/textile-context/2.0.0> ;
+    owl:versionIRI <https://w3id.org/eudpp/textile-context/2.1.0> ;
+    owl:versionInfo "Version 2.1.0" ;
     txtcon:sourceLocator "JRC 3rd milestone, Sections 6.3 (pages 84-87, lines 2105-2244), 9.2.2.2 (pages 125-126, lines 3296-3327), and 13.7.2 (pages 395-410, lines 10227-10646)."@en ;
     txtcon:sourceType txtcon:adaptedDefinition .
 
@@ -575,7 +576,7 @@ txtctx:ContextFactorScheme a skos:ConceptScheme ;
 _:na28fd3c649554e6cb5a900ff416e8bbdb6 rdf:first txtprc:TextileProcessExecution ;
     rdf:rest () .
 
-_:na28fd3c649554e6cb5a900ff416e8bbdb7 rdf:first dpp:Product ;
+_:na28fd3c649554e6cb5a900ff416e8bbdb7 rdf:first txt:TextileProduct ;
     rdf:rest _:na28fd3c649554e6cb5a900ff416e8bbdb6 .
 
 _:na28fd3c649554e6cb5a900ff416e8bbdb1 a owl:Class ;

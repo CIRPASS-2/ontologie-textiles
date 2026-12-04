@@ -24,7 +24,8 @@ def test_catalogue_has_only_the_two_authorized_additions():
         "https://w3id.org/eudpp/LCA": "dependencies/current-core/lca.owl",
         "https://w3id.org/eudpp/LCA/3.1": "dependencies/current-core/lca.owl",
     }
-    assert (ROOT / "catalog-v001.xml").read_bytes() == actual
+    from scripts.release_metadata import expected_catalogue
+    assert (ROOT / "catalog-v001.xml").read_bytes() == expected_catalogue(actual)
 
 def test_reference_data_and_pinned_lca():
     raw = (ROOT / "dependencies/current-core/lca.owl").read_bytes()

@@ -1,6 +1,6 @@
-# CIRPASS Textile Ontology community candidate
+# CIRPASS Textile Ontology 2.1.0 release candidate
 
-A modular OWL ontology network for textile Digital Product Passport information. The ontology modules directly under `ontology/` form the current JRC-grounded community review candidate; this is not a published release.
+A modular OWL ontology network for textile Digital Product Passport information. The ontology modules directly under `ontology/` form the Textile Ontology 2.1.0 release candidate; publication remains pending.
 
 This repository brings together Textile DPP work by GS1, Graphwise and CIRPASS-2 contributors.
 
@@ -42,12 +42,15 @@ no upstream commit identifier is asserted without evidence.
 
 ## Versions and entry point
 
-This unpublished integration package uses **integration-2026-11.3**. Its twelve
-domain/shared modules and network entry-point ontology form thirteen canonical
-Textile graphs, which declare distinct version IRIs under `/dev/integration-2026-11.3`
-and retained module identities cite the corresponding `.2` version as prior. Common retains its migration provenance. Six CORE subsets
-retain their 2.0.0 identities and SI retains its 1.1.2 identity; the runtime
-closure contains 20 graphs.
+This release candidate uses **2.1.0**. Its twelve active modules and existing
+network entry point declare version IRIs ending in `/2.1.0`; persistent ontology
+IRIs, term namespaces and imports remain unchanged. The retained modules cite
+2.0.0 as their previous published version. Common is first published under its
+own identity and retains its explicit replacement link to Connector 2.0.0.
+Connector remains a separate compatibility resource. Six CORE subsets retain
+2.0.0 identities and SI retains 1.1.2; the runtime closure still has 20 graphs.
+The [complete consultation reference](docs/widoco/complete/index-en.html) combines
+the twelve modules while retaining external dependencies as imports.
 
 Load [ontology/textile-ontology.ttl](ontology/textile-ontology.ttl) with the
 active [catalogue](catalog-v001.xml). Frozen Textile 2.0.0 is an independently

@@ -46,7 +46,7 @@ def test_all_non_annotation_runtime_inputs_and_traceability_stay_byte_identical(
     # its source is the pinned approved commit, never candidate checksums.
     from migration import mat_alignment
     assert len(mat_alignment.protected_hashes()) == 76
-    assert (m.ROOT/'VERSION').read_bytes() == b'integration-2026-11.3\n'
+    assert (m.ROOT/'VERSION').read_bytes() == b'2.1.0\n'
 
 
 def test_documentation_generation_preserves_content_and_tracks_inputs(monkeypatch):

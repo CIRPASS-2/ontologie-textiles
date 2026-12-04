@@ -28,9 +28,9 @@ def test_canonical_annotation_rendering_is_idempotent(module):
 def test_complete_widoco_inventory():
     report=audit_tree(ROOT/'docs/widoco')
     assert not report['errors']
-    assert report['html_files']==131
-    assert report['ajax_sections']==91
-    assert report['statuses']['application_route']==13
+    assert report['html_files']==141
+    assert report['ajax_sections']==98
+    assert report['statuses']['application_route']==14
 
 
 def test_ajax_links_use_parent_document_base(tmp_path):

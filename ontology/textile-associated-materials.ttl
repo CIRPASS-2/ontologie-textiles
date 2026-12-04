@@ -800,7 +800,7 @@ txtamcs:TextileChemicalFunctionScheme a skos:ConceptScheme ;
 
 <https://w3id.org/eudpp/textile-associated-materials> a owl:Ontology ;
     rdfs:label "EU DPP Textile Associated Materials Ontology"@en ;
-    dcterms:bibliographicCitation "EU DPP Textile Associated Materials Ontology. Version integration-2026-11.3."@en ;
+    dcterms:bibliographicCitation "EU DPP Textile Associated Materials Ontology. Version 2.1.0."@en ;
     dcterms:created "2026-03-06"^^xsd:date ;
     dcterms:creator "BOUGACHA Racem"@en,
         "Elio Hbeich"@en,
@@ -811,7 +811,7 @@ txtamcs:TextileChemicalFunctionScheme a skos:ConceptScheme ;
     dcterms:description "Ontology module for non-textile components, packaging materials, textile chemical substances and controlled chemical classifications associated with textile products. Fibre composition remains in Textile Core, while regulatory qualification and occurrence of substances of concern belong to the Textile SoC module."@en ;
     dcterms:issued "2026-03-06"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-02"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:source <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf> ;
     dcterms:title "EU DPP Textile Associated Materials Ontology"@en ;
     vann:preferredNamespacePrefix "txtam" ;
@@ -822,8 +822,8 @@ txtamcs:TextileChemicalFunctionScheme a skos:ConceptScheme ;
         <https://w3id.org/eudpp/textile-core>,
         <https://w3id.org/eudpp/textile-mat-mireot>,
         <https://w3id.org/eudpp/textile-soc-mireot> ;
-    owl:priorVersion <https://w3id.org/eudpp/textile-associated-materials/dev/integration-2026-11.2> ;
-    owl:versionIRI <https://w3id.org/eudpp/textile-associated-materials/dev/integration-2026-11.3> ;
-    owl:versionInfo "Version integration-2026-11.3" ;
+    owl:priorVersion <https://w3id.org/eudpp/textile-associated-materials/2.0.0> ;
+    owl:versionIRI <https://w3id.org/eudpp/textile-associated-materials/2.1.0> ;
+    owl:versionInfo "Version 2.1.0" ;
     txtcon:sourceLocator "JRC Textile Preparatory Study, Section 3.3.1, pages 27-29, lines 536-547; Section 3.3.2, pages 29-30, lines 575-593; Section 12.3, page 226, lines 6424-6455; Annex 13.8.3, Table 168, page 459, from line 10991."@en ;
     txtcon:sourceType txtcon:ontologyModule .

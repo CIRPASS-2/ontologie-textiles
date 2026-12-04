@@ -17,7 +17,6 @@ OUTPUT = ROOT / "docs" / "widoco" / "index.html"
 MODULES = (
     "core",
     "common",
-    "connector",
     "associated-materials",
     "structure",
     "process",

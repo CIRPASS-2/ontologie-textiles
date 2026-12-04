@@ -474,7 +474,7 @@ txtcon:projectDecision a skos:Concept ;
 
 <https://w3id.org/eudpp/textile-common> a owl:Ontology ;
     rdfs:label "EU DPP Textile Common Ontology"@en ;
-    dcterms:bibliographicCitation "EU DPP Textile Common Ontology. Version integration-2026-11.3."@en ;
+    dcterms:bibliographicCitation "EU DPP Textile Common Ontology. Version 2.1.0."@en ;
     dcterms:created "2026-03-06"^^xsd:date ;
     dcterms:creator "Elio Hbeich"@en,
         "BOUGACHA Racem"@en,
@@ -485,7 +485,7 @@ txtcon:projectDecision a skos:Concept ;
     dcterms:description "Shared foundation and common module for the EU DPP textile ontology network. It defines the common quantitative-value and reference-period patterns, the shared product-technology-level vocabulary, controlled provenance vocabularies, editorial annotations and weak cross-module annotation relations. Domain-specific operational relations remain in their domain modules."@en ;
     dcterms:issued "2026-03-06"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-02"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:source <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf>,
         <https://w3id.org/eudpp/textile-ontology> ;
     dcterms:title "EU DPP Textile Common Ontology"@en ;
@@ -501,8 +501,7 @@ txtcon:projectDecision a skos:Concept ;
         "Working extraction identifiers are maintained in the crosswalk documentation rather than stabilised as ontology annotations."@en ;
     owl:imports <https://w3id.org/eudpp/textile-si-mireot> ;
     dcterms:replaces <https://w3id.org/eudpp/textile-connector/2.0.0> ;
-    owl:priorVersion <https://w3id.org/eudpp/textile-common/dev/integration-2026-11.2> ;
-    owl:versionIRI <https://w3id.org/eudpp/textile-common/dev/integration-2026-11.3> ;
-    owl:versionInfo "Version integration-2026-11.3" ;
+    owl:versionIRI <https://w3id.org/eudpp/textile-common/2.1.0> ;
+    owl:versionInfo "Version 2.1.0" ;
     txtcon:sourceLocator "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en ;
     txtcon:sourceType txtcon:ontologyModule .

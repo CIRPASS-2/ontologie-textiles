@@ -1,4 +1,5 @@
 """Issue 17 care-symbol modelling and compatibility checks."""
+from scripts.release_metadata import preserved_bytes
 from migration.issue28_process_types import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
@@ -23,7 +24,10 @@ def base(path):
 def test_exact_approved_graph_and_unchanged_prior_resources():
     old = Graph().parse(data=base('ontology/textile-process.ttl').decode('utf8'), format='turtle')
     g = Graph().parse(ROOT/'ontology/textile-process.ttl')
-    assert isomorphic(g, p4.issue17_expected_graph(old))
+    from scripts.release_metadata import expected_graph
+    expected = p4.issue28.expected_graph(p4.issue17_expected_graph(old), 'ontology/textile-process.ttl')
+    expected = expected_graph(expected, 'ontology/textile-process.ttl')
+    assert isomorphic(g, expected)
     for term in (P.TextileCareInstruction, P.DigitalTextileCareInstruction, P.CareMethodConcept, P.hasCareInstruction, P.hasProcessMethod):
         assert isomorphic(p4.subgraph(g, term), p4.subgraph(old, term))
     assert (P.CareSymbolConcept, RDF.type, OWL.Class) in g
@@ -78,7 +82,7 @@ def test_dependencies_shapes_and_unrelated_modules_unchanged():
     for directory in ('mireot','dependencies/current-core','ontology'):
         for path in (ROOT/directory).glob('*'):
             if not path.is_file() or path.name=='textile-process.ttl': continue
-            assert path.read_bytes() == expected_bytes(base(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())
+            assert path.read_bytes() == preserved_bytes(expected_bytes(base(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())
     names = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', BASE, '--', 'shacl/'], cwd=ROOT, text=True).splitlines()
     expected = {name: base(name) for name in names if name.endswith('.ttl')}
     actual = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in (ROOT/'shacl').rglob('*.ttl') if path.is_file()}

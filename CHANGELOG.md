@@ -1,5 +1,40 @@
 # Changelog
 
+
+## 2.1.0 release candidate - 2026-12-04
+
+Prepared from the approved cumulative integration and public cleanup. Product
+property scopes now use TextileProduct where appropriate; durability disjointness
+and pilling annotations are consistent; process-type restrictions use class
+fillers; Example 02 expresses 145 g/m^2 as 0.145 kg/m^2. Common is canonical with
+the retained Connector term namespace; Connector remains a separate compatibility
+resource. The twelve module references and complete consultation view are
+regenerated from the release sources. Internal working records remain archived
+outside the current package; stable TXT-DEC pointers and scientific provenance
+are preserved. Publication and tagging remain pending.
+
+Compatibility implications of the semantic corrections:
+
+- Issue #26 specialises textile-specific property domains/ranges, including
+  external damage and the product branch of context observations. Existing
+  data using those relations can acquire TextileProduct typing; consumers must
+  review subjects and objects that were previously treated only as generic
+  products. The retained generic scopes, process branch and apparel-specific
+  repairability scope remain unchanged.
+- Issue #27 explicitly makes degradation phenomena and observed performance
+  parameters disjoint in Durability, matching the existing complete-network
+  commitment. Dual typing such as Pilling and PillingResistance conflicts in
+  standalone and complete closures. Model the phenomenon and the resistance
+  characteristic as separate individuals linked through the assessment pattern.
+- Issue #28 replaces eight fixed class-IRI `owl:hasValue` restrictions with
+  `owl:someValuesFrom` class fillers. The resulting commitment requires a value
+  in the appropriate process class and no longer supplies the class IRI itself
+  as a fixed individual value. Producers must use typed process-type individuals;
+  the open-world existential is not a closed-world required-field check.
+
+These changes retain term IRIs but can change entailments and data compatibility.
+A 2.1.0 release number is not a blanket backwards-compatibility guarantee.
+
 ## integration-2026-11.2
 
 Canonical Textile Common replaces the active Connector document, while a complete

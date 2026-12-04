@@ -2,6 +2,7 @@
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+import hashlib
 import re
 import sys
 from rdflib import Graph, URIRef, RDF, RDFS, OWL
@@ -10,6 +11,8 @@ from rdflib.namespace import SKOS, DCTERMS
 ROOT=Path(__file__).resolve().parents[1]
 START='<!-- BEGIN canonical annotation-property documentation -->'
 END='<!-- END canonical annotation-property documentation -->'
+RESOURCE_START='<!-- BEGIN canonical resource provenance and modelling annotations -->'
+RESOURCE_END='<!-- END canonical resource provenance and modelling annotations -->'
 
 
 class Anchors(HTMLParser):
@@ -26,6 +29,7 @@ def render(graph, text):
     regeneration removes its own previous block and uses the same canonical RDF.
     """
     text=re.sub(re.escape(START)+r'.*?'+re.escape(END)+r'\n?', '',text,flags=re.S)
+    text=re.sub(re.escape(RESOURCE_START)+r'.*?'+re.escape(RESOURCE_END)+r'\n?', '',text,flags=re.S)
     ontology=next(graph.subjects(RDF.type,OWL.Ontology))
     namespace=('https://w3id.org/eudpp/textile-connector#' if str(ontology)=='https://w3id.org/eudpp/textile-common' else str(ontology)+'#')
     properties=sorted(s for s in graph.subjects(RDF.type,OWL.AnnotationProperty)
@@ -65,11 +69,38 @@ def render(graph, text):
         local=str(subject)[len(namespace):]
         pattern=r'(<a\b[^>]*\bhref=)(["\'])'+re.escape(local)+r'\2'
         text=re.sub(pattern,lambda match:match[1]+match[2]+'#'+local+match[2],text)
+    # Native LODE omits project annotation assertions on classes/properties.
+    # Render the original values and their subjects, without changing RDF.
+    anchors=Anchors();anchors.feed(text)
+    resources=sorted({s for s,p,o in graph.triples((None,RDFS.isDefinedBy,None))
+                      if isinstance(s,URIRef) and str(o).startswith('https://w3id.org/eudpp/textile-')})
+    predicates=((URIRef('https://w3id.org/eudpp/textile-connector#modellingNote'),'Modelling note'),
+                (URIRef('https://w3id.org/eudpp/textile-connector#sourceLocator'),'Source locator'),
+                (URIRef('https://w3id.org/eudpp/textile-connector#sourceType'),'Evidence classification'),
+                (URIRef('https://w3id.org/eudpp/textile-connector#evidenceStatus'),'Evidence status'),
+                (DCTERMS.source,'Source'),(DCTERMS.references,'References'),(RDFS.isDefinedBy,'Defined by'))
+    rows=[RESOURCE_START,'<div id="canonical-resource-annotations">',
+          '<h3>Source and modelling annotations</h3>',
+          '<p>Values below are copied from the canonical RDF. Scientific sources and project modelling rationale retain their separate roles.</p>']
+    for subject in resources:
+        key=str(subject) if str(subject) in anchors.ids else str(subject).rsplit('#',1)[-1]
+        label=next(iter(graph.objects(subject,RDFS.label)),str(subject).rsplit('#',1)[-1])
+        anchor='resource-annotations-'+hashlib.sha256(str(subject).encode()).hexdigest()[:16]
+        rows += [f'<div id="{anchor}"><h4><a href="#{escape(key,quote=True)}">{escape(str(label))}</a></h4>',
+                 '<p><code>'+escape(str(subject))+'</code></p><dl>']
+        for predicate,title in predicates:
+            for value in sorted(graph.objects(subject,predicate),key=str):
+                rows.append('<dt>'+title+'</dt><dd>'+escape(str(value))+'</dd>')
+        rows.append('</dl></div>')
+    rows += ['</div>',RESOURCE_END]
+    marker='<div id="legend">'
+    if marker not in text:raise ValueError('WIDOCO legend insertion point not found')
+    text=text.replace(marker,'\n'.join(rows)+'\n'+marker,1)
     return text
 
 
 def regenerate(module):
-    source=(ROOT/'compat/textile-connector.ttl' if module=='connector' else ROOT/f'ontology/textile-{module}.ttl')
+    source=(ROOT/'compat/textile-connector.ttl' if module=='connector' else ROOT/'docs/derived/textile-ontology-complete.ttl' if module=='complete' else ROOT/f'ontology/textile-{module}.ttl')
     if not source.is_file():raise ValueError('Unknown module: '+module)
     path=ROOT/f'docs/widoco/{module}/sections/crossref-en.html'
     text=render(Graph().parse(source,format='turtle'),path.read_text('utf8'))

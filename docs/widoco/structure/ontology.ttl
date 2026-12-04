@@ -661,7 +661,7 @@ txtstr:TextileStructureCharacteristic a owl:Class ;
     rdfs:subClassOf dpp:Property ;
     txtcon:evidenceStatus txtcon:reconstructedEvidence ;
     txtcon:modellingNote "Modelled as a subclass of dpp:Property because instances are linked from products through a subproperty of dpp:hasProperty."@en,
-        "Structural characteristics are disjoint from observed performance parameters, degradation phenomena and failure modes. For example, pilling resistance is a structure/resistance characteristic, while pilling is an observed degradation phenomenon."@en,
+        "Structural characteristics are disjoint from observed performance parameters, degradation phenomena and failure modes. For example, fabric mass per unit area is a structural characteristic; pilling resistance is an observed performance parameter, while pilling is an observed degradation phenomenon."@en,
         "Structural superclass introduced to organise the module; not necessarily a verbatim JRC term."@en,
         "This is the top-level class for structural characteristics in the textile structure module. It should not be used for observed durability performance parameters themselves."@en ;
     txtcon:sourceLocator "JRC Annex 13.10.2, Tables 177-182, printed pages 486-495; captions at lines 11873-11907."@en ;
@@ -669,7 +669,7 @@ txtstr:TextileStructureCharacteristic a owl:Class ;
 
 <https://w3id.org/eudpp/textile-structure> a owl:Ontology ;
     rdfs:label "EU DPP Textile Structure Ontology"@en ;
-    dcterms:bibliographicCitation "EU DPP Textile Structure Ontology. Version integration-2026-11.3."@en ;
+    dcterms:bibliographicCitation "EU DPP Textile Structure Ontology. Version 2.1.0."@en ;
     dcterms:created "2026-03-06"^^xsd:date ;
     dcterms:creator "Elio Hbeich"@en,
         "BOUGACHA Racem"@en,
@@ -680,7 +680,7 @@ txtstr:TextileStructureCharacteristic a owl:Class ;
     dcterms:description "Ontology module for characteristics of textile fibres, yarns, fabrics and assemblies. It separates characteristic types from quantitative or qualitative values and does not represent process settings, assessment results or observed degradation phenomena."@en ;
     dcterms:issued "2026-03-06"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-10-27"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:source <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf> ;
     dcterms:title "EU DPP Textile Structure Ontology"@en ;
     vann:preferredNamespacePrefix "txtstr" ;
@@ -690,9 +690,9 @@ txtstr:TextileStructureCharacteristic a owl:Class ;
         <https://w3id.org/eudpp/textile-core>,
         <https://w3id.org/eudpp/textile-dpp-mireot>,
         <https://w3id.org/eudpp/textile-durability> ;
-    owl:priorVersion <https://w3id.org/eudpp/textile-structure/dev/integration-2026-11.2> ;
-    owl:versionIRI <https://w3id.org/eudpp/textile-structure/dev/integration-2026-11.3> ;
-    owl:versionInfo "Version integration-2026-11.3" ;
+    owl:priorVersion <https://w3id.org/eudpp/textile-structure/2.0.0> ;
+    owl:versionIRI <https://w3id.org/eudpp/textile-structure/2.1.0> ;
+    owl:versionInfo "Version 2.1.0" ;
     txtcon:sourceLocator "JRC Annex 13.10.2, pages 484-495, Tables 177-182, lines ending at 11874 and lines 11875-11920; Section 4.5, page 41, lines 1001-1037."@en ;
     txtcon:sourceType txtcon:ontologyModule .
 

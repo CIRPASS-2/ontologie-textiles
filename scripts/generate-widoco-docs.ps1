@@ -22,7 +22,8 @@ $modules = @(
     "recyclability",
     "repairability",
     "soc",
-    "structure"
+    "structure",
+    "complete"
 )
 if ($OnlyModules.Count -gt 0) {
     foreach ($selectedModule in $OnlyModules) {
@@ -44,6 +45,10 @@ if (-not (Test-Path $LandingGenerator)) {
 }
 
 New-Item -ItemType Directory -Force $OutputRoot | Out-Null
+if ($modules -contains "complete") {
+    python scripts/build_textile_complete.py
+    if ($LASTEXITCODE -ne 0) { throw "Complete graph construction failed" }
+}
 
 
 # ------------------------------------------------------------
@@ -255,7 +260,7 @@ function Repair-WidocoRelativeLinks {
 
 foreach ($module in $modules) {
 
-    $ontology = if ($module -eq "connector") { "compat\textile-connector.ttl" } else { "ontology\textile-$module.ttl" }
+    $ontology = if ($module -eq "connector") { "compat\textile-connector.ttl" } elseif ($module -eq "complete") { "docs\derived\textile-ontology-complete.ttl" } else { "ontology\textile-$module.ttl" }
     $output   = Join-Path $OutputRoot $module
     $sections = Join-Path $EditorialRoot $module
 
@@ -286,6 +291,7 @@ foreach ($module in $modules) {
             -getOntologyMetadata `
             -rewriteAll `
             -webVowl `
+            -includeAnnotationProperties `
             -lang en
 
         if ($LASTEXITCODE -ne 0) {

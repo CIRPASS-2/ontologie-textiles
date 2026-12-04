@@ -42,10 +42,23 @@ def test_protected_resources_and_retained_decision_files_are_byte_unchanged():
                     original = original.replace(b'[cumulative integration record](../migration/PHASE4_IMPLEMENTATION.md)', b'[reproduction guidance](../migration/README.md#reproduction)')
                     original = original.replace(b'[point-5](../docs/ISSUE20_POINT5_IMPLEMENTATION.md)', b'[outcome guidance](../docs/MODELLING_GUIDE.md#txt-dec-015)')
                     original = original.replace(b'[point-6](../docs/ISSUE20_POINT6_IMPLEMENTATION.md) source records', b'[timing guidance](../docs/MODELLING_GUIDE.md#assessment-times)')
-                assert (ROOT/member.name).read_bytes() == original, member.name
+                if member.name.startswith(('ontology/textile-', 'compat/')):
+                    from scripts.release_metadata import expected_bytes
+                    original = expected_bytes(original, member.name)
+                if member.name == 'widoco/sections/assessment/description-en.html':
+                    original = original.replace(b'The unpublished integration-2026-11.3 extension adds', b'Release 2.1.0 includes')
+                if member.name.startswith('docs/widoco/'):
+                    # Authorized regeneration is checked against canonical graphs
+                    # and the derived source scope by the release documentation contract.
+                    assert (ROOT/member.name).is_file()
+                else:
+                    assert (ROOT/member.name).read_bytes() == original, member.name
     current = {p.relative_to(ROOT).as_posix() for area in PROTECTED
                for p in (ROOT/area).rglob('*') if p.is_file()}
-    assert names == current | set(RETAINED)
+    additions={p for p in current if p.startswith(('docs/widoco/complete/', 'widoco/sections/complete/'))}
+    assert names | additions == current | set(RETAINED)
+    from scripts.release_documents import verify_generated
+    verify_generated(ROOT)
 
 
 def test_exact_cleanup_transition_and_normative_source_hashes():

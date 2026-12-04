@@ -146,6 +146,9 @@ def cumulative_protected_hashes(original_names, packaged, areas):
             if name==EXAMPLE:data=expected_example(data)
             from migration.issue29_fabric_mass import expected_bytes
             data=expected_bytes(data,name)
+            if name=='catalog-v001.xml' and (ROOT/'VERSION').read_text('utf8').strip()=='2.1.0':
+                from scripts.release_metadata import expected_catalogue
+                data=expected_catalogue(data)
             assert (ROOT/name).read_bytes()==data, name
     import re
     guide=(ROOT/'examples/README.md').read_text('utf8')
@@ -163,7 +166,7 @@ def protected_hashes():
     packaged = {name for name in v.package_files(ROOT)
                 if any(name == area or name.startswith(area + '/') for area in areas)}
     version=(ROOT/'VERSION').read_text(encoding='utf8').strip()
-    if version == 'integration-2026-11.3':
+    if version in ('integration-2026-11.3', '2.1.0'):
         return cumulative_protected_hashes(names, packaged, areas)
     extras=set()
     assert packaged == set(names) | extras, 'Protected file inventory changed'
@@ -201,7 +204,7 @@ def protected_hashes():
 
 def closure():
     return sum((Graph().parse(path) for path in v.catalogue_import_closure(
-        ROOT / 'catalog-v001.xml', 'https://w3id.org/eudpp/textile-ontology/dev/' + (ROOT/'VERSION').read_text(encoding='utf8').strip())), Graph())
+        ROOT / 'catalog-v001.xml', 'https://w3id.org/eudpp/textile-ontology/' + ('' if (ROOT/'VERSION').read_text('utf8').strip()=='2.1.0' else 'dev/') + (ROOT/'VERSION').read_text(encoding='utf8').strip())), Graph())
 
 
 def record():

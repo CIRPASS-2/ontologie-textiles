@@ -1,4 +1,5 @@
 """Focused checks for the optional issue #11 legal-name reference dataset."""
+from scripts.release_metadata import preserved_bytes
 import csv
 from migration.issue28_process_types import cumulative_bytes as expected_bytes
 import subprocess
@@ -124,7 +125,7 @@ def test_existing_ontology_and_shapes_are_byte_preserved():
                 from migration.refresh_publication import check_shacl_guide
                 check_shacl_guide((ROOT/name).read_text('utf8'))
             else:
-                assert (ROOT / name).read_bytes() == expected_bytes(subprocess.check_output(["git", "show", 'cd57c4e47662cbc58c1d1146af9c32cba0fe81e5:' + name], cwd=ROOT), name), name
+                assert (ROOT / name).read_bytes() == preserved_bytes(expected_bytes(subprocess.check_output(["git", "show", 'cd57c4e47662cbc58c1d1146af9c32cba0fe81e5:' + name], cwd=ROOT), name), name), name
     core = Graph().parse(ROOT / "ontology/textile-core.ttl")
     assert (TXT.FibreTypeConcept, RDFS.subClassOf, DPP.MaterialType) in core
     assert (TXT.hasFibreType, RDFS.subPropertyOf, DPP.hasMaterialType) in core
