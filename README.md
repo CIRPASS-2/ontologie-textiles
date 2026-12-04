@@ -49,8 +49,10 @@ IRIs, term namespaces and imports remain unchanged. The retained modules cite
 own identity and retains its explicit replacement link to Connector 2.0.0.
 Connector remains a separate compatibility resource. Six CORE subsets retain
 2.0.0 identities and SI retains 1.1.2; the runtime closure still has 20 graphs.
-The [complete consultation reference](docs/widoco/complete/index-en.html) combines
-the twelve modules while retaining external dependencies as imports.
+The [complete reference](docs/widoco/complete/index-en.html) documents all twelve
+modules of the canonical network. Its RDF downloads are the canonical network
+entry point with twelve imports; the merged rendering input is temporary and
+not distributed.
 
 Load [ontology/textile-ontology.ttl](ontology/textile-ontology.ttl) with the
 active [catalogue](catalog-v001.xml). Frozen Textile 2.0.0 is an independently

@@ -72,7 +72,6 @@ docs/decisions/TXT-DEC-014.md
 docs/decisions/TXT-DEC-015.md
 docs/decisions/TXT-DEC-016.md
 docs/derived/textile-complete-sources.json
-docs/derived/textile-ontology-complete.ttl
 docs/governance/skos-vocabulary-governance.md
 docs/governance/upstream-dependency-governance.md
 docs/vocabularies/ISSUE11_FIBRE_NAMES.md
@@ -755,6 +754,7 @@ ontology/textile-repairability.ttl
 ontology/textile-soc.ttl
 ontology/textile-structure.ttl
 requirements-validation.txt
+scripts/OfflineWidoco.java
 scripts/build_textile_complete.py
 scripts/check_widoco_links.py
 scripts/fix_widoco_common_provenance.py
@@ -762,6 +762,7 @@ scripts/generate-migration-diagrams.ps1
 scripts/generate-widoco-docs.ps1
 scripts/generate-widoco-index.py
 scripts/generate_common_connector.py
+scripts/generate_widoco_offline.py
 scripts/observe_textile_resolvers.py
 scripts/reconstruct_phase2b.py
 scripts/reconstruct_phase3.py

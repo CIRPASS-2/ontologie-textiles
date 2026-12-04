@@ -8,8 +8,11 @@ property scopes now use TextileProduct where appropriate; durability disjointnes
 and pilling annotations are consistent; process-type restrictions use class
 fillers; Example 02 expresses 145 g/m^2 as 0.145 kg/m^2. Common is canonical with
 the retained Connector term namespace; Connector remains a separate compatibility
-resource. The twelve module references and complete consultation view are
-regenerated from the release sources. Internal working records remain archived
+resource. The twelve module references and complete network reference are
+generated from the release sources. The complete reference retains all 911
+Textile-defined resources; its primary RDF downloads are the canonical network
+entry point with twelve imports. The merged rendering input is temporary and
+excluded from RDF distribution. Internal working records remain archived
 outside the current package; stable TXT-DEC pointers and scientific provenance
 are preserved. Publication and tagging remain pending.
 

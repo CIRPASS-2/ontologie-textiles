@@ -100,10 +100,15 @@ def render(graph, text):
 
 
 def regenerate(module):
-    source=(ROOT/'compat/textile-connector.ttl' if module=='connector' else ROOT/'docs/derived/textile-ontology-complete.ttl' if module=='complete' else ROOT/f'ontology/textile-{module}.ttl')
-    if not source.is_file():raise ValueError('Unknown module: '+module)
+    source=(ROOT/'compat/textile-connector.ttl' if module=='connector' else ROOT/'ontology/textile-ontology.ttl' if module=='complete' else ROOT/f'ontology/textile-{module}.ttl')
+    if module == 'complete':
+        from scripts.build_textile_complete import build
+        graph = Graph().parse(data=build(ROOT)[0], format='turtle')
+    else:
+        if not source.is_file():raise ValueError('Unknown module: '+module)
+        graph = Graph().parse(source, format='turtle')
     path=ROOT/f'docs/widoco/{module}/sections/crossref-en.html'
-    text=render(Graph().parse(source,format='turtle'),path.read_text('utf8'))
+    text=render(graph,path.read_text('utf8'))
     path.write_text(text,encoding='utf8',newline='\n')
     print('Canonical annotation-property documentation:',module)
 

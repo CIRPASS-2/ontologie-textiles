@@ -40,17 +40,28 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 ## Release 2.1.0 generation and deployment
 
 The default command generates the twelve active modules, the separate legacy
-Connector compatibility page and the complete consultation reference. The
+Connector compatibility page and the complete network reference. The
 landing page lists twelve active modules. Use `-Widoco` and `-Jaxb` to supply
 local JAR paths; keep generation logs outside the package.
 
-`scripts/build_textile_complete.py` constructs
-`docs/derived/textile-ontology-complete.ttl` and its source inventory. It expands
-only the twelve canonical module bodies, retaining every term IRI, ownership
-annotation and term axiom. One header uses the existing network ontology IRI;
-canonical module headers remain in their individual files. External dependencies
-remain imports. Neither full CORE sources nor the Connector compatibility graph
-are expanded into this view. The complete view is not a new domain module.
+`ontology/textile-ontology.ttl` is the sole canonical network entry point,
+with twelve module imports. The complete page's four primary RDF downloads
+represent that graph: exact source Turtle and three graph-equivalent formats.
+
+`scripts/build_textile_complete.py` deterministically constructs a temporary
+rendering input containing the twelve module bodies, without external expansion.
+Its CLI requires `--output` outside the repository; the generation pipeline uses
+an automatically cleaned system temporary directory. The input is not a public
+RDF resource or resolver target. Its module hashes and rendering hash remain in
+`docs/derived/textile-complete-sources.json` for reproducibility. WIDOCO 1.4.25's
+direct imported-ontology documentation misses 244 SKOS concepts and 32 concept
+schemes; this temporary input preserves complete coverage of all 911 resources.
+
+`scripts/generate_widoco_offline.py` translates the existing catalogue into a
+local Jena import policy in that temporary directory and runs the Java 17 source
+launcher `scripts/OfflineWidoco.java`. Network connections are forbidden and
+WIDOCO's optional automatic remote changelog fetch is disabled. Canonical
+`owl:priorVersion` and the maintained CHANGELOG.md remain intact.
 
 Individual outputs are `docs/widoco/<slug>/index-en.html`, for `core`, `common`,
 `structure`, `durability`, `assessment`, `indicator`, `associated-materials`,
@@ -62,7 +73,7 @@ Deploy each entire output directory, including HTML sections, resources,
 provenance, four RDF downloads and WebVOWL files. The network landing page is
 `docs/widoco/index.html`. The package manifest, checksums, catalogue, canonical
 sources, traceability, licences and preservation inputs accompany the release
-package; `docs/derived/textile-complete-sources.json` specifies the derived scope.
+package; `docs/derived/textile-complete-sources.json` specifies the internal rendering scope.
 
 Following the existing versioned Textile layout, proposed immutable destinations
 are `Textile/2.1.0/<slug>/`, `Textile/2.1.0/complete/`,
@@ -81,8 +92,11 @@ replacement of Connector from version succession. Historical 2.0.0 and 1.1.2
 resources retain their original bytes and catalogues. Resolver deployment is a
 separate operation; full upstream CORE endpoints remain outside Textile control.
 
-The pipeline restores exact canonical Turtle, synchronises RDF/XML, N-Triples
-and JSON-LD, and regenerates WebVOWL. WebVOWL display ownership is corrected
+The pipeline restores exact canonical Turtle and synchronises RDF/XML, N-Triples
+and JSON-LD from the module source or, for complete, the canonical network entry
+point. WebVOWL retains the complete rendering graph; its sourceGraphSha256
+identifies that temporary input and canonicalDownloadSha256 identifies the
+separate downloadable graph. WebVOWL display ownership is corrected
 from `rdfs:isDefinedBy` for the multiple-namespace consultation view, without
 changing RDF. Run `python -B -m pytest tests/test_release_candidate.py` and the
 existing synchronisation checks, followed by public validation. This is separate
@@ -102,3 +116,8 @@ profile unchanged; the package version and profile version identify different
 resources. Its constraints and source bytes remain pinned by the preservation
 contracts. A future profile identity change requires a separate versioning
 choice; this ontology release neither silently renames nor promotes it.
+
+RDF requests for `https://w3id.org/eudpp/textile-ontology` and its `/2.1.0`
+version must serve the canonical network entry point. HTML requests may serve
+the complete reference. A physical `complete/` documentation directory does not
+introduce a new ontology IRI; no resolver targets the temporary merged input.

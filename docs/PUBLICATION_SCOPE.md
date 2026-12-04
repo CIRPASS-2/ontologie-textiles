@@ -5,8 +5,9 @@ existing network entry point and seven bounded external graphs. The thirteen
 canonical Textile graphs use distinct `/2.1.0` version IRIs. Only the same
 20-graph import closure is used for runtime validation. The separate Connector
 compatibility graph retains its original identity and term namespace.
-The complete reference is a derived consultation view of the twelve modules,
-with external dependencies retained as imports. Full CORE snapshots and
+The complete reference documents this canonical network and its twelve modules.
+Its four RDF downloads represent the canonical network entry point; the merged
+rendering input is temporary, outside the repository and publication package. Full CORE snapshots and
 historical RDF remain reference inputs. Publication remains pending.
 
 The public instance-data area contains [20 numbered illustrative examples and

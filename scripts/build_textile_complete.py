@@ -1,4 +1,4 @@
-"""Build the derived twelve-module consultation graph, without external expansion."""
+"""Build a temporary twelve-module documentation input, without external expansion."""
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ('core', 'common', 'structure', 'durability', 'assessment', 'indicator',
            'associated-materials', 'process', 'context', 'repairability',
            'recyclability', 'soc')
-OUTPUT = 'docs/derived/textile-ontology-complete.ttl'
+OUTPUT = 'textile-ontology-complete.ttl'
+INVENTORY = 'docs/derived/textile-complete-sources.json'
 
 
 def build(root=ROOT):
@@ -53,7 +54,9 @@ def build(root=ROOT):
     data = prefixes + '\n' + ''.join(' '.join(t.n3() for t in row) + ' .\n'
         for row in sorted(to_canonical_graph(result), key=lambda row: tuple(t.n3() for t in row)))
     scope = dict(release=(root/'VERSION').read_text('utf8').strip(),
-                 representation='Derived consultation view; not a new ontology module',
+                 representation='Temporary documentation rendering input; excluded from public RDF distribution',
+                 canonical_source='ontology/textile-ontology.ttl',
+                 canonical_sha256=hashlib.sha256((root/'ontology/textile-ontology.ttl').read_bytes()).hexdigest(),
                  module_headers='One existing network header; module headers remain in canonical source files',
                  dependencies='Only external imports from the twelve module headers; no external closure expansion',
                  sources=inventory, defined_resources=sum(x['defined_resources'] for x in inventory),
@@ -62,14 +65,26 @@ def build(root=ROOT):
     return data.encode('utf8'), scope
 
 
-def main():
-    raw, scope = build()
-    output = ROOT/OUTPUT
+def write_input(output, root=ROOT):
+    """Write only to an explicitly external build directory."""
+    output = Path(output).resolve()
+    root = Path(root).resolve()
+    if output.is_relative_to(root):
+        raise ValueError('Rendering input must be outside the public repository')
+    raw, scope = build(root)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(raw)
-    (output.parent/'textile-complete-sources.json').write_text(
-        json.dumps(scope, indent=2) + '\n', encoding='utf8', newline='\n')
-    print('Complete consultation graph:', scope['defined_resources'], 'defined resources;', scope['triples'], 'triples')
+    return scope
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    scope = write_input(args.output)
+    (ROOT/INVENTORY).write_text(json.dumps(scope, indent=2) + '\n', encoding='utf8', newline='\n')
+    print('Temporary rendering input:', args.output, scope['defined_resources'], 'resources')
 
 
 if __name__ == '__main__':
