@@ -65,7 +65,10 @@ def test_historical_scientific_example_shape_and_cleanup_inputs_are_preserved():
         for member in archive:
             if member.isfile():
                 expected.add(member.name)
-                assert (ROOT/member.name).read_bytes() == archive.extractfile(member).read(), member.name
+                original = archive.extractfile(member).read()
+                if member.name == 'examples/README.md':
+                    original = release.preserved_bytes(original, member.name)
+                assert (ROOT/member.name).read_bytes() == original, member.name
     current = {p.relative_to(ROOT).as_posix() for area in areas
                for p in (ROOT/area).rglob('*') if p.is_file()}
     assert current == expected
@@ -143,7 +146,10 @@ def test_adjustment_preserves_all_canonical_protected_and_individual_documentati
             if not member.isfile(): continue
             if member.name.startswith(('docs/widoco/complete/', 'widoco/sections/complete/')) or member.name == 'docs/widoco/index.html': continue
             expected.add(member.name)
-            assert (ROOT/member.name).read_bytes() == archive.extractfile(member).read(), member.name
+            original = archive.extractfile(member).read()
+            if member.name == 'examples/README.md':
+                original = release.preserved_bytes(original, member.name)
+            assert (ROOT/member.name).read_bytes() == original, member.name
     assert expected
     # The complete cross-reference body and all diagram nodes/edges are reused.
     path = 'docs/widoco/complete/sections/crossref-en.html'

@@ -53,6 +53,10 @@ def preserved_bytes(raw, path):
         raw = raw.replace(b'[cumulative integration record](../migration/PHASE4_IMPLEMENTATION.md)', b'[reproduction guidance](../migration/README.md#reproduction)')
         raw = raw.replace(b'[point-5](../docs/ISSUE20_POINT5_IMPLEMENTATION.md)', b'[outcome guidance](../docs/MODELLING_GUIDE.md#txt-dec-015)')
         raw = raw.replace(b'[point-6](../docs/ISSUE20_POINT6_IMPLEMENTATION.md) source records', b'[timing guidance](../docs/MODELLING_GUIDE.md#assessment-times)')
+    if path == 'examples/README.md':
+        raw = raw.replace(
+            b'reference-individual dataset for the unpublished `integration-2026-11.3`\npackage. They',
+            b'reference-individual dataset for Textile Ontology 2.1.0.\nThey')
     if path == 'tests/test_migration_publication.py':
         raw = raw.replace(b"'integration-2026-11.3' in landing", b"'2.1.0' in landing")
     return raw

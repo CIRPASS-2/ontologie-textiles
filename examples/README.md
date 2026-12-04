@@ -1,8 +1,8 @@
 # Textile RDF instance examples
 
 This directory contains 20 numbered illustrative examples and one optional
-reference-individual dataset for the unpublished `integration-2026-11.3`
-package. They show ABox instances, relationships, values and, in some files,
+reference-individual dataset for Textile Ontology 2.1.0.
+They show ABox instances, relationships, values and, in some files,
 application-supplied SKOS concepts. They do not define new ontology classes or
 properties and contain no `owl:imports`. Load the current ontology closure with
 the [package catalogue](../catalog-v001.xml); see the

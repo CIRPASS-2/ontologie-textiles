@@ -37,6 +37,9 @@ def test_protected_resources_and_retained_decision_files_are_byte_unchanged():
             if member.isfile():
                 names.add(member.name)
                 original = archive.extractfile(member).read()
+                if member.name == 'examples/README.md':
+                    from scripts.release_metadata import preserved_bytes
+                    original = preserved_bytes(original, member.name)
                 if member.name == 'shacl/README.md':
                     original = original.replace(b'the issue #20 source implementation records describe test-only guards for', b'the regression fixtures contain test-only guards for')
                     original = original.replace(b'[cumulative integration record](../migration/PHASE4_IMPLEMENTATION.md)', b'[reproduction guidance](../migration/README.md#reproduction)')

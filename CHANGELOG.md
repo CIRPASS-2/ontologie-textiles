@@ -1,7 +1,7 @@
 # Changelog
 
 
-## 2.1.0 release candidate - 2026-12-04
+## 2.1.0 - 2026-12-04
 
 Prepared from the approved cumulative integration and public cleanup. Product
 property scopes now use TextileProduct where appropriate; durability disjointness

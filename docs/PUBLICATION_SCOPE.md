@@ -1,6 +1,6 @@
 # Publication scope and historical preservation
 
-This 2.1.0 release candidate contains twelve active Textile modules, their
+This 2.1.0 release contains twelve active Textile modules, their
 existing network entry point and seven bounded external graphs. The thirteen
 canonical Textile graphs use distinct `/2.1.0` version IRIs. Only the same
 20-graph import closure is used for runtime validation. The separate Connector

@@ -1,6 +1,6 @@
-# CIRPASS Textile Ontology 2.1.0 release candidate
+# CIRPASS Textile Ontology 2.1.0
 
-A modular OWL ontology network for textile Digital Product Passport information. The ontology modules directly under `ontology/` form the Textile Ontology 2.1.0 release candidate; publication remains pending.
+A modular OWL ontology network for textile Digital Product Passport information. The ontology modules directly under `ontology/` form the Textile Ontology 2.1.0 release; publication remains pending.
 
 This repository brings together Textile DPP work by GS1, Graphwise and CIRPASS-2 contributors.
 
@@ -12,7 +12,7 @@ English language-tagged literal representation and all existing creators.
 
 ## Two bodies of ontology work
 
-The **current CIRPASS Textile Ontology** is the JRC-grounded community review candidate directly under `ontology/`, with entry point [ontology/textile-ontology.ttl](ontology/textile-ontology.ttl). It includes normalized public source traceability, modelling-decision documentation, MIREOT dependencies, SHACL profiles, examples and public validation.
+The **current CIRPASS Textile Ontology** is the JRC-grounded ontology directly under `ontology/`, with entry point [ontology/textile-ontology.ttl](ontology/textile-ontology.ttl). It includes normalized public source traceability, modelling-decision documentation, MIREOT dependencies, SHACL profiles, examples and public validation.
 
 [Earlier Graphwise ontology work](ontology/graphwise-ontology/README.md) is preserved for reference and project continuity. It predates the current JRC-grounded modelling approach and is separate from the current package. Its graphs are not loaded by the current catalogue or validator and are outside the package checksum contract. Load the two models separately. See [publication scope](docs/PUBLICATION_SCOPE.md).
 
@@ -42,7 +42,7 @@ no upstream commit identifier is asserted without evidence.
 
 ## Versions and entry point
 
-This release candidate uses **2.1.0**. Its twelve active modules and existing
+This release uses **2.1.0**. Its twelve active modules and existing
 network entry point declare version IRIs ending in `/2.1.0`; persistent ontology
 IRIs, term namespaces and imports remain unchanged. The retained modules cite
 2.0.0 as their previous published version. Common is first published under its
@@ -79,7 +79,7 @@ See the [composition guidance](docs/MODELLING_GUIDE.md#issue-12-fibre-compositio
 
 ## Offline validation
 
-Use Python 3.11 or later. The candidate is tested with the installed versions recorded in `requirements-validation.txt`. Install these dependencies before offline execution:
+Use Python 3.11 or later. The release is tested with the installed versions recorded in `requirements-validation.txt`. Install these dependencies before offline execution:
 
 ```text
 python -m pip install -r requirements-validation.txt
@@ -136,11 +136,11 @@ The December 2025 JRC Textile Preparatory Study is a broad technical source for 
 
 ## Licence and contributions
 
-See [LICENSE.md](LICENSE.md) and the dependency notices in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md). Upstream snapshot annotations retain their own terms; the candidate does not relabel them under the Textile licence. MAT redistribution evidence is recorded in the dependency documentation, with the applicable Apache 2.0 licence supplied under `LICENSES/`.
+See [LICENSE.md](LICENSE.md) and the dependency notices in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md). Upstream snapshot annotations retain their own terms; the package does not relabel them under the Textile licence. MAT redistribution evidence is recorded in the dependency documentation, with the applicable Apache 2.0 licence supplied under `LICENSES/`.
 
-Propose issues and changes through the official [CIRPASS-2/dpp-textiles repository](https://github.com/CIRPASS-2/dpp-textiles). Include resource IRIs, applicable examples and source references. This branch prepares an unpublished integration candidate; publication still requires owner approval. The current JRC-grounded ontology is available directly under `ontology/`; earlier Graphwise work is preserved separately under `ontology/graphwise-ontology/`. The two earlier Textile draft files, `ontology/textile materials.ttl` and `ontology/textile product data.ttl`, were removed from the current tree and remain available through Git history. This candidate is not a final official release.
+Propose issues and changes through the official [CIRPASS-2/dpp-textiles repository](https://github.com/CIRPASS-2/dpp-textiles). Include resource IRIs, applicable examples and source references. This branch prepares Textile Ontology 2.1.0 for release; publication still requires owner approval. The current JRC-grounded ontology is available directly under `ontology/`; earlier Graphwise work is preserved separately under `ontology/graphwise-ontology/`. The two earlier Textile draft files, `ontology/textile materials.ttl` and `ontology/textile product data.ttl`, were removed from the current tree and remain available through Git history.
 
-`PUBLICATION_MANIFEST.txt` lists every candidate file, including itself and `SHA256SUMS`. `SHA256SUMS` hashes every manifest member except itself. Verify these before distributing a candidate.
+`PUBLICATION_MANIFEST.txt` lists every current package file, including itself and `SHA256SUMS`. `SHA256SUMS` hashes every manifest member except itself. Verify these before distributing the release.
 
 ## Reference Data
 
@@ -178,7 +178,7 @@ guidance](docs/MODELLING_GUIDE.md#common-compatibility-and-reference-periods) fo
 
 ## Cumulative issue #20 integration
 
-The internal unpublished integration identity is `integration-2026-11.3`.
+The earlier internal integration used the development identity `integration-2026-11.3`.
 Assessment supports explicit assessed aspects, product-facing event links,
 categorical settings, awarded scores and controlled assessment outcomes.
 Execution-time guidance reuses optional PROV timestamps without importing PROV.
