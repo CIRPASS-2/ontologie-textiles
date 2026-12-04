@@ -12,6 +12,7 @@ from owlrl import DeductiveClosure, RDFS_Semantics, OWLRL_Semantics
 from migration import issue26_scope as scope
 from migration import issue27_disjointness as issue27
 from migration import issue28_process_types as issue28
+from migration import issue29_fabric_mass as issue29
 
 ROOT = Path(__file__).resolve().parents[1]
 T, D = scope.TXT, scope.DPP
@@ -68,7 +69,7 @@ def test_core_external_examples_and_shapes_preserved():
         cwd=ROOT, text=True).splitlines()
     for path in paths:
         if path != scope.EXAMPLE:
-            actual, expected = (ROOT/path).read_bytes(), baseline(path)
+            actual, expected = (ROOT/path).read_bytes(), issue29.expected_bytes(baseline(path), path)
             if path.startswith('ontology/graphwise-ontology/'):
                 # This preserved reference area uses Git's normal CRLF checkout.
                 actual = actual.replace(b'\r\n', b'\n')

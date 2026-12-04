@@ -143,6 +143,8 @@ def cumulative_protected_hashes(original_names, packaged, areas):
         else:
             from migration.issue26_scope import EXAMPLE, expected_example
             if name==EXAMPLE:data=expected_example(data)
+            from migration.issue29_fabric_mass import expected_bytes
+            data=expected_bytes(data,name)
             assert (ROOT/name).read_bytes()==data, name
     import re
     guide=(ROOT/'examples/README.md').read_text('utf8')

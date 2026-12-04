@@ -9,6 +9,7 @@ from rdflib.collection import Collection
 from rdflib.compare import isomorphic
 
 from migration import issue28_process_types as delta
+from migration import issue29_fabric_mass as issue29
 from migration import phase4_contract as p4
 from scripts.validate_public import catalogue_import_closure
 
@@ -49,7 +50,7 @@ def test_exact_delta_preserves_all_other_canonical_axioms_and_earlier_correction
         delta.BASELINE, '--', 'examples', 'shacl', 'mireot', 'dependencies'],
         cwd=ROOT, text=True).splitlines()
     for path in paths:
-        assert (ROOT/path).read_bytes() == baseline(path), path
+        assert (ROOT/path).read_bytes() == issue29.expected_bytes(baseline(path), path), path
 
 
 def test_exactly_eight_process_class_hasvalue_patterns_are_replaced():

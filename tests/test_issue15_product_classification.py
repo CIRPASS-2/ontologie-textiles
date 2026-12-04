@@ -1,5 +1,5 @@
 """Issue 15: bounded CORE reuse and scope clarification regressions."""
-from migration.issue28_process_types import cumulative_bytes as expected_bytes
+from migration.issue29_fabric_mass import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, Literal, URIRef
