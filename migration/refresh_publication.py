@@ -12,7 +12,7 @@ ROOT=v.ROOT
 
 # Issue #9 fragments are inline because their links resolve from the generated document.
 README_CREATORS = 'The twelve domain/shared Textile modules and the network entry-point ontology\n(thirteen canonical Textile graphs in total) identify **Elio Hbeich,\nBOUGACHA Racem, Ivo Ladenius, Andreas Schneider, Jan Merckx and Piero de Sabbata**\nas `dcterms:creator`. The owner-approved creator update preserves the established\nEnglish language-tagged literal representation and all existing creators.\n\n'
-README_ISSUE9 = '## Issue #9 development scope\n\nIssue #9 specifies approved documentation and annotation clarifications to\nthe merged 2.0.0 baseline. These clarifications are prepared for review. Issue #9 alone preserves imports and logical axioms. The combined integration\nuses a separate development version identity.\nSee [the approved issue #9 decisions](docs/decisions/TXT-DEC-016.md).\n\n## Selected CORE sources\n\n| CORE module | Selected upstream version |\n|---|---|\n| ACTOR | 2.2.0 |\n| CON | 2.4.0 |\n| EVENT | 1.0.0 |\n| MAT | 1.1.0 |\n| P_DPP | 2.2.0 |\n| SOC | 2.2.0 |\n\nThese versions are verified from the local source snapshots, not inferred from\nthe local MIREOT version. Textile retains bounded extracts using original CORE\nterm IRIs and an offline-resolvable closure. [Dependencies](docs/DEPENDENCIES.md)\nidentifies snapshot files, hashes, extraction scopes and update responsibilities;\nno upstream commit identifier is asserted without evidence.\n\n'
+README_ISSUE9 = '## Issue #9 development scope\n\nIssue #9 specifies approved documentation and annotation clarifications to\nthe merged 2.0.0 baseline. These clarifications are prepared for review. Issue #9 alone preserves imports and logical axioms. The combined integration\nuses a separate development version identity.\nSee [the public modelling rationale](docs/decisions/TXT-DEC-016.md).\n\n## Selected CORE sources\n\n| CORE module | Selected upstream version |\n|---|---|\n| ACTOR | 2.2.0 |\n| CON | 2.4.0 |\n| EVENT | 1.0.0 |\n| MAT | 1.1.0 |\n| P_DPP | 2.2.0 |\n| SOC | 2.2.0 |\n\nThese versions are verified from the local source snapshots, not inferred from\nthe local MIREOT version. Textile retains bounded extracts using original CORE\nterm IRIs and an offline-resolvable closure. [Dependencies](docs/DEPENDENCIES.md)\nidentifies snapshot files, hashes, extraction scopes and update responsibilities;\nno upstream commit identifier is asserted without evidence.\n\n'
 GUIDE_ISSUE9 = '## Approved issue #9 clarifications\n\n[TXT-DEC-016](decisions/TXT-DEC-016.md) records the retained CORE extraction\narchitecture, the textile-context durability definition, the interpretive\nindicator distinction and the two role-specific concernsProduct properties.\nThese are annotation and documentation changes with no new logical commitments.\nThe existing quantity, SOC, assessment and composition models remain governed by\ntheir own decisions.\n'
 ARCHITECTURE_ISSUE9 = '## Bounded CORE reuse retained for issue #9\n\nTextile reuses original CORE IRIs; an extracted CORE subject is not a duplicate\nTextile term. Bounded MIREOT graphs select CORE axioms and their associated\nsemantic commitments from identifiable local upstream snapshots. This limits\nexposure to unrelated upstream axioms compared with importing entire modules,\nwhile keeping the selected closure reproducible and resolvable offline through\n`catalog-v001.xml`.\n\nThe approved architecture retains these extracts and their existing imports.\nSelection does not guarantee full compatibility or isolate consumers that also\nload other CORE axioms. It creates a maintenance responsibility: monitor upstream\nevolution, compare the full candidate source, and assess changed commitments at\nthe actual Textile reuse boundary before adopting an update. See the\n[dependency review workflow](governance/upstream-dependency-governance.md).\n\n'
 DEPENDENCIES_ISSUE9 = '## Snapshot identity and maintenance\n\nAn upstream module version, a local source snapshot and a local extraction\nversion identify different things. The source files above are the accepted local\nsnapshots; their byte identities are recorded in\n[SHA256SUMS](../dependencies/current-core/SHA256SUMS). The local rebuilt MIREOT\nversion is 2.0.0 and is not an upstream CORE version. No upstream Git commit is\nasserted here: the accepted evidence identifies supplied snapshot bytes and\nembedded module metadata.\n\nThe full upstream candidate sources must be compared for evolution, including\nchanges outside the selected subjects that could affect them. Inference,\nvalidation and exchange impact is assessed against actually reused terms and\naxioms. Adoption and any re-extraction require a separate approved dependency\nupdate; these issue #9 clarifications change neither source bytes nor extracts.\nSee [governance](governance/upstream-dependency-governance.md).\n\n'
@@ -95,22 +95,8 @@ def documentation():
     if text.count('## Approved issue #9 clarifications\n') != 1 or text.count(GUIDE_ISSUE9) != 1:
         raise ValueError('docs/MODELLING_GUIDE.md: expected exactly one approved issue #9 section')
     write('docs/MODELLING_GUIDE.md',text)
-    text=baseline_text('docs/ARCHITECTURE.md')
-    text+='''
-## October 2026 CORE boundary
-
-The runtime has 20 graphs: 13 Textile modules and seven bounded subsets. SOC
-owns substance identity, positive presence, criteria and instructions. CON owns
-the selected product/presence/concentration relations. P_DPP owns quantitative
-property, concentration/threshold anchors and carriers. SI supplies approved units.
-Textile owns structured parts/material groups, scopes, threshold value roles,
-evaluation, source references and free-text instructions. Generic chemicals and
-process executions keep their existing independent types. No general IDENT,
-COMP or LCA integration is added. See [migration guidance](CORE_2026_MIGRATION.md).
-'''
-    text=insert_before(text, '## October 2026 CORE boundary\n', ARCHITECTURE_ISSUE9, 'docs/ARCHITECTURE.md')
-    text=text.replace('Connector contains patterns that are intentionally shared across modules.','Common contains patterns that are intentionally shared across modules; the complete Connector compatibility graph preserves the original term IRIs.')
-    text+='\n## Common identity and legacy Connector\n\nCommon is the canonical shared ontology. The Connector document is a separate\ncomplete compatibility representation, not a Common import shim. Both use the\nexisting `txtcon:` namespace and import the approved SI MIREOT. A consumer\nshould select the appropriate document and catalogue for its purpose.\n'
+    text=(ROOT/'docs/ARCHITECTURE.md').read_text('utf8')
+    assert text.count(ARCHITECTURE_ISSUE9.rstrip()) == 1
     write('docs/ARCHITECTURE.md',text)
     write('docs/PUBLICATION_SCOPE.md',(ROOT/'docs/PUBLICATION_SCOPE.md').read_text('utf8'))
     text=(ROOT/'docs/SOURCE_TRACEABILITY.md').read_text('utf8')
@@ -126,7 +112,7 @@ COMP or LCA integration is added. See [migration guidance](CORE_2026_MIGRATION.m
     write('shacl/README.md',text)
     # These narratives and diagram assets have their own maintenance workflows.
     # Preserve later approved content rather than overwrite it from the archive.
-    for name in ('CHANGELOG.md', 'traceability/README.md', 'docs/governance/nader-review.md',
+    for name in ('CHANGELOG.md', 'traceability/README.md',
                  'docs/governance/upstream-dependency-governance.md', 'diagrams/DIAGRAM_INDEX.md',
                  'examples/README.md', *(f'widoco/sections/{module}/description-en.html'
                  for module in ('soc','associated-materials','recyclability'))):

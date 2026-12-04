@@ -21,7 +21,7 @@ The **current CIRPASS Textile Ontology** is the JRC-grounded community review ca
 Issue #9 specifies approved documentation and annotation clarifications to
 the merged 2.0.0 baseline. These clarifications are prepared for review. Issue #9 alone preserves imports and logical axioms. The combined integration
 uses a separate development version identity.
-See [the approved issue #9 decisions](docs/decisions/TXT-DEC-016.md).
+See [the public modelling rationale](docs/decisions/TXT-DEC-016.md).
 
 ## Selected CORE sources
 
@@ -58,10 +58,10 @@ catalogue serves its own historical closure. Never mix historical and
 development catalogues. Historical bytes are preserved in Git and the frozen
 local package; historical resolution is established only with the deliberately
 selected historical catalogue. Public HTTP dereferencing is outside this evidence.
-See the [issue #12 decision](docs/ISSUE12_MATERIAL_COMPOSITION.md),
+See the [composition guidance](docs/MODELLING_GUIDE.md#issue-12-fibre-composition-and-packaging),
 [CORE migration guide](docs/CORE_2026_MIGRATION.md),
 [1.1.2 catalogue](migration/historical/1.1.2/catalog-v001.xml), and
-[Phase 2B record](migration/PHASE2B_IMPLEMENTATION.md).
+[reproduction guidance](migration/README.md#reproduction).
 
 ## Package contents
 
@@ -168,8 +168,8 @@ See [publication scope](docs/PUBLICATION_SCOPE.md) for the current package manif
 The separately generated [Connector compatibility representation](compat/textile-connector.ttl)
 contains the complete Common non-header graph with the original `txtcon:` term
 IRIs; it imports the SI MIREOT and does not import Common. Load one representation
-for a given purpose with the active catalogue. See the [issue 16 integration
-record](docs/ISSUE16_COMMON_MIGRATION.md) for version and historical resolution.
+for a given purpose with the active catalogue. See the [Common and compatibility
+guidance](docs/MODELLING_GUIDE.md#common-compatibility-and-reference-periods) for version and historical resolution.
 
 ## Cumulative issue #20 integration
 

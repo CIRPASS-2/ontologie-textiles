@@ -79,6 +79,7 @@ def test_cumulative_actual_graph_mutations_are_rejected(fault):
 
 
 def test_active_and_frozen_catalogue_versions_are_separate():
+    phase2.check_frozen()
     import xml.etree.ElementTree as ET
     import subprocess
     raw=subprocess.check_output(['git','show','6e2c2034e90a6883aaf99f18df2504b5f2136376:catalog-v001.xml'],cwd=phase2.ROOT)
@@ -93,12 +94,11 @@ def test_active_and_frozen_catalogue_versions_are_separate():
         assert (URIRef(iri),OWL.versionIRI,URIRef(iri+'/2.0.0')) in graph
 
 
-def test_altered_source_decision_record_is_rejected(monkeypatch):
-    original = Path.read_bytes
+def test_restored_internal_source_decision_record_is_rejected(monkeypatch):
+    original = Path.exists
     def mutated(path):
-        data = original(path)
-        return data + b"altered" if path == phase2.ROOT / phase2.DECISIONS[0] else data
-    monkeypatch.setattr(Path, 'read_bytes', mutated)
+        return True if path == phase2.ROOT / phase2.DECISIONS[0] else original(path)
+    monkeypatch.setattr(Path, 'exists', mutated)
     with pytest.raises(p1.ContractError, match='decision record differs'):
         phase2.verify_source()
 

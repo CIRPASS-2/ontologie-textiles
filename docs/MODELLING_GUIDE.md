@@ -47,7 +47,7 @@ and has no MAT type-property alignment. Physical `txt:TextileFibre` batches
 remain products. Composition fractions, units, schemes and existing constraints
 are preserved. These two OWL bridges are project modelling decisions supported
 by MAT definitions, not alignments prescribed by the JRC study. See the
-[alignment evidence](../migration/MAT_ALIGNMENT.md).
+[preservation and reproduction guidance](../migration/README.md#reproduction).
 
 `dpp:materialPercentage` carries a literal decimal percentage. Textile uses
 `txt:hasFibreMassFraction` to link to a structured `txtcon:QuantitativeValue`
@@ -68,8 +68,8 @@ The five `hasTextualValue` local names belong to distinct IRIs in the
 domain. They are not duplicate declarations of one property. The shared value
 structures remain in Connector; no centralization is required by this review.
 
-See the [Nader review record](governance/nader-review.md) for evidence and
-outstanding governance questions.
+See [upstream dependency governance](governance/upstream-dependency-governance.md)
+for the maintenance and review workflow.
 
 ## Bounded CORE closeMatch compatibility
 
@@ -243,16 +243,8 @@ proofs first verify that complete delta, then restore only those exact
 triples before checking their unchanged historical digests. Notes, metadata,
 classes and properties are not ignored wholesale.
 
-Ten mutation tests demonstrate rejection of unauthorized changes. The frozen
-catalogue and protected external, MIREOT and historical inputs remain
-byte-protected. The three stale WIDOCO/WebVOWL modules are regenerated from
-canonical sources using the established workflow; generated RDF is checked
-for graph equivalence. The original eight failures and their individual
-baselines are documented in the
-[publication finalization record](../migration/PUBLICATION_CANDIDATE_FINALIZATION.md).
-See its linked machine-readable delta and final validation results for the
-current publication candidate. The earlier MAT-only evidence remains an
-unchanged historical proof of that narrower transition.
+The [preservation and reproduction guidance](../migration/README.md#reproduction)
+describes the public contracts and their pinned historical inputs.
 
 ## Approved issue #9 clarifications
 
@@ -298,6 +290,8 @@ profile checks boundary order and compatible timezone representation, but does
 not perform calendar arithmetic or prove boundary-duration consistency. The
 previously documented fraction scalar-presence limitation remains deferred.
 
+<a id="txt-dec-011"></a>
+
 ## Binding individual results to assessed subjects (integration-2026-11.3)
 
 Use `txtass:resultForAssessedAspect` on each independently identifiable
@@ -342,6 +336,8 @@ arbitrary evaluation output can instead be an AssessmentResult.
 See [TXT-DEC-011](decisions/TXT-DEC-011.md).
 
 
+<a id="txt-dec-012"></a>
+
 ## Assessment executions and product events (issue #20 point 2)
 
 Use `txtass:isRepresentedByProductEvent` when a conceptual, product-facing
@@ -356,6 +352,8 @@ their existing EVENT definitions. No links or cardinalities are required.
 See [example 13](../examples/example-13-assessment-product-event-v2.1.0-dev.ttl)
 and [TXT-DEC-012](decisions/TXT-DEC-012.md).
 
+
+<a id="txt-dec-013"></a>
 
 ## Numerical and categorical protocol settings (issue #20 point 3)
 
@@ -390,6 +388,8 @@ See [example 14](../examples/example-14-parameter-values-v2.1.0-dev.ttl) and
 [TXT-DEC-013](decisions/TXT-DEC-013.md).
 
 
+<a id="txt-dec-014"></a>
+
 ## Awarded points on results (issue #20 point 4)
 
 Use `txtass:awardedScoreValue` on an AssessmentResult, including MeasurementResult
@@ -408,6 +408,8 @@ RDFS range typing is classification, not proof of correct data or scoring.
 See [TXT-DEC-014](decisions/TXT-DEC-014.md) and
 [example 15](../examples/example-15-awarded-points-v2.1.0-dev.ttl).
 
+
+<a id="txt-dec-015"></a>
 
 ## Controlled assessment conclusions (issue #20 point 5)
 
@@ -436,6 +438,8 @@ on the aggregate result is a semantic convention documented here, not a new clas
 restriction. See [TXT-DEC-015](decisions/TXT-DEC-015.md) and
 [example 16](../examples/example-16-assessment-outcomes-v2.1.0-dev.ttl).
 
+
+<a id="assessment-times"></a>
 
 ## Assessment execution times (issue #20 point 6)
 
@@ -513,7 +517,7 @@ time is factually correct or constitutes complete OWL DL consistency checking.
 Normative references: [PROV-O](https://www.w3.org/TR/prov-o/),
 [DCMI Date](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/date/)
 and [XML Schema datatypes](https://www.w3.org/TR/xmlschema11-2/).
-See the [implementation evidence](ISSUE20_POINT6_IMPLEMENTATION.md) for the
+See the [implementation evidence](MODELLING_GUIDE.md#assessment-times) for the
 separate authoritative-axiom check and remaining validation limits.
 
 
@@ -539,15 +543,125 @@ agreement between exchange partners.
 
 ## Commodity classification and study context
 
-For complementary commodity-code values, CN edition selection, JRC category
-candidates and the limits of study-scope and technology status, see the
-[issue 15 classification record](ISSUE15_PRODUCT_CLASSIFICATION.md).
+The JRC-derived Textile apparel classification remains unchanged. It describes
+textile product types; CN is a complementary commodity classification. Product
+data may use the CORE P_DPP 2.2.0 `dpp:commodityCode` datatype property. The
+bounded DPP MIREOT copies its complete source declaration. Its domain is
+`dpp:Product`, its range is `xsd:string`, and its CORE comment references ESPR
+Annex III(d). This is not a declaration that the field is mandatory in any
+Textile SHACL profile. Commodity-code literals must be `xsd:string` values,
+preserve leading zeroes, and must not be serialized as integer-typed literals.
+`dpp:hasProductGroup` is not used to encode a CN code.
+
+The classification of an individual product requires its relevant material,
+construction, design and other characteristics and the applicable classification
+rules. Do not infer a commodity code automatically from a JRC category. The
+exchange context must identify the classification system and edition: the literal
+alone records neither edition nor provenance. For mixed editions, dataset-level
+metadata alone is insufficient; agree an assertion-level provenance mechanism.
+A four-digit heading is not an eight-digit CN code.
+
+To resolve a literal, use an agreed normalization that preserves leading zeroes,
+then match the code to `skos:notation` in the selected official edition. Detect
+missing or ambiguous matches and distinguish heading from full code. A CN concept
+URI's numeric suffix is an identifier, not its commodity-code value. Successful
+lookup does not establish correct customs classification. The repository's
+`ref-data/EU-CN` is CN 2021 and must not be assumed valid for 2026. For a 2026
+use case select CN 2026 as applicable, based on [Commission Implementing Regulation
+(EU) 2025/1926](https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj) and the
+[official CN 2026 catalogue](https://data.europa.eu/data/datasets/combined-nomenclature-2026?locale=en).
+Edition selection remains explicit; CN 2026 is not a permanent global default.
+No CN dataset is imported into the Textile closure.
+
+### Traceability: JRC, candidate CN headings and PEFCR
+
+The following headings are **candidates**, not verified formal SKOS mappings or
+codes assigned to individual products. The CN 2026 descriptions are available
+in the [CN 2026 list](https://www.statistik.at/fileadmin/pages/1135/WVZ_2026__CN2-_to_CN8-codes_with_description_EN.pdf).
+The Textile definitions are adapted from [JRC Table 7](https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf).
+[PEFCR Apparel and Footwear v3.1](https://www.2bpolicy.eu/s/PEFCR_v31_final-20260916T141235Z-1-001.zip),
+Table 5, supplies the product-category descriptions below. The download is
+provided by [2B Policy](https://www.2bpolicy.eu/facilitation), which chairs the
+project technical secretariat. The [European Commission announcement](https://environment.ec.europa.eu/news/new-eu-rules-measuring-environmental-impact-clothes-and-shoes-2025-06-25_en)
+provides context. A [Carbonfact-hosted copy](https://www.carbonfact.com/hubfs/A%26FW_PEFCR_v3.1.pdf)
+is also available; it is not a European Commission publication endpoint.
+
+| Textile concept | Candidate CN headings | PEFCR category | Additional conditions and limitations |
+| --- | --- | --- | --- |
+| `txtcs:shirtOrBlouse` | 6105, 6106, 6205, 6206 | Shirts and blouses | Knit/crochet versus other construction, garment type, intended wearer and fibre; base layers may classify elsewhere. |
+| `txtcs:jacketOrCoat` | 6101, 6102, 6103, 6104, 6201, 6202, 6203, 6204 | Jackets and coats | Outerwear versus suit jacket, construction, fibre and coating; special fabrics may lead elsewhere. |
+| `txtcs:dressSkirtOrJumpsuit` | 6104, 6204 for dresses and skirts | Dresses, skirts and jumpsuits | The headings also contain other products; a jumpsuit needs further design and classification analysis. |
+| `txtcs:hat` | 6504, 6505; potentially 6506 | Apparel accessories | Construction, material and use matter; headings include non-hats and other materials. |
+
+The descriptions of candidate headings and PEFCR categories are source evidence;
+their correspondence with a Textile category is a conditional hypothesis.
+`skos:closeMatch`, `skos:broadMatch` and `skos:narrowMatch` require the actual
+concept extents and direction to be justified. A future optional crosswalk may
+be independently versioned and loaded separately, referencing official concept
+URIs without importing the full taxonomy. No such RDF mappings are asserted now.
+
+### Study scope and technology scenarios
+
+Study-scope status and defaults describe the JRC Textile Preparatory Study;
+they are not a legal DPP scope determination for an individual product or an
+adopted ESPR delegated act. The hygiene and cleaning classes remain meaningful
+product classes. BC, BAT and BNAT describe assessment or technology scenarios
+from the JRC study; their presence in the domain ontology does not create a
+mandatory DPP information requirement. Passport-profile separation is deferred
+to issue 18. All technology concepts and assessment uses are retained.
+
+### Compatibility and deferred decisions
+
+No Textile classification, study-scope assertion, technology term, example or
+SHACL requirement is removed. The CORE property domain entails `dpp:Product`
+for a subject using it under RDFS/OWL reasoning; its range is `xsd:string`.
+The property adds no inference of JRC category, CORE product group, CN concept,
+code edition or code correctness. Choosing a crosswalk's edition, provenance,
+individual mappings and governance remains a future owner decision.
 
 ## Care symbols
 
-Care instructions may refer to controlled care-symbol concepts without asserting
-a care execution. See [issue 17](ISSUE17_CARE_SYMBOLS.md) for pilot references,
-source limitations and the future CORE labelling boundary.
+The existing product-to-instruction pattern supports linked digital instructions,
+but does not identify individual care symbols. `CareSymbolConcept` describes a
+controlled representation of a care-labelling symbol. `hasCareSymbol` links a
+`TextileCareInstruction` to such a concept. Instructions describe prescribed
+care; symbols represent treatments or conditions; care methods describe process
+techniques; process executions describe actual operations. Neither instruction
+nor symbol entails an executed care process. Existing care classes and links,
+including `CareMethodConcept` and the digital `dpp:webLink` pattern, are unchanged.
+
+`CareSymbolScheme` is a small pilot, not a complete classification. Two project
+concepts describe normal washing at maximum 70 degrees Celsius and flat drip
+drying. Their references identify ISO 7000 registrations [3096](https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3096)
+and [3101](https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3101),
+both registered 2011-10-16. ISO's registry identifies their care-labelling
+purpose and refers to ISO 3758. [ISO 3758:2023](https://www.iso.org/standard/74401.html)
+is the relevant care-labelling code, and the [GINETEX overview](https://www.ginetex.net/fr/labelling/care-labelling/care-symbols/)
+and [2023 standard preview](https://www.iteh.us/catalog/standards/cen/01e8ee25-4eb1-4c84-b067-f9a4d8cdbf0f/en-iso-3758-2023)
+identify the corresponding treatments. These are Textile concepts informed by
+the registrations, not copied ISO identifiers or verified exact mappings. The
+ISO entries themselves cite ISO 3758 without identifying a particular edition;
+possible graphical differences must be checked individually. No `skos:notation`,
+`skos:exactMatch`, `owl:sameAs`, graphics or normative table is reproduced.
+The source-locator projection marks project decisions as partial; ISO references
+are retained explicitly as `dcterms:references`, not falsely projected as a
+registered external source. [GINETEX](https://www.ginetex.net/en/care-labelling/)
+states that the care graphics are protected trademarks in most countries; their
+reuse and any reproduction of ISO material require a separate rights review.
+
+Example 20 connects one illustrative apparel product to one digital instruction
+with two symbol concepts. It does not assert that a real product qualifies for
+those treatments. Multiple values are permitted, not required; no new SHACL
+requirements, cardinalities or DPP obligations are introduced. Under RDFS and
+OWL, the property domain infers a care instruction and the range infers a care
+symbol concept; neither entails a care execution or process-method concept.
+
+No new CORE class is assumed. A future adopted CORE label model might reference
+existing Textile instructions and composition information, subject to its actual
+published semantics and separate approval, without redefining that information
+as a label. CORE issue #55 is outside Textile governance. Remaining decisions
+include future vocabulary coverage, source and graphic licensing, ISO edition
+management, and any optional exchange profile or CORE alignment.
 
 ## Product scope of assessments, durability and indicators
 
@@ -645,3 +759,122 @@ restriction violation. These are subclass conditions, not sufficient definitions
 for classifying an occurrence as a specialised event or a route. They do not
 constrain every additional value to the same filler class. Existing property
 ranges and process execution/product event hierarchies continue to apply.
+
+## Process parameters and settings
+
+Process parameter types and concrete settings have distinct roles. A process-type
+individual can identify a parameter, while an execution records its setting and
+structured numerical or categorical value. This follows the Common modelling
+pattern; JRC Tables 181–182 and Section 9.2.2.2 provide domain motivation, not
+a verbatim OWL specification. Quantitative values retain their value, unit and
+quantity-kind roles.
+
+## Reference durations
+
+A reference duration is a structured quantitative value. Reference periods may
+use two boundaries, one boundary and a duration, or a duration alone. The shared
+profile accepts positive SI seconds, minutes, hours or days and time quantity
+kind when supplied. No calendar arithmetic or automatic consistency between
+boundaries and duration is asserted.
+
+## Qualitative characteristic values
+
+A qualitative structural-characteristic value can be represented textually.
+This project modelling pattern is motivated by JRC Annex 13.10.2, Tables
+177–182; those tables do not themselves prescribe this OWL representation.
+Structured numerical values remain separate from textual descriptions.
+
+## Source context and usage limits
+
+The structured-value rationale distinguishes a numerical value from the property
+being described, with SI measurement units and quantity kinds. The recorded SI
+reference is Reference Point v1.0.0, `si.ttl`, `si:MeasurementUnit` and
+`si:QuantityKind`. JRC Annex 13.10.2, Tables 177–182 motivate measurable textile
+characteristics; process settings are additionally motivated by Tables 181–182
+and Section 9.2.2.2. These are project formalisations, not claims that JRC
+publishes the ontology's OWL value structure.
+
+### Recycled-content declarations
+
+The JRC Preparatory Study (section 9.2.4, printed page 130, lines 3488-3509)
+distinguishes retail-stage discarded unsold textiles from industrial production
+waste. Section 9.2.5.4 and the JRC DPP study (section 7.3, footnote 45) explain
+that ISO terminology uses different categories. Recycled-input origin and the
+stage at which textile waste is generated remain separate dimensions.
+`preConsumerRecycledContent` uses the JRC retail-stage meaning; all three
+source IRIs and their SKOS memberships remain unchanged.
+
+`hasRecycledContentDeclaration` has one OWL union domain containing
+`dpp:Product` and `dpp:MaterialOfComposition`, retaining its original range.
+No material-to-product subclass axiom is added. RDFS and OWL RL reasoning do
+not infer that an ordinary material constituent is a product from this link.
+
+A declaration's fraction, recycled mass and reference mass concern its subject
+and follow the applicable methodology. `hasReferenceProductMassValue` retains its
+original product mass definition and IRI. The new
+`hasReferenceMaterialMassValue` denotes the reference mass of the material
+constituent. It is a project modelling extension; the JRC source describes
+product-level information and does not mandate this new property. Product mass
+excludes trims where required by the applicable methodology.
+
+Use one declaration per source and fraction. Example 18 uses two declarations
+for a 0.4 kg polyester constituent: 0.08 kg pre-consumer (0.20) and 0.12 kg
+post-consumer (0.30). Example 11 remains the unchanged product declaration with
+verification. Automatic mapping to CORE is not justified without checking the
+denominator, percentage convention, origin categories and value associations.
+
+The SHACL profile requires one origin and one fraction; recycled mass and one
+reference mass must be supplied together or both omitted. It rejects supplying
+both reference properties, even for the same value node, and checks units,
+positive reference mass, nonnegative recycled mass and ratio consistency. If
+all linked subjects are typed exclusively as products, the product property is
+required when masses are present; if exclusively as materials, the material
+property is required. When a declaration has no linked subject, an untyped or
+dual-typed subject, or mixed product and material subjects, the data does not
+establish a unique reference kind. SHACL accepts either single reference
+property in that case, so producers must identify the subject and basis. This
+is an application-profile limitation, not an OWL disjointness assertion.
+
+`verifiesRecycledContentDeclaration` remains available. Product assessment
+properties and semantics are unchanged. A complete assessment directly targeting
+a constituent is not provided; `assessesProduct` must not be used on an ordinary
+constituent merely to imply such support.
+
+### Reuse and preparation for reuse
+
+`txtprc:ReuseProcess` means a process in which a textile product or component
+that is not waste is used again for its original purpose. Directive 2008/98/EC
+Article 3(13) provides the legal definition, explicitly cited in the class;
+JRC Table 8 remains textile-domain evidence. The existing adapted-definition
+classification remains appropriate because the legal definition is adapted to
+the Textile domain. This clarifies the existing IRI
+and may affect how previous instances are interpreted; no instance is silently
+reclassified.
+
+`txtprc:PreparingForReuseProcess` is a recovery process consisting of checking,
+cleaning or repairing a textile product or component that has become waste so
+that it can be reused without other pre-processing. Its legal basis is Directive
+2008/98/EC Article 3(16). The JRC Preparatory Study section 9.2.6.1, printed
+page 145, lines 4049-4053, discusses preparing for reuse as a textile waste
+management pathway. The legal source is linked using `dcterms:references`; the
+JRC source is separately recorded using `dcterms:source` and the project
+traceability projection. Introducing a dedicated Textile class is a project
+modelling decision, not a claim of an enacted ESPR DPP data requirement.
+
+Both classes remain or are placed under `txtprc:EndOfLifeProcess`. That existing
+superclass covers processes at or after the end of a use phase, including the
+end of use by one holder. Another holder may reuse the product for its original
+purpose without it becoming waste. Class membership alone does not entail legal
+waste status. The definitions state the legal conditions, but current OWL and
+SHACL profiles neither establish nor verify each input product's legal waste
+status; data producers must select and support the appropriate classification.
+
+No equivalence, disjointness, or subclass relation between the two process types is asserted, and preparing for reuse is not a
+subclass of repair. Example 19 illustrates two process executions with existing
+process type links; non-waste is context, not a formal negative status claim.
+
+Recycling collection and schemes, `txtrec:TextileWaste` and its product
+superclass, recycling routes, assessments, CORE and MIREOT remain unchanged.
+The ontology has no new temporal waste status, legal operation code mapping or
+generic collection architecture. Waste status is not automatically established
+by a process type. Existing product/waste inferences and example 11 are retained.

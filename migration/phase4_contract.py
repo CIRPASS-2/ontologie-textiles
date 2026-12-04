@@ -11,6 +11,7 @@ from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, SH, XSD
 from rdflib.collection import Collection
 from migration import integration_contract as p1
+from migration import public_records as records
 from migration import phase3_preflight as p3
 from migration import issue26_scope as issue26
 from migration import issue27_disjointness as issue27
@@ -51,6 +52,8 @@ ISSUE20_RECORDS = (
 )
 
 def blob(commit,path):
+    if commit == SOURCE:
+        return records.source_blob(commit, path, ROOT)
     return subprocess.check_output(['git','show',commit+':'+path],cwd=ROOT)
 
 def source_graph(path):
@@ -305,8 +308,9 @@ def validate():
     for path in ISSUE20_RECORDS:
         expected_record=blob(SOURCE,path)
         if path==issue26.EXAMPLE:expected_record=issue26.expected_example(expected_record)
-        p1.require((ROOT/path).is_file() and (ROOT/path).read_bytes()==expected_record,
+        p1.require(records.current_record_matches(path, expected_record, ROOT),
                    'Approved issue 20 source record changed: '+path)
+    records.verify_transition(ROOT)
     actual=p1.parse_turtle((ROOT/SHAPES).read_text(encoding='utf8'),SHAPES)
     p1.require(isomorphic(actual,expected_shapes()),'Unauthorized quantitative SHACL graph')
     source_graph(PROFILE)

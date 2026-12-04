@@ -1,4 +1,5 @@
 """Exact approved MAT bridge and reproducible evidence against the frozen baseline."""
+from migration.public_records import output_path as working_path
 import hashlib
 import json
 import subprocess
@@ -249,7 +250,7 @@ def record():
                   annotation_rendering_idempotent_modules=12,
                   widoco_links={k: value for k, value in links.items() if k != 'references'},
                   reasoning_limit='RDFS and OWL RL regression coverage; no complete OWL DL consistency proof.')
-    (ROOT / 'migration/approved-candidate-results.json').write_text(
+    working_path(ROOT, 'migration/approved-candidate-results.json').write_text(
         json.dumps(report, indent=2) + '\n', encoding='utf8', newline='\n')
     print('Candidate evidence: 7 additions, 6 removals; 22 classified concepts; 2 inferred example edges; 48 exports; 0 broken links.')
 

@@ -4,16 +4,18 @@ from pathlib import Path
 import hashlib
 from functools import lru_cache
 import subprocess
+import tempfile
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
 from rdflib.compare import graph_diff, isomorphic, to_isomorphic
 from rdflib.namespace import DCTERMS
 from migration import integration_contract as p1
+from migration import public_records as records
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = '196fdf762eb75faec00b7627994e9c445efebcbf'
 VERSION = 'integration-2026-11.1'
 SUFFIX = '/dev/' + VERSION
-FROZEN = ROOT.parent / 'dpp-textiles-frozen-2.0.0'
+FROZEN = Path(tempfile.gettempdir()) / 'cirpass-textile-frozen-2.0.0' / p1.BASELINE
 CORE = 'ontology/textile-core.ttl'
 AM = 'ontology/textile-associated-materials.ttl'
 T = Namespace('https://w3id.org/eudpp/textile-core#')
@@ -75,11 +77,11 @@ def apply_changes(graph, remove, add):
 def verify_source():
     """Independent exact source verification from the two named Git commits."""
     try:
-        approved = subprocess.check_output(['git','show',SOURCE+':'+DECISIONS[0]], cwd=ROOT)
-        actual = (ROOT/DECISIONS[0]).read_bytes()
+        approved = records.source_blob(SOURCE, DECISIONS[0], ROOT)
+        matches = records.current_record_matches(DECISIONS[0], approved, ROOT)
     except (OSError, subprocess.CalledProcessError) as exc:
         raise p1.ContractError('Issue 12 decision record unavailable') from exc
-    p1.require(actual == approved, 'Issue 12 decision record differs from approved source')
+    p1.require(matches, 'Issue 12 decision record differs from approved source')
     for path in sorted(p1.APPROVED_FILES):
         raw=subprocess.check_output(['git','show',p1.BASELINE+':'+path],cwd=ROOT).decode('utf8')
         base=p1.parse_turtle(raw,path)
@@ -87,8 +89,7 @@ def verify_source():
         expected=apply_changes(base,rem,add)
         vr,va=version_transition(expected,path,'/2.1.0-issue12-dev','2.1.0-issue12-dev')
         expected=apply_changes(expected,vr,va)
-        source=p1.parse_turtle(subprocess.check_output(['git','show',SOURCE+':'+path],cwd=ROOT).decode('utf8'),path)
-        p1.require(isomorphic(expected,source),'Unapproved source graph difference: '+path)
+        p1.require(records.source_graph_matches(SOURCE,path,expected,ROOT),'Unapproved source graph difference: '+path)
 
 
 def check_subject_predicate_overlaps(entries):
@@ -193,6 +194,10 @@ def expected_catalogue():
 def check_frozen(frozen=None):
     """Verify immutable baseline bytes and single-catalogue offline resolution."""
     from scripts.validate_public import catalogue_import_closure
+    if frozen is None and not FROZEN.exists():
+        from migration.reconstruct_frozen_2_0_0 import reconstruct
+        FROZEN.parent.mkdir(parents=True, exist_ok=True)
+        reconstruct(FROZEN)
     frozen = Path(frozen) if frozen is not None else FROZEN
     p1.require(frozen.is_dir(),'Frozen 2.0.0 package missing')
     sha=subprocess.check_output(['git','show',p1.BASELINE+':SHA256SUMS'],cwd=ROOT)

@@ -31,7 +31,7 @@ in Git history. See [dependencies](DEPENDENCIES.md) and
 Historical 2.0.0 bytes are preserved in Git and in the frozen local package.
 A deliberately selected historical catalogue resolves its offline closure; this
 does not verify public HTTP dereferencing or deployment. See the
-[issue #12 decision](ISSUE12_MATERIAL_COMPOSITION.md),
+[composition guidance](MODELLING_GUIDE.md#issue-12-fibre-composition-and-packaging),
 [CORE migration guide](CORE_2026_MIGRATION.md), and the
 [1.1.2 historical catalogue](../migration/historical/1.1.2/catalog-v001.xml).
 

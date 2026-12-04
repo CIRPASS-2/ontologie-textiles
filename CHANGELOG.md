@@ -21,7 +21,7 @@ Removed the obsolete local skos:closeMatch declaration from Textile Connector
 and corrected the fibre-composition and PackagingMaterial modelling notes.
 Candidate version identities, six creators, CORE/MIREOT inputs and historical
 bytes remain unchanged. See the
-[finalization record](migration/PUBLICATION_CANDIDATE_FINALIZATION.md).
+[preservation and reproduction guidance](migration/README.md#reproduction).
 
 ## Final creator metadata update - 2026-10-27
 
@@ -31,7 +31,7 @@ BOUGACHA Racem. Canonical graphs change only by those 52 creator triples.
 Regenerated all twelve WIDOCO modules and the network landing page. The owner
 also approved normalizing 27 previously inconsistent non-Turtle documentation
 exports to their canonical sources; exact differences are recorded in
-[creator update evidence](migration/CREATOR_UPDATE.md). Candidate version and
+[creator export differences](migration/creator-export-differences.json). Candidate version and
 semantic axioms are unchanged.
 
 ## 2.0.0 candidate — 2026-10-27
@@ -53,7 +53,7 @@ Historical catalogue isolation; attribution for 42 copied SOC definitions;
 inverse and non-textile component membership; evaluation ownership; complete
 96-resource mapping inventory; explicit converter failures; metadata and E10
 restoration; bounded CON fidelity; additional constraint regressions.
-See [correction evidence](migration/AUDIT_CORRECTIONS.md).
+See [reproduction guidance](migration/README.md#reproduction).
 
 ## 1.1.2 historical baseline
 

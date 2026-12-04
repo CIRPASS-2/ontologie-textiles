@@ -51,12 +51,12 @@ available; neither changes the scope into a complete DPP specification:
 
 Temporary guards constructed for focused tests are test code, not shipped
 application profiles or additional public-validator selections. In particular,
-the issue #20 source implementation records describe test-only guards for
+the regression fixtures contain test-only guards for
 assessment outcomes and execution times; no production guard for those values
 is supplied here. Passing the default profiles does not validate those fields.
-See the [cumulative integration record](../migration/PHASE4_IMPLEMENTATION.md)
-and the [point-5](../docs/ISSUE20_POINT5_IMPLEMENTATION.md) and
-[point-6](../docs/ISSUE20_POINT6_IMPLEMENTATION.md) source records.
+See the [reproduction guidance](../migration/README.md#reproduction)
+and the [outcome guidance](../docs/MODELLING_GUIDE.md#txt-dec-015) and
+[timing guidance](../docs/MODELLING_GUIDE.md#assessment-times).
 
 ## SoC reporting details
 

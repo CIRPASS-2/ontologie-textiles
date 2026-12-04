@@ -77,7 +77,7 @@ See [migration guidance](CORE_2026_MIGRATION.md).
 Canonical Common and the complete Connector compatibility representation both
 use the approved unchanged SI MIREOT. CORE and all MIREOT snapshots remain
 byte-protected; no unconditional quantitative CORE alignment is introduced.
-The [integration record](ISSUE16_COMMON_MIGRATION.md) describes offline routing.
+The [Common and compatibility guidance](MODELLING_GUIDE.md#common-compatibility-and-reference-periods) describes offline routing.
 
 ## CORE LCA reference (issue #10)
 
@@ -88,11 +88,56 @@ SHA-256 `39a523d6ef6202a1247359a4cf4c151e4b0aee42046c1b5c3b6bcef7a2b3c71b`.
 No upstream commit or independently verified download URL is asserted. Its
 embedded licence is CC BY 4.0. The catalogue resolves both identifiers to
 this snapshot for explicit offline use; catalogue mappings do not import it.
-See [issue #10 reuse notes](ISSUE10_LCA_REUSE.md).
+See [LCA reuse guidance](#lca-relationships-and-reference-individual-limits).
 
 ## CORE commodity code (issue #15)
 
 The DPP extract additionally copies the complete seven-triple source declaration
 for `dpp:commodityCode` from the unchanged P_DPP 2.2.0 snapshot. It retains its
 original IRI, Product domain, string range and upstream annotations. See
-[the classification implementation record](ISSUE15_PRODUCT_CLASSIFICATION.md).
+[classification guidance](MODELLING_GUIDE.md#commodity-classification-and-study-context).
+
+### LCA relationships and reference-individual limits
+
+The supplied LCA 3.1 source has no
+`owl:imports` declarations; its descriptive dependency text mentions ACTOR
+and P_DPP via CON. Its origin and digest are recorded in [Dependencies](DEPENDENCIES.md).
+
+`TextileProduct` is a subclass of CORE `Product`. CORE Connector defines
+`hasLCAStudy` with domain `Product` and range `LCAStudy`; this relationship
+is available when the upstream Connector is loaded, but is not in the active
+Textile MIREOT. CORE LCA defines `followsPEFCR` from `LCAStudy` to `PEFCR`.
+It also defines `hasComplianceDeclaration` from `LCAStudy` to
+`ComplianceDeclaration` and `referenceToComplianceSystem` from that
+declaration to `ComplianceSystem`. These domains and ranges entail the
+respective subject and object types when used. `PEFCR` and `ComplianceSystem`
+are separately declared subclasses of `Source`; no subclass, equivalence,
+or disjointness between the two is asserted by this integration. A compliance
+declaration is a separate claim, not implied by following a PEFCR.
+
+Textile assessment already supplies `TestingStandard`, `AssessmentStandard`,
+`definesMethod`, `isDefinedByStandard`, `appliesMethod` and `assessesProduct`.
+Existing CORE and Textile terms can express product studies, followed PEFCRs,
+explicit compliance claims, standards and methods without a new Textile property
+or a redundant `TextileProduct` relationship. LCA and Textile assessment are
+not asserted to be interchangeable; no extra domain or range is introduced.
+
+The [optional reference dataset](../examples/issue10-textile-reference-individuals.ttl)
+provides one CORE `PEFCR` individual and two `TestingStandard` individuals,
+using illustrative `https://example.org/textile/issue10#` identifiers,
+existing semantics and official reference pages. It does not assert
+a study, compliance claim, regulatory obligation or standard-to-method link.
+Load the dataset and the relevant CORE and Textile graphs explicitly. It is
+not imported into a versioned ontology; this preserves the exact committed
+`integration-2026-11.3` graph identities. Choosing to make these references
+part of an ontology release requires an owner-approved new version and
+placement. No LCA MIREOT is warranted because no active Textile ontology uses
+LCA terms. The catalogue mappings enable explicit offline access only.
+
+The PEFCR is represented as a `PEFCR`, not also as a `ComplianceSystem`:
+whether a distinct compliance-system representation should be curated remains
+a governance decision. ISO confirms [4484-1](https://www.iso.org/standard/82238.html)
+and [4484-3](https://www.iso.org/standard/81035.html) as distinct published
+2023 testing standards. The [Commission](https://environment.ec.europa.eu/news/new-eu-rules-measuring-environmental-impact-clothes-and-shoes-2025-06-25_en)
+describes the apparel and footwear PEFCR; no delegated-act requirement is
+asserted. Future passport requirements remain outside this change.

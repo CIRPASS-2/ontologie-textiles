@@ -6,7 +6,7 @@ MAT classification alignment. Other diagrams retain their accepted baseline byte
 Views are illustrative; Turtle remains the axiom authority. The historical Connector
 diagram depicts the retained `txtcon:` namespace; Textile Common is now canonical,
 and Connector remains a complete compatibility representation. See
-[the migration guidance](../docs/ISSUE16_COMMON_MIGRATION.md).
+[the migration guidance](../docs/MODELLING_GUIDE.md#common-compatibility-and-reference-periods).
 
 | Module | Classes | Object properties | Datatype properties | SKOS concepts | SKOS schemes |
 |---|---:|---:|---:|---:|---:|

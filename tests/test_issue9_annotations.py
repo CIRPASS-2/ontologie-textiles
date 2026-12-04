@@ -69,7 +69,6 @@ def test_documentation_generation_preserves_content_and_tracks_inputs(monkeypatc
     changed_scopes = json.loads(json.dumps(scopes))
     changed_scopes['soc']['copied_triples'] = original_count + 17
     original_read = Path.read_text
-    original_baseline = refresh.baseline_text
     outputs = {}
     state = {'perturbed': False}
 
@@ -79,13 +78,8 @@ def test_documentation_generation_preserves_content_and_tracks_inputs(monkeypatc
         text = original_read(path, *args, **kwargs)
         if state['perturbed'] and path == m.ROOT / 'docs/MODELLING_GUIDE.md':
             text += '\nAn independently maintained guide section.\n'
-        return text
-
-    def baseline(path):
-        text = original_baseline(path)
-        if state['perturbed'] and str(path).replace('\\', '/') == 'docs/ARCHITECTURE.md':
-            text = text.replace('## Modelling principles',
-                                'Independently maintained baseline material.\n\n## Modelling principles')
+        if state['perturbed'] and path == m.ROOT / 'docs/ARCHITECTURE.md':
+            text += '\nIndependently maintained architecture material.\n'
         return text
 
     def derive(graph):
@@ -98,7 +92,6 @@ def test_documentation_generation_preserves_content_and_tracks_inputs(monkeypatc
 
     monkeypatch.setattr(Path, 'read_text', read)
     monkeypatch.setattr(Path, 'write_bytes', lambda self, data: len(data))
-    monkeypatch.setattr(refresh, 'baseline_text', baseline)
     monkeypatch.setattr(refresh.v, 'derive', derive)
     monkeypatch.setattr(refresh, 'write', capture)
 
@@ -137,7 +130,7 @@ def test_documentation_generation_preserves_content_and_tracks_inputs(monkeypatc
     refresh.documentation()
     assert f'| {original_count + 17} |' in outputs['docs/DEPENDENCIES.md']
     assert f'The projection contains {len(resources) + 1} resources and {len(evidence) + 1} evidence rows:' in outputs['docs/SOURCE_TRACEABILITY.md']
-    assert 'Independently maintained baseline material.' in outputs['docs/ARCHITECTURE.md']
+    assert 'Independently maintained architecture material.' in outputs['docs/ARCHITECTURE.md']
     assert 'An independently maintained guide section.' in outputs['docs/MODELLING_GUIDE.md']
     for path, parts in fragments.items():
         for part in parts:

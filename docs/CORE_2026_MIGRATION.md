@@ -1,7 +1,6 @@
 # October 2026 CORE migration — 2.0.0 candidate
 
-The [final reconciliation](../migration/TEXTILE_CORE_2026_FINAL_RECONCILIATION.md)
-and OD-01 through OD-06 authorise this breaking migration. The accepted baseline
+This guide records the CORE migration patterns and compatibility boundaries. The accepted baseline
 is preserved independently. The subsequent owner-approved creator update adds
 Ivo Ladenius, Andreas Schneider, Jan Merckx and Piero de Sabbata alongside
 Elio Hbeich and BOUGACHA Racem on all 13 Textile ontology headers. Release
@@ -110,3 +109,63 @@ manual review. It preserves RDF literals verbatim. Quantitative-wrapper mappings
 are context dependent and must complete the checked field-transfer stage; the
 mapping inventory does not assert equivalences. Bare or incomplete legacy
 presences are rejected before projection.
+
+## Modelling rationale and compatibility
+
+Positive SoC relationships entail SubstanceOfConcern. Qualification applicability
+remains presence-scoped. Generic TextileChemicalSubstance remains a Substance.
+Concentration is mandatory only in the separately selected complete-report
+profile. Structured locations, material groups, denominators, regulatory source
+references, thresholds, evaluations and free-text instructions remain Textile-owned.
+
+Exact/maximum/range threshold expression roles specialise the existing common
+QuantitativeValue. The common quantitative SHACL profile permits precisely these
+three roles: ordinary values still require their scalar; maximum and range roles
+receive their own scalar/endpoint validation. Its ban on arbitrary new quantity
+subclasses remains. The threshold roles extend the scalar-only pattern without changing
+the requirements for ordinary quantitative values.
+
+Concentration wrappers are removed only when uniquely owned and metadata do not
+conflict. Node correspondence records the transfer. Unknown identifier schemes
+remain unknown. Mass fractions retain their decimal ratios and use approved SI
+unit identities; no unit owl:sameAs is introduced.
+
+An evaluation refers to an explicitly applicable threshold interpreted in that
+concentration's scope. Explicit threshold basis/level/part overrides must agree.
+For non-negative mass fractions, maximum-only reports represent [0, maximum].
+Strictly separated intervals support BelowThreshold/AboveThreshold. Exact equality
+supports AtThreshold; overlapping intervals support only an indeterminate result.
+These vocabulary values assert a comparison, not compliance or exemption.
+
+The 42 retained definitions/comments copied from SOC 0.1.2 DRAFT are adapted
+external content, attributed to that ontology and their exact source resources
+under CC BY 4.0. The local namespace, scope, constraints and alignment remain
+Textile decisions. These decisions do not make the copied text source-free.
+The [statement inventory](../migration/legacy-soc-attribution.json) retains
+this attribution separately from the project rationale.
+
+Product membership follows forward hasPart, inverse isPartOfProduct and
+hasNonTextileComponent edges, in the same direction away from the owning
+product. It never follows arbitrary material references or crosses to another
+product. The inverse axiom is restored. Evaluations attached to a presence
+must evaluate a concentration owned by that presence.
+
+The product-group-list property's domain is restored to TextileTypeDQualification,
+retaining its OWL criterion-D inference. The SVHC-list property's common CORE
+qualification domain is intentional: the candidate has no separate Textile type-A
+class. Its SHACL constraint requires explicit CriterionA. This avoids inventing
+a type-A class or silently inferring a criterion from a source link. Both cases
+are tested. Criterion D likewise remains explicit for RDFS validation.
+
+The public txtsoc:appliesToProduct IRI is retained and labelled "qualification
+applies to product". Its domain is SoCQualificationAssertion; the homonymous
+CORE `dpp:appliesToProduct` property has `dpp:DPP` as its domain and
+`dpp:Product` as its range in the selected P_DPP 2.2.0 snapshot. The local
+`txtsoc:appliesToProduct` has `dpp:SoCQualificationAssertion` as its domain.
+They are distinct properties without a bridge: aligning the local property as a
+CORE subproperty would classify a qualification assertion as a DPP. Examples and shapes consistently use the txtsoc property.
+
+The CON selection excludes unused concernsProduct (and its ProductEvent support),
+and includes SubstanceManagementInstruction with its complete source superclass
+axiom to DigitalInstruction and necessary supporting declarations. Each selected
+subject remains graph-isomorphic to the supplied source; no blanket import is added.

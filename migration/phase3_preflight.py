@@ -11,6 +11,7 @@ from rdflib.compare import graph_diff, isomorphic, to_isomorphic
 from rdflib.namespace import DCTERMS
 from migration import phase2b_contract as phase2
 from migration import integration_contract as p1
+from migration import public_records as records
 from scripts import generate_common_connector as compat
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +38,7 @@ COMMENTS = {
 
 
 def source_blob(path, digest):
-    raw = subprocess.check_output(['git', 'show', SOURCE + ':' + path], cwd=ROOT)
+    raw = records.source_blob(SOURCE, path, ROOT)
     p1.require(hashlib.sha256(raw).hexdigest() == digest, 'Approved issue 16 source bytes changed: ' + path)
     return raw
 
@@ -94,9 +95,7 @@ def verify_issue16_source():
         for subject, old in COMMENTS.get(path, {}).items():
             replace_literal(expected, subject, RDFS.comment, Literal(old, lang='en'),
                             Literal(old.replace('Textile Connector', 'Textile Common'), lang='en'))
-        raw = subprocess.check_output(['git', 'show', SOURCE + ':' + path], cwd=ROOT)
-        actual = p1.parse_turtle(raw.decode('utf8'), path)
-        p1.require(isomorphic(expected, actual), 'Unexpected issue 16 source transition: ' + path)
+        p1.require(records.source_graph_matches(SOURCE, path, expected, ROOT), 'Unexpected issue 16 source transition: ' + path)
     check_source_payload()
     source_blob(SHAPES, SHAPES_SHA256)
     source_blob('shacl/README.md', SHACL_README_SHA256)

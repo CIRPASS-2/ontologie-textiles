@@ -1,14 +1,14 @@
 """Option B compatibility generator checks against the approved source graph."""
-import subprocess
 from rdflib import Graph, OWL, URIRef
 from rdflib.compare import isomorphic
 from scripts import generate_common_connector as gen
+from migration.public_records import source_blob
 
 SOURCE = 'b05927c3e32ff0d0b82ce6d5a55dc60665f9168f'
 
 
 def source_common():
-    raw = subprocess.check_output(['git', 'show', SOURCE + ':ontology/textile-common.ttl'], cwd=gen.ROOT)
+    raw = source_blob(SOURCE, 'ontology/textile-common.ttl', gen.ROOT)
     return Graph().parse(data=raw.decode('utf8'), format='turtle')
 
 

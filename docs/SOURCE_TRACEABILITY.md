@@ -66,3 +66,18 @@ does not project definition/comment text or modelling notes, so the unchanged
 projection is intentional. [TXT-DEC-016](decisions/TXT-DEC-016.md) records
 the clarification. Historical SOC statement attribution remains unchanged in
 `migration/legacy-soc-attribution.json` even where current annotations are clarified.
+
+## Modelling evidence and typical relations
+
+`evidenceStatus` and `modellingNote` distinguish explicit source evidence,
+adaptation and project reconstruction. The Common relation-modelling pattern
+uses annotations such as `typicalInfluenceOn` and `typicallyContributesTo` to
+document contextual motivation; these are not deterministic causal OWL rules.
+The recorded project references are Common Modelling Rules, sections 3, 7 and 8
+(lines 48–85 and 224–240), and the Relation Modelling Policy. Those references
+identify project rationale, not external scientific publications.
+
+The stable TXT-DEC pages link to maintained public explanations. Their identifiers
+and the ontology's existing sourceLocator literals are retained for compatibility.
+Scientific source citations, evidence classifications and the traceability CSVs
+remain independent of the presentation of project rationale.
