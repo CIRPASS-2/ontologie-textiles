@@ -3,6 +3,7 @@
 Git is used only to read the accepted audit input, never to change the worktree.
 The independent regression tests use current files without needing Git.
 """
+from migration.public_records import output_path as working_path
 import json
 import subprocess
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS
@@ -54,7 +55,7 @@ def reproduce():
         result[label]=rows
     assert [result['accepted'][c]['conforms'] for c in ('CE6','CE7','CE8')]==[True,False,False]
     assert [result['corrected'][c]['conforms'] for c in ('CE6','CE7','CE8')]==[False,True,True]
-    (m.ROOT/'migration/audit-counterexample-results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8',newline='\n')
+    working_path(m.ROOT, 'migration/audit-counterexample-results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8',newline='\n')
 
 
 def verify_accepted_attribution():

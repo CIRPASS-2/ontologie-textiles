@@ -1,4 +1,5 @@
 """Prepare exact pre-push evidence, then record successful final validation gates."""
+from migration.public_records import output_path as working_path
 import argparse
 import collections
 import hashlib
@@ -21,7 +22,7 @@ RESULT='migration/final-pre-push-results.json'
 
 
 def write(name,value):
-    (ROOT/name).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8',newline='\n')
+    working_path(ROOT, name).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8',newline='\n')
 
 
 def original(name):
@@ -114,20 +115,20 @@ def prepare():
 
 
 def finalize():
-    tree=ET.parse(ROOT/'migration/validation-pytest.xml');suites=list(tree.getroot().iter('testsuite'))
+    tree=ET.parse(working_path(ROOT, 'migration/validation-pytest.xml'));suites=list(tree.getroot().iter('testsuite'))
     counts={key:sum(int(s.attrib.get(key,0)) for s in suites) for key in ('tests','failures','errors','skipped')}
     assert counts==dict(tests=205,failures=0,errors=0,skipped=0),counts
     for suite in suites:suite.attrib.pop('hostname',None)
-    (ROOT/'migration/validation-pytest.xml').write_bytes(ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True)+b'\n')
+    working_path(ROOT, 'migration/validation-pytest.xml').write_bytes(ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True)+b'\n')
     modes={};keys=('examples_conformant','shacl_scenarios','reasoning_scenarios','rdfs_negative_control')
     for name in ('partial','complete'):
         runtime=json.loads((ROOT/f'pre-push-{name}-result.json').read_text('utf8'))
         modes[name]={key:runtime[key] for key in keys}
         assert list(modes[name].values())==[11,16,6,'passed']
-    result=json.loads((ROOT/RESULT).read_text('utf8'))
+    result=json.loads(working_path(ROOT, RESULT).read_text('utf8'))
     result.update(status='passed',pytest=counts,public_validation_modes=modes)
     write(RESULT,result)
-    report=json.loads((ROOT/'migration/validation-results.json').read_text('utf8'))
+    report=json.loads(working_path(ROOT, 'migration/validation-results.json').read_text('utf8'))
     report.update(pytest=counts,public_validation_modes=modes,
                   final_pre_push_corrections=dict(baseline_commit=BASELINE,status='passed',owner_decision='Option B',
                    canonical_non_metadata_rdf_differences=0,removed_metadata_triples=36,added_metadata_triples=45,
@@ -136,7 +137,7 @@ def finalize():
                    local_broken_links=0,protected_files_unchanged=True,local_only=True))
     report['nonfatal_warnings']=['Twelve RDFLib JSON-LD deprecation warnings in pytest; WIDOCO optional changelog retrieval and existing configuration/logging warnings. See final-pre-push-results.json limitations.']
     write('migration/validation-results.json',report)
-    inv=json.loads((ROOT/'migration/change-inventory.json').read_text('utf8'))
+    inv=json.loads(working_path(ROOT, 'migration/change-inventory.json').read_text('utf8'))
     inv['pre_push_correction_baseline']=BASELINE
     entries=inventory_since(BASELINE)
     inv['entries_since_pre_push_correction_baseline']=entries

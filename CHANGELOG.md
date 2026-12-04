@@ -1,5 +1,54 @@
 # Changelog
 
+
+## 2.1.0 - 2026-12-04
+
+Prepared from the approved cumulative integration and public cleanup. Product
+property scopes now use TextileProduct where appropriate; durability disjointness
+and pilling annotations are consistent; process-type restrictions use class
+fillers; Example 02 expresses 145 g/m^2 as 0.145 kg/m^2. Common is canonical with
+the retained Connector term namespace; Connector remains a separate compatibility
+resource. The twelve module references and complete network reference are
+generated from the release sources. The complete reference retains all 911
+Textile-defined resources; its primary RDF downloads are the canonical network
+entry point with twelve imports. The merged rendering input is temporary and
+excluded from RDF distribution. Internal working records remain archived
+outside the current package; stable TXT-DEC pointers and scientific provenance
+are preserved. Publication and tagging remain pending.
+
+Compatibility implications of the semantic corrections:
+
+- Issue #26 specialises textile-specific property domains/ranges, including
+  external damage and the product branch of context observations. Existing
+  data using those relations can acquire TextileProduct typing; consumers must
+  review subjects and objects that were previously treated only as generic
+  products. The retained generic scopes, process branch and apparel-specific
+  repairability scope remain unchanged.
+- Issue #27 explicitly makes degradation phenomena and observed performance
+  parameters disjoint in Durability, matching the existing complete-network
+  commitment. Dual typing such as Pilling and PillingResistance conflicts in
+  standalone and complete closures. Model the phenomenon and the resistance
+  characteristic as separate individuals linked through the assessment pattern.
+- Issue #28 replaces eight fixed class-IRI `owl:hasValue` restrictions with
+  `owl:someValuesFrom` class fillers. The resulting commitment requires a value
+  in the appropriate process class and no longer supplies the class IRI itself
+  as a fixed individual value. Producers must use typed process-type individuals;
+  the open-world existential is not a closed-world required-field check.
+
+These changes retain term IRIs but can change entailments and data compatibility.
+A 2.1.0 release number is not a blanket backwards-compatibility guarantee.
+
+## integration-2026-11.2
+
+Canonical Textile Common replaces the active Connector document, while a complete
+generated Connector representation preserves all existing term IRIs. The approved
+reference-duration SHACL profile and isolated catalogue routes are integrated.
+
+## integration-2026-11.1 (unpublished)
+
+Retain issue #9 clarifications and integrate the issue #12 fibre and packaging decisions.
+The active catalogue uses separate development version IRIs.
+
 ## CORE MAT classification alignment - 2026-11-02
 
 Addressed Nader Jelassi's source PR #19 review: FibreTypeConcept now subclasses
@@ -10,7 +59,7 @@ Removed the obsolete local skos:closeMatch declaration from Textile Connector
 and corrected the fibre-composition and PackagingMaterial modelling notes.
 Candidate version identities, six creators, CORE/MIREOT inputs and historical
 bytes remain unchanged. See the
-[finalization record](migration/PUBLICATION_CANDIDATE_FINALIZATION.md).
+[preservation and reproduction guidance](migration/README.md#reproduction).
 
 ## Final creator metadata update - 2026-10-27
 
@@ -20,7 +69,7 @@ BOUGACHA Racem. Canonical graphs change only by those 52 creator triples.
 Regenerated all twelve WIDOCO modules and the network landing page. The owner
 also approved normalizing 27 previously inconsistent non-Turtle documentation
 exports to their canonical sources; exact differences are recorded in
-[creator update evidence](migration/CREATOR_UPDATE.md). Candidate version and
+[creator export differences](migration/creator-export-differences.json). Candidate version and
 semantic axioms are unchanged.
 
 ## 2.0.0 candidate — 2026-10-27
@@ -42,9 +91,16 @@ Historical catalogue isolation; attribution for 42 copied SOC definitions;
 inverse and non-textile component membership; evaluation ownership; complete
 96-resource mapping inventory; explicit converter failures; metadata and E10
 restoration; bounded CON fidelity; additional constraint regressions.
-See [correction evidence](migration/AUDIT_CORRECTIONS.md).
+See [reproduction guidance](migration/README.md#reproduction).
 
 ## 1.1.2 historical baseline
 
 Accepted baseline `1ca2aa89241785dedeab430247bc9947daf69881` is preserved with
 its original changelog, manifest, catalogue, sources and generated documentation.
+
+## Unpublished integration-2026-11.3
+
+Integrate the five approved Assessment interoperability properties and the
+separate temporal guidance, retaining Common and complete Connector compatibility.
+The assessed-aspect profile remains optional and unversioned. This internal
+identity is not a public release number.

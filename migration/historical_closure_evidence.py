@@ -1,4 +1,5 @@
 """Independent catalogue-only historical traversal and per-file hash evidence."""
+from migration.public_records import output_path as working_path
 import hashlib
 import json
 from xml.etree import ElementTree as ET
@@ -31,7 +32,7 @@ def record():
         records[entry]={'file_count':len(files),'declared_legacy_soc_resources':len(declared),'contains_con_mireot':False,'contains_2_0_0_graph':False,'files_sha256':dict(sorted(files.items()))}
     result={'historical_baseline':inventory['baseline_commit'] if 'baseline_commit' in inventory else '1ca2aa89241785dedeab430247bc9947daf69881',
             'catalogue':'migration/historical/1.1.2/catalog-v001.xml','archive_sha256':inventory['archive_sha256'],'closures':records}
-    (m.ROOT/'migration/historical-closure-results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8',newline='\n')
+    working_path(m.ROOT, 'migration/historical-closure-results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8',newline='\n')
     print({key:row['file_count'] for key,row in records.items()})
 
 

@@ -5,6 +5,7 @@ This section provides details for each class and property defined by EU DPP Text
  <ul class="hlist">
   <li><a href="#CareMethodConcept" title="https://w3id.org/eudpp/textile-process#CareMethodConcept">Care method concept</a></li>
   <li><a href="#CareParameter" title="https://w3id.org/eudpp/textile-process#CareParameter">Care parameter</a></li>
+  <li><a href="#CareSymbolConcept" title="https://w3id.org/eudpp/textile-process#CareSymbolConcept">Care symbol concept</a></li>
   <li><a href="#CellulosicChemicalRecyclingProcess" title="https://w3id.org/eudpp/textile-process#CellulosicChemicalRecyclingProcess">Cellulosic chemical recycling process</a></li>
   <li><a href="#ChemicalFinishingProcess" title="https://w3id.org/eudpp/textile-process#ChemicalFinishingProcess">Chemical finishing process</a></li>
   <li><a href="#ChemicalRecyclingProcess" title="https://w3id.org/eudpp/textile-process#ChemicalRecyclingProcess">Chemical recycling process</a></li>
@@ -53,6 +54,7 @@ This section provides details for each class and property defined by EU DPP Text
   <li><a href="#NonwovenManufacturingProcess" title="https://w3id.org/eudpp/textile-process#NonwovenManufacturingProcess">Nonwoven manufacturing process</a></li>
   <li><a href="#PackagingProcess" title="https://w3id.org/eudpp/textile-process#PackagingProcess">Packaging process</a></li>
   <li><a href="#PolycottonThermoChemicalRecyclingProcess" title="https://w3id.org/eudpp/textile-process#PolycottonThermoChemicalRecyclingProcess">Polycotton thermo-chemical recycling process</a></li>
+  <li><a href="#PreparingForReuseProcess" title="https://w3id.org/eudpp/textile-process#PreparingForReuseProcess">Preparing for reuse process</a></li>
   <li><a href="#PrintingBinderUse" title="https://w3id.org/eudpp/textile-process#PrintingBinderUse">Printing binder use</a></li>
   <li><a href="#PrintingParameter" title="https://w3id.org/eudpp/textile-process#PrintingParameter">Printing parameter</a></li>
   <li><a href="#PrintingProcess" title="https://w3id.org/eudpp/textile-process#PrintingProcess">Printing process</a></li>
@@ -166,6 +168,49 @@ This section provides details for each class and property defined by EU DPP Text
    </dt>
    <dd>
     <a href="#DryingTemperature" title="https://w3id.org/eudpp/textile-process#DryingTemperature">Drying temperature</a> <sup class="type-c" title="class">c</sup>, <a href="#IroningTemperature" title="https://w3id.org/eudpp/textile-process#IroningTemperature">Ironing temperature</a> <sup class="type-c" title="class">c</sup>, <a href="#SpinSpeed" title="https://w3id.org/eudpp/textile-process#SpinSpeed">Spin speed</a> <sup class="type-c" title="class">c</sup>, <a href="#StorageConditionParameter" title="https://w3id.org/eudpp/textile-process#StorageConditionParameter">Storage condition parameter</a> <sup class="type-c" title="class">c</sup>, <a href="#WashingTemperature" title="https://w3id.org/eudpp/textile-process#WashingTemperature">Washing temperature</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CareSymbolConcept">
+  <h3>Care symbol concept<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#CareSymbolConcept</p>
+  <div class="comment">
+   <span class="markdown">Controlled concept representing a textile care-labelling symbol for a prescribed care treatment or condition, rather than a care method or executed operation.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasCareSymbol" title="https://w3id.org/eudpp/textile-process#hasCareSymbol">has care symbol</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#flatDripDrying" title="https://w3id.org/eudpp/textile-process#flatDripDrying">Flat drip drying</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#normalWashMaximum70C" title="https://w3id.org/eudpp/textile-process#normalWashMaximum70C">Normal wash at maximum 70 degrees Celsius</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
   </dl>
  </div>
@@ -886,7 +931,7 @@ This section provides details for each class and property defined by EU DPP Text
     has sub-classes
    </dt>
    <dd>
-    <a href="#IncinerationProcess" title="https://w3id.org/eudpp/textile-process#IncinerationProcess">Incineration process</a> <sup class="type-c" title="class">c</sup>, <a href="#LandfillingProcess" title="https://w3id.org/eudpp/textile-process#LandfillingProcess">Landfilling process</a> <sup class="type-c" title="class">c</sup>, <a href="#RecyclingProcess" title="https://w3id.org/eudpp/textile-process#RecyclingProcess">Recycling process</a> <sup class="type-c" title="class">c</sup>, <a href="#ReuseProcess" title="https://w3id.org/eudpp/textile-process#ReuseProcess">Reuse process</a> <sup class="type-c" title="class">c</sup>
+    <a href="#IncinerationProcess" title="https://w3id.org/eudpp/textile-process#IncinerationProcess">Incineration process</a> <sup class="type-c" title="class">c</sup>, <a href="#LandfillingProcess" title="https://w3id.org/eudpp/textile-process#LandfillingProcess">Landfilling process</a> <sup class="type-c" title="class">c</sup>, <a href="#PreparingForReuseProcess" title="https://w3id.org/eudpp/textile-process#PreparingForReuseProcess">Preparing for reuse process</a> <sup class="type-c" title="class">c</sup>, <a href="#RecyclingProcess" title="https://w3id.org/eudpp/textile-process#RecyclingProcess">Recycling process</a> <sup class="type-c" title="class">c</sup>, <a href="#ReuseProcess" title="https://w3id.org/eudpp/textile-process#ReuseProcess">Reuse process</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -1750,6 +1795,40 @@ This section provides details for each class and property defined by EU DPP Text
    </dd>
   </dl>
  </div>
+ <div class="entity" id="PreparingForReuseProcess">
+  <h3>Preparing for reuse process<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#PreparingForReuseProcess</p>
+  <div class="comment">
+   <span class="markdown">Recovery process consisting of checking, cleaning or repairing a textile product or component that has become waste so that it can be reused without any other pre-processing.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf">https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#EndOfLifeProcess" title="https://w3id.org/eudpp/textile-process#EndOfLifeProcess">End-of-life process</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="PrintingBinderUse">
   <h3>Printing binder use<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#PrintingBinderUse</p>
@@ -2167,7 +2246,7 @@ This section provides details for each class and property defined by EU DPP Text
   <h3>Reuse process<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#ReuseProcess</p>
   <div class="comment">
-   <span class="markdown">End-of-life or post-use process enabling a textile product to be used again without major material transformation.</span>
+   <span class="markdown">Process in which a textile product or component that is not waste is used again for the same purpose for which it was conceived.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -2818,6 +2897,12 @@ This section provides details for each class and property defined by EU DPP Text
     <a href="#DigitalTextileCareInstruction" title="https://w3id.org/eudpp/textile-process#DigitalTextileCareInstruction">Digital textile care instruction</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasCareSymbol" title="https://w3id.org/eudpp/textile-process#hasCareSymbol">has care symbol</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
     is in range of
    </dt>
    <dd>
@@ -3397,6 +3482,7 @@ This section provides details for each class and property defined by EU DPP Text
   <li><a href="#concernsProduct" title="https://w3id.org/eudpp/textile-process#concernsProduct">concerns product</a></li>
   <li><a href="#executesProcessType" title="https://w3id.org/eudpp/textile-process#executesProcessType">executes process type</a></li>
   <li><a href="#hasCareInstruction" title="https://w3id.org/eudpp/textile-process#hasCareInstruction">has care instruction</a></li>
+  <li><a href="#hasCareSymbol" title="https://w3id.org/eudpp/textile-process#hasCareSymbol">has care symbol</a></li>
   <li><a href="#hasCategoricalValue" title="https://w3id.org/eudpp/textile-process#hasCategoricalValue">has categorical value</a></li>
   <li><a href="#hasEndOfLifeInstruction" title="https://w3id.org/eudpp/textile-process#hasEndOfLifeInstruction">has end-of-life instruction</a></li>
   <li><a href="#hasFabricManufacturingMethod" title="https://w3id.org/eudpp/textile-process#hasFabricManufacturingMethod">has fabric manufacturing method</a></li>
@@ -3504,7 +3590,7 @@ This section provides details for each class and property defined by EU DPP Text
   <h3>executes process type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#executesProcessType</p>
   <div class="comment">
-   <span class="markdown">Relates a concrete textile process execution to the textile process type that it instantiates.</span>
+   <span class="markdown">Relates a concrete textile process execution to an individual representing its textile process type, classified by the appropriate textile process class. Use a process-type individual rather than an OWL process class IRI as the value.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -3580,6 +3666,45 @@ This section provides details for each class and property defined by EU DPP Text
     </dt>
     <dd>
      <a href="#TextileCareInstruction" title="https://w3id.org/eudpp/textile-process#TextileCareInstruction">Textile care instruction</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasCareSymbol">
+  <h3>has care symbol<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#hasCareSymbol</p>
+  <div class="comment">
+   <span class="markdown">Relates a textile care instruction to a care symbol concept representing one of its prescribed treatments or conditions.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#TextileCareInstruction" title="https://w3id.org/eudpp/textile-process#TextileCareInstruction">Textile care instruction</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#CareSymbolConcept" title="https://w3id.org/eudpp/textile-process#CareSymbolConcept">Care symbol concept</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -4387,13 +4512,188 @@ This section provides details for each class and property defined by EU DPP Text
    </dl>
   </div>
  </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="annotationproperties">
+ <h3 id="annotationproperties" class="list">Annotation Properties</h3>
+ <ul class="hlist">
+  <li><a href="#http://www.w3.org/2004/02/skos/core#altLabel" title="http://www.w3.org/2004/02/skos/core#altLabel"> <span>alt Label</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/bibliographicCitation" title="http://purl.org/dc/terms/bibliographicCitation"> <span>bibliographic Citation</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created"> <span>created</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator"> <span>creator</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description"> <span>description</span> </a></li>
+  <li><a href="#https://w3id.org/eudpp/textile-connector#evidenceStatus" title="https://w3id.org/eudpp/textile-connector#evidenceStatus"> <span>evidence Status</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#hasTopConcept" title="http://www.w3.org/2004/02/skos/core#hasTopConcept"> <span>has Top Concept</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#inScheme" title="http://www.w3.org/2004/02/skos/core#inScheme"> <span>in Scheme</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/issued" title="http://purl.org/dc/terms/issued"> <span>issued</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/license" title="http://purl.org/dc/terms/license"> <span>license</span> </a></li>
+  <li><a href="#https://w3id.org/eudpp/textile-connector#modellingNote" title="https://w3id.org/eudpp/textile-connector#modellingNote"> <span>modelling Note</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/modified" title="http://purl.org/dc/terms/modified"> <span>modified</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#notation" title="http://www.w3.org/2004/02/skos/core#notation"> <span>notation</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#prefLabel" title="http://www.w3.org/2004/02/skos/core#prefLabel"> <span>pref Label</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespacePrefix" title="http://purl.org/vocab/vann/preferredNamespacePrefix"> <span>preferred Namespace Prefix</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri"> <span>preferred Namespace Uri</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/references" title="http://purl.org/dc/terms/references"> <span>references</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/source" title="http://purl.org/dc/terms/source"> <span>source</span> </a></li>
+  <li><a href="#https://w3id.org/eudpp/textile-connector#sourceLocator" title="https://w3id.org/eudpp/textile-connector#sourceLocator"> <span>source Locator</span> </a></li>
+  <li><a href="#https://w3id.org/eudpp/textile-connector#sourceType" title="https://w3id.org/eudpp/textile-connector#sourceType"> <span>source Type</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title"> <span>title</span> </a></li>
+  <li><a href="#http://www.w3.org/2004/02/skos/core#topConceptOf" title="http://www.w3.org/2004/02/skos/core#topConceptOf"> <span>top Concept Of</span> </a></li>
+  <li><a href="#https://w3id.org/eudpp/textile-connector#typicalInfluenceOn" title="https://w3id.org/eudpp/textile-connector#typicalInfluenceOn"> <span>typical Influence On</span> </a></li>
+  <li><a href="#https://w3id.org/eudpp/textile-connector#typicallyReducesLikelihoodOf" title="https://w3id.org/eudpp/textile-connector#typicallyReducesLikelihoodOf"> <span>typically Reduces Likelihood Of</span> </a></li>
+  <li><a href="#typicallyUsesChemicalFunction" title="https://w3id.org/eudpp/textile-process#typicallyUsesChemicalFunction">typically uses chemical function</a></li>
+  <li><a href="#typicallyUsesChemicalUseCategory" title="https://w3id.org/eudpp/textile-process#typicallyUsesChemicalUseCategory">typically uses chemical use category</a></li>
+ </ul>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#altLabel">
+  <h3>alt Label<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#altLabel</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/bibliographicCitation">
+  <h3>bibliographic Citation<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/bibliographicCitation</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/created">
+  <h3>created<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/created</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/creator">
+  <h3>creator<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/creator</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/description">
+  <h3>description<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/description</p>
+ </div>
+ <div class="entity" id="https://w3id.org/eudpp/textile-connector#evidenceStatus">
+  <h3>evidence Status<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-connector#evidenceStatus</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#hasTopConcept">
+  <h3>has Top Concept<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#hasTopConcept</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#inScheme">
+  <h3>in Scheme<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#inScheme</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/issued">
+  <h3>issued<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/issued</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/license">
+  <h3>license<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/license</p>
+ </div>
+ <div class="entity" id="https://w3id.org/eudpp/textile-connector#modellingNote">
+  <h3>modelling Note<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-connector#modellingNote</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/modified">
+  <h3>modified<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/modified</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#notation">
+  <h3>notation<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#notation</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#prefLabel">
+  <h3>pref Label<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#prefLabel</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespacePrefix">
+  <h3>preferred Namespace Prefix<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespacePrefix</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespaceUri">
+  <h3>preferred Namespace Uri<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespaceUri</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/references">
+  <h3>references<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/references</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/source">
+  <h3>source<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/source</p>
+ </div>
+ <div class="entity" id="https://w3id.org/eudpp/textile-connector#sourceLocator">
+  <h3>source Locator<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-connector#sourceLocator</p>
+ </div>
+ <div class="entity" id="https://w3id.org/eudpp/textile-connector#sourceType">
+  <h3>source Type<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-connector#sourceType</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/title">
+  <h3>title<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/title</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/2004/02/skos/core#topConceptOf">
+  <h3>top Concept Of<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2004/02/skos/core#topConceptOf</p>
+ </div>
+ <div class="entity" id="https://w3id.org/eudpp/textile-connector#typicalInfluenceOn">
+  <h3>typical Influence On<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-connector#typicalInfluenceOn</p>
+ </div>
+ <div class="entity" id="https://w3id.org/eudpp/textile-connector#typicallyReducesLikelihoodOf">
+  <h3>typically Reduces Likelihood Of<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-connector#typicallyReducesLikelihoodOf</p>
+ </div>
+ <div class="entity" id="typicallyUsesChemicalFunction">
+  <h3>typically uses chemical function<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#typicallyUsesChemicalFunction</p>
+  <div class="comment">
+   <span class="markdown">Weak annotation relation indicating that a textile process type typically uses a chemical function represented in Textile Associated Materials.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="typicallyUsesChemicalUseCategory">
+  <h3>typically uses chemical use category<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#typicallyUsesChemicalUseCategory</p>
+  <div class="comment">
+   <span class="markdown">Weak annotation relation indicating that a textile process type typically uses a chemical from a use category represented in Textile Associated Materials.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+ </div>
 </div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
  <h3 id="namedindividuals" class="list">Named Individuals</h3>
  <ul class="hlist">
   <li><a href="#airJetSpinning" title="https://w3id.org/eudpp/textile-process#airJetSpinning">Air-jet spinning</a></li>
+  <li><a href="#CareSymbolScheme" title="https://w3id.org/eudpp/textile-process#CareSymbolScheme">Care symbol scheme</a></li>
   <li><a href="#FabricManufacturingMethodScheme" title="https://w3id.org/eudpp/textile-process#FabricManufacturingMethodScheme">Fabric manufacturing method scheme</a></li>
+  <li><a href="#flatDripDrying" title="https://w3id.org/eudpp/textile-process#flatDripDrying">Flat drip drying</a></li>
   <li><a href="#knittingMethod" title="https://w3id.org/eudpp/textile-process#knittingMethod">Knitting</a></li>
   <li><a href="#nonwovenMethod" title="https://w3id.org/eudpp/textile-process#nonwovenMethod">Nonwoven manufacturing</a></li>
+  <li><a href="#normalWashMaximum70C" title="https://w3id.org/eudpp/textile-process#normalWashMaximum70C">Normal wash at maximum 70 degrees Celsius</a></li>
   <li><a href="#ringSpinning" title="https://w3id.org/eudpp/textile-process#ringSpinning">Ring spinning</a></li>
   <li><a href="#rotorOpenEndSpinning" title="https://w3id.org/eudpp/textile-process#rotorOpenEndSpinning">Rotor open-end spinning</a></li>
   <li><a href="#SpinningMethodScheme" title="https://w3id.org/eudpp/textile-process#SpinningMethodScheme">Spinning method scheme</a></li>
@@ -4457,6 +4757,61 @@ This section provides details for each class and property defined by EU DPP Text
    </dd>
   </dl>
  </div>
+ <div class="entity" id="CareSymbolScheme">
+  <h3>Care symbol scheme<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#CareSymbolScheme</p>
+  <div class="comment">
+   <span class="markdown">Pilot controlled vocabulary of selected care-symbol concepts informed by ISO 3758:2023; it does not cover the complete standard.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#ConceptScheme">Concept Scheme</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://purl.org/dc/terms/references" target="_blank" title="http://purl.org/dc/terms/references">references</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.iso.org/standard/74401.html" target="_blank" title="https://www.iso.org/standard/74401.html">74401.html</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-ontology" target="_blank" title="https://w3id.org/eudpp/textile-ontology">textile ontology</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#flatDripDrying" title="https://w3id.org/eudpp/textile-process#flatDripDrying">Flat drip drying</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#hasTopConcept" target="_blank" title="http://www.w3.org/2004/02/skos/core#hasTopConcept">has Top Concept</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#normalWashMaximum70C" title="https://w3id.org/eudpp/textile-process#normalWashMaximum70C">Normal wash at maximum 70 degrees Celsius</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Care symbol scheme"@en</span>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-connector#sourceLocator" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceLocator">source Locator</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Issue 17; ISO 3758:2023, care labelling code."@en</span>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-connector#sourceType" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceType">source Type</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-connector#projectDecision" target="_blank" title="https://w3id.org/eudpp/textile-connector#projectDecision">project Decision</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="FabricManufacturingMethodScheme">
   <h3>Fabric manufacturing method scheme<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#FabricManufacturingMethodScheme</p>
@@ -4509,6 +4864,67 @@ This section provides details for each class and property defined by EU DPP Text
    </dd>
    <dd>
     <a href="https://w3id.org/eudpp/textile-connector#sourceType" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceType">source Type</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-connector#modellingAbstraction" target="_blank" title="https://w3id.org/eudpp/textile-connector#modellingAbstraction">modelling Abstraction</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="flatDripDrying">
+  <h3>Flat drip drying<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#flatDripDrying</p>
+  <div class="comment">
+   <span class="markdown">Care-symbol concept representing flat drip drying in a natural drying process; informed by ISO 7000 registration 3101.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="#CareSymbolConcept" title="https://w3id.org/eudpp/textile-process#CareSymbolConcept">Care symbol concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://purl.org/dc/terms/references" target="_blank" title="http://purl.org/dc/terms/references">references</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3101" target="_blank" title="https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3101">ui? escaped fragment =iso%3 Agrs%3 A7000%3 A3101</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/references" target="_blank" title="http://purl.org/dc/terms/references">references</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.iso.org/standard/74401.html" target="_blank" title="https://www.iso.org/standard/74401.html">74401.html</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-ontology" target="_blank" title="https://w3id.org/eudpp/textile-ontology">textile ontology</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#CareSymbolScheme" title="https://w3id.org/eudpp/textile-process#CareSymbolScheme">Care symbol scheme</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Flat drip drying"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#CareSymbolScheme" title="https://w3id.org/eudpp/textile-process#CareSymbolScheme">Care symbol scheme</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-connector#sourceLocator" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceLocator">source Locator</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Issue 17; ISO 7000 registration 3101, registered 2011-10-16; ISO 3758:2023."@en</span>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-connector#sourceType" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceType">source Type</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-connector#projectDecision" target="_blank" title="https://w3id.org/eudpp/textile-connector#projectDecision">project Decision</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
   </dl>
  </div>
@@ -4625,6 +5041,67 @@ This section provides details for each class and property defined by EU DPP Text
    </dd>
    <dd>
     <a href="https://w3id.org/eudpp/textile-connector#sourceType" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceType">source Type</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-connector#directExtraction" target="_blank" title="https://w3id.org/eudpp/textile-connector#directExtraction">direct Extraction</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="normalWashMaximum70C">
+  <h3>Normal wash at maximum 70 degrees Celsius<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/eudpp/textile-process#normalWashMaximum70C</p>
+  <div class="comment">
+   <span class="markdown">Care-symbol concept representing a normal washing treatment with a maximum temperature of 70 degrees Celsius; informed by ISO 7000 registration 3096.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-process">https://w3id.org/eudpp/textile-process</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-ontology">https://w3id.org/eudpp/textile-ontology</a>
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dd>
+    <a href="#CareSymbolConcept" title="https://w3id.org/eudpp/textile-process#CareSymbolConcept">Care symbol concept</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="http://purl.org/dc/terms/references" target="_blank" title="http://purl.org/dc/terms/references">references</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3096" target="_blank" title="https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3096">ui? escaped fragment =iso%3 Agrs%3 A7000%3 A3096</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/references" target="_blank" title="http://purl.org/dc/terms/references">references</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.iso.org/standard/74401.html" target="_blank" title="https://www.iso.org/standard/74401.html">74401.html</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-ontology" target="_blank" title="https://w3id.org/eudpp/textile-ontology">textile ontology</a> <sup class="type-ep" title="external property">ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#CareSymbolScheme" title="https://w3id.org/eudpp/textile-process#CareSymbolScheme">Care symbol scheme</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Normal wash at maximum 70 degrees Celsius"@en</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#topConceptOf" target="_blank" title="http://www.w3.org/2004/02/skos/core#topConceptOf">top Concept Of</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#CareSymbolScheme" title="https://w3id.org/eudpp/textile-process#CareSymbolScheme">Care symbol scheme</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-connector#sourceLocator" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceLocator">source Locator</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Issue 17; ISO 7000 registration 3096, registered 2011-10-16; ISO 3758:2023."@en</span>
+   </dd>
+   <dd>
+    <a href="https://w3id.org/eudpp/textile-connector#sourceType" target="_blank" title="https://w3id.org/eudpp/textile-connector#sourceType">source Type</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/eudpp/textile-connector#projectDecision" target="_blank" title="https://w3id.org/eudpp/textile-connector#projectDecision">project Decision</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
   </dl>
  </div>
@@ -4860,28 +5337,1104 @@ This section provides details for each class and property defined by EU DPP Text
    </dd>
   </dl>
  </div>
-</div><!-- BEGIN canonical annotation-property documentation -->
-<div id="canonical-annotation-properties">
-<h3 class="list" id="canonical-annotation-properties-headline">Annotation properties</h3>
-<p>Declarations and descriptions below are rendered from the canonical module RDF.</p>
-<div class="entity" id="typicallyUsesChemicalFunction">
-<h3>typically uses chemical function <sup class="type-ap" title="annotation property">ap</sup></h3>
-<p><strong>IRI:</strong> <code>https://w3id.org/eudpp/textile-process#typicallyUsesChemicalFunction</code></p>
-<div class="comment"><p>Weak annotation relation indicating that a textile process type typically uses a chemical function represented in Textile Associated Materials.</p></div>
-<p><strong>Defined by:</strong> <code>https://w3id.org/eudpp/textile-process</code></p>
-<p><strong>Source:</strong> <code>https://w3id.org/eudpp/textile-ontology</code></p>
-<p class="backlink"><a href="#toc">Back to table of contents</a></p>
+</div><!-- BEGIN canonical resource provenance and modelling annotations -->
+<div id="canonical-resource-annotations">
+<h3>Source and modelling annotations</h3>
+<p>Values below are copied from the canonical RDF. Scientific sources and project modelling rationale retain their separate roles.</p>
+<div id="resource-annotations-1d34baf9e7ef8f35"><h4><a href="#CareMethodConcept">Care method concept</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CareMethodConcept</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process modelling pattern for controlled process methods; domain motivation from JRC Section 3.3.1, Table 8 and Annex Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d67b4c969c0d17ab"><h4><a href="#CareParameter">Care parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CareParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e537b3cd6ad87e74"><h4><a href="#CareSymbolConcept">Care symbol concept</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CareSymbolConcept</code></p><dl>
+<dt>Source locator</dt><dd>Issue 17; ISO 3758:2023, care labelling code.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>References</dt><dd>https://www.iso.org/standard/74401.html</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-81b5d383d08214cf"><h4><a href="#CareSymbolScheme">Care symbol scheme</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CareSymbolScheme</code></p><dl>
+<dt>Source locator</dt><dd>Issue 17; ISO 3758:2023, care labelling code.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>References</dt><dd>https://www.iso.org/standard/74401.html</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-1e9cca73721f1fd9"><h4><a href="#CellulosicChemicalRecyclingProcess">Cellulosic chemical recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CellulosicChemicalRecyclingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 9.2.5.1, Table 50, printed pages 137-138; table caption at line 3774; supporting discussion on printed page 139, lines 3782-3804.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-6e038bb6bcca87b2"><h4><a href="#ChemicalFinishingProcess">Chemical finishing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ChemicalFinishingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Chemical finishing can provide functional properties such as water repellency, flame retardancy, antimicrobial effects or UV protection. The exact relation should be asserted through the chemical role represented in TEXTILE_ASSOCIATED_MATERIALS and through specific durability parameters when known.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3c4a94b08c5a9e49"><h4><a href="#ChemicalRecyclingProcess">Chemical recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ChemicalRecyclingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>This class represents a recycling process type. Product recyclability, barriers, compatibility and recyclability assessment belong to the Textile Recyclability module.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-5a24a4c84902a9b4"><h4><a href="#CleaningProcess">Cleaning process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CleaningProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-48e745cddd696ff6"><h4><a href="#CoatingAdditiveUse">Coating additive use</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CoatingAdditiveUse</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-834fc9f263a0c51d"><h4><a href="#CoatingParameter">Coating parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CoatingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3d2d9e456eec45d8"><h4><a href="#CoatingProcess">Coating process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CoatingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-4c35fe68a90f6f6c"><h4><a href="#ConfectioningParameter">Confectioning parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ConfectioningParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e2e68dec5884646e"><h4><a href="#ConfectioningProcess">Confectioning process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ConfectioningProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-8caf2760774605ae"><h4><a href="#CuttingParameter">Cutting parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CuttingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-43ee041ef9306848"><h4><a href="#CuttingProcess">Cutting process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#CuttingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Precision of cuts is modelled as influenced by the cutting process and relevant to final appearance and physical durability.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-29149e68099e3e83"><h4><a href="#DefectControl">Defect control</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DefectControl</code></p><dl>
+<dt>Modelling note</dt><dd>Defect control is modelled as supporting improved product performance by preventing imperfections in yarn and fabric.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c46b9d13d5ba0c5a"><h4><a href="#DigitalTextileCareInstruction">Digital textile care instruction</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DigitalTextileCareInstruction</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 6.3.2, printed page 85, lines 2153-2173.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b98c5c85b9554bf9"><h4><a href="#DigitalTextileEndOfLifeInstruction">Digital textile end-of-life instruction</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DigitalTextileEndOfLifeInstruction</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.3.8, printed page 359, lines 9662-9688; JRC Preparatory Study, Section 6.3.3, printed page 86, lines 2183-2192; JRC DPP Study, Section 7.3, printed page 49, end-of-life treatment information data point.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2026-05/Textiles_DPP_20260513.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-23d051afa720b691"><h4><a href="#DryingProcess">Drying process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DryingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Drying conditions may influence dimensional stability and wrinkling, depending on temperature and drying method.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e2e8fadb13792ec8"><h4><a href="#DryingTemperature">Drying temperature</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DryingTemperature</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind for a Celsius temperature value: quantities:TEMC; expected unit: units:degreeCelsius.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e00fe7f4d39f6644"><h4><a href="#DyeConcentration">Dye concentration</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DyeConcentration</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 12.3, printed page 227, lines 6506-6516.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-dba4688bc8f45805"><h4><a href="#DyeingParameter">Dyeing parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DyeingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-1d124031a3997e15"><h4><a href="#DyeingProcess">Dyeing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DyeingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Dyeing gives colour-related characteristics, while colour fastness depends on dye type, fibre type, process conditions and finishing.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-1ea905ad823dc475"><h4><a href="#DyeingTemperature">Dyeing temperature</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DyeingTemperature</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind for a Celsius temperature value: quantities:TEMC; expected unit: units:degreeCelsius.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.6.1, printed pages 144-145, lines 4001-4031; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-41b9197c0500d487"><h4><a href="#DyeingTime">Dyeing time</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#DyeingTime</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind: quantities:TIME. Units such as units:second or units:minute may be used.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.6.1, printed pages 144-145, lines 4001-4031; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b7df08adbddff5e5"><h4><a href="#EndOfLifeProcess">End-of-life process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#EndOfLifeProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.1.14, printed pages 481-482, lines 11685-11730; JRC Preparatory Study, Section 3.3.1, printed page 29, lines 547-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-5e82fb9924daedfa"><h4><a href="#FabricConstructionParameter">Fabric construction parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FabricConstructionParameter</code></p><dl>
+<dt>Modelling note</dt><dd>This superclass separates fabric-construction process parameters from broader fabric manufacturing parameters and clarifies their relation to fabric-level structural characteristics.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 493-495, lines 11902-11920; JRC Preparatory Study, relevant section, Table 182, printed page 302; caption line 9114.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-885fbce45c0d5858"><h4><a href="#FabricManufacturingMethodConcept">Fabric manufacturing method concept</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FabricManufacturingMethodConcept</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process modelling pattern for controlled process methods; domain motivation from JRC Section 3.3.1, Table 8 and Annex Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-11193a33855717c0"><h4><a href="#FabricManufacturingMethodScheme">Fabric manufacturing method scheme</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FabricManufacturingMethodScheme</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process modelling pattern for controlled process methods; domain motivation from JRC Section 3.3.1, Table 8 and Annex Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-339d891ffcab1fb8"><h4><a href="#FabricManufacturingParameter">Fabric manufacturing parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FabricManufacturingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 493-495, lines 11902-11920; JRC Preparatory Study, relevant section, Table 182, printed page 302; caption line 9114.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-8ca76875364149f4"><h4><a href="#FabricManufacturingProcess">Fabric manufacturing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FabricManufacturingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-2435547f5376957c"><h4><a href="#FibrePreparationProcess">Fibre preparation process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FibrePreparationProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-947dd123ac2d92ef"><h4><a href="#FinishingParameter">Finishing parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FinishingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-878a39692c8726a8"><h4><a href="#FinishingProcess">Finishing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FinishingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b4054a8b3ca3f34e"><h4><a href="#FinishingTreatmentParameter">Finishing treatment parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FinishingTreatmentParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-17a15250c3657df3"><h4><a href="#FixationCondition">Fixation condition</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#FixationCondition</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c2dbb5a2cd69418b"><h4><a href="#HumidityControl">Humidity control</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#HumidityControl</code></p><dl>
+<dt>Modelling note</dt><dd>Proper humidity control can prevent static electricity, material processing issues, equipment damage and fabric shrinkage.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e989336444ea3011"><h4><a href="#IncinerationProcess">Incineration process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#IncinerationProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-55d35179dfcabf98"><h4><a href="#InputYarnCountSpecification">Input yarn count specification</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#InputYarnCountSpecification</code></p><dl>
+<dt>Modelling note</dt><dd>The JRC identifies yarn count as one of the weaving parameters affecting fabric characteristics. The exact target characteristic depends on fabric construction, yarn type and end use; therefore only weak influence annotations are used.</dd>
+<dt>Modelling note</dt><dd>The process-side target remains distinct from the resulting characteristic represented in Textile Structure.</dd>
+<dt>Modelling note</dt><dd>Yarn count is identified by the JRC as a fabric manufacturing parameter affecting fabric characteristics. A broad weak influence target is used here because the specific effect depends on yarn type, fabric construction and end use.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 493-495, lines 11902-11920; JRC Preparatory Study, relevant section, Table 182, printed page 302; caption line 9114.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b62f4f1d847e81d7"><h4><a href="#IroningProcess">Ironing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#IroningProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-cf7cc26d048806ae"><h4><a href="#IroningTemperature">Ironing temperature</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#IroningTemperature</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind for a Celsius temperature value: quantities:TEMC; expected unit: units:degreeCelsius.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-2f0df5d7e4ce6cd3"><h4><a href="#KnittingPatternSpecification">Knitting pattern specification</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#KnittingPatternSpecification</code></p><dl>
+<dt>Modelling note</dt><dd>Knitting pattern is kept as a process-side construction parameter. Its relation to fabric elasticity and drape depends on the knitting structure and yarn choice.</dd>
+<dt>Modelling note</dt><dd>The process-side target remains distinct from the resulting characteristic represented in Textile Structure.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-ca08ed640c718569"><h4><a href="#KnittingProcess">Knitting process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#KnittingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Knitting is generally used for relatively more elastic fabrics, depending on yarns, knitting pattern and product application.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-0ee897eb1934f3c9"><h4><a href="#LaminatingProcess">Laminating process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#LaminatingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-f27c976b701d683f"><h4><a href="#LandfillingProcess">Landfilling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#LandfillingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-7bed4cde75dcb182"><h4><a href="#LiquorRatio">Liquor ratio</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#LiquorRatio</code></p><dl>
+<dt>Modelling note</dt><dd>The JRC example uses litres of water per kilogram of textile material; it should not automatically be treated as a dimensionless ratio.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.6.1, printed pages 144-145, lines 4001-4031.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-34049ffaf28e9000"><h4><a href="#MachineryCharacteristic">Machinery characteristic</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#MachineryCharacteristic</code></p><dl>
+<dt>Modelling note</dt><dd>High quality machinery and components are modelled as contributing to consistent yarns and mechanical-related yarn performance.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d85b1b2595c9b7c6"><h4><a href="#MaintenanceAndRepairProcess">Maintenance and repair process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#MaintenanceAndRepairProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-4f0d5bbd2ddf1840"><h4><a href="#MechanicalFinishingProcess">Mechanical finishing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#MechanicalFinishingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Mechanical finishing can provide or modify physical properties such as handle, surface behaviour and structural performance. Links to observed durability parameters should be asserted only when the specific performance effect is known.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-56a29e40f9f84684"><h4><a href="#MechanicalRecyclingProcess">Mechanical recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#MechanicalRecyclingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>This class represents a recycling process type. Product recyclability, barriers, compatibility and recyclability assessment belong to the Textile Recyclability module.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a617129251be1bdf"><h4><a href="#NonwovenManufacturingProcess">Nonwoven manufacturing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#NonwovenManufacturingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d54b5317083f6104"><h4><a href="#PackagingProcess">Packaging process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PackagingProcess</code></p><dl>
+<dt>Source locator</dt><dd>Textile ontology project process-modelling decision; domain evidence: JRC Table 8, printed pages 27-29, caption line 546; Table 168, printed page 459, caption line 10991; Annex 13.11.9, printed page 512, lines 12384-12387.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a2082f7f16cbb463"><h4><a href="#PolycottonThermoChemicalRecyclingProcess">Polycotton thermo-chemical recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PolycottonThermoChemicalRecyclingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 9.2.5.1, Table 50, printed pages 137-138; table caption at line 3774; supporting discussion on printed page 139, lines 3782-3804.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c1127c207c25e787"><h4><a href="#PreparingForReuseProcess">Preparing for reuse process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PreparingForReuseProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Directive 2008/98/EC Article 3(16) supplies the legal distinction. The JRC discusses preparing for reuse as a textile waste-management pathway. Representing it as a dedicated Textile process class is a project modelling decision, not an enacted ESPR DPP requirement.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.6.1, printed page 145, lines 4049-4053.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>References</dt><dd>https://eur-lex.europa.eu/eli/dir/2008/98/oj</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-210ccd4b91863963"><h4><a href="#PrintingBinderUse">Printing binder use</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PrintingBinderUse</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-6c08f26f177d7824"><h4><a href="#PrintingParameter">Printing parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PrintingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a0a74deec727e8a2"><h4><a href="#PrintingProcess">Printing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PrintingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Printing gives colour-related characteristics and may influence colour fastness depending on process and material choices.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-fb380985723f849b"><h4><a href="#ProcessControlParameter">Process control parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ProcessControlParameter</code></p><dl>
+<dt>Source locator</dt><dd>motivated by JRC Table 181 and care-process parameters.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-bc58e8c906f84d23"><h4><a href="#ProcessMethodConcept">Process method concept</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ProcessMethodConcept</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process modelling pattern for controlled process methods; domain motivation from JRC Section 3.3.1, Table 8 and Annex Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-91ce387bd46055a0"><h4><a href="#ProcessParameter">Process parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ProcessParameter</code></p><dl>
+<dt>Source locator</dt><dd>domain motivation from JRC Annex 13.10.2, pages 492-493, Table 181, lines 11889-11901. JRC Annex 13.10.2, pages 493-495, Table 182, lines 11902-11920. JRC Section 9.2.2.2, pages 125-126, lines 3296-3327; Annex 13.7.2, pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b356d77091adff87"><h4><a href="#ProcessParameterSetting">Process parameter setting</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ProcessParameterSetting</code></p><dl>
+<dt>Source locator</dt><dd>docs/decisions/TXT-DEC-009.md</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-45cec9cccbda8f6f"><h4><a href="#ProcessTargetSpecification">Process target specification</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ProcessTargetSpecification</code></p><dl>
+<dt>Modelling note</dt><dd>A target specification is not the resulting measured product characteristic.</dd>
+<dt>Source locator</dt><dd>motivated by JRC Table 182.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-48c36234fcc284f4"><h4><a href="#PyrolysisGasificationRecyclingProcess">Pyrolysis or gasification recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#PyrolysisGasificationRecyclingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 9.2.5.1, Table 50, printed pages 137-138; table caption at line 3774; supporting discussion on printed page 139, lines 3782-3804.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-8e1f72952c387b5b"><h4><a href="#RecyclingProcess">Recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#RecyclingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 13.10.1.14, printed pages 481-482, lines 11685-11730; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-ddba58e8a2188588"><h4><a href="#RepairProcess">Repair process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#RepairProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Repair can extend the usable lifetime of a textile product. Product lifetime indicators are represented in TEXTILE_INDICATOR, and any formal link should be handled there or in a cross-module relation layer.</dd>
+<dt>Modelling note</dt><dd>This class represents a repair activity or process type. Repairability capability, repair service information and repairability assessment belong to Textile Repairability.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.3.2, printed page 129, lines 3466-3476; JRC Preparatory Study, Section 9.2.3.3, printed pages 129-130, lines 3477-3484; JRC Preparatory Study, Section 13.10.1.5, printed pages 473-474, lines 11273-11326.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#supportingEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-93cc661bd165674e"><h4><a href="#ReuseProcess">Reuse process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ReuseProcess</code></p><dl>
+<dt>Modelling note</dt><dd>The legal definition follows Directive 2008/98/EC Article 3(13); the cited JRC Preparatory Study supplies textile-domain context. This local adaptation may affect interpretation of existing instances; no instances are automatically reclassified.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>References</dt><dd>https://eur-lex.europa.eu/eli/dir/2008/98/oj</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-26856c06fe268498"><h4><a href="#SeamConstructionParameter">Seam construction parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SeamConstructionParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c262826f14161ded"><h4><a href="#SewingParameter">Sewing parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SewingParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-431eddbe1f59d398"><h4><a href="#SewingProcess">Sewing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SewingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Sewing process characteristics influence seam strength and final product durability.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-16f69fe8f633a03b"><h4><a href="#SpinSpeed">Spin speed</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinSpeed</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-10d36b67ec18e8aa"><h4><a href="#SpinningLimit">Spinning limit</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningLimit</code></p><dl>
+<dt>Modelling note</dt><dd>Table 180 reports that spinning limit increases proportionally with the increase of fibre length, fibre strength and fibre fineness. These dependencies are represented as weak influence annotations, not as OWL causal axioms.</dd>
+<dt>Source locator</dt><dd>JRC Annex 13.10.2, Table 179, printed page 489; table caption at line 11877.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a23c481d1328a89e"><h4><a href="#SpinningMethodConcept">Spinning method concept</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningMethodConcept</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process modelling pattern for controlled process methods; domain motivation from JRC Section 3.3.1, Table 8 and Annex Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3c23685a13473824"><h4><a href="#SpinningMethodParameter">Spinning method parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningMethodParameter</code></p><dl>
+<dt>Modelling note</dt><dd>The selected spinning method provides different levels of yarn evenness, softness and strength. Specific methods are represented as SKOS concepts.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c9049ead41b090fd"><h4><a href="#SpinningMethodScheme">Spinning method scheme</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningMethodScheme</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process modelling pattern for controlled process methods; domain motivation from JRC Section 3.3.1, Table 8 and Annex Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-4d57a7e7f645216e"><h4><a href="#SpinningParameter">Spinning parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-24f311245e97302d"><h4><a href="#SpinningProcess">Spinning process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-9e54f598011a4a7d"><h4><a href="#SpinningProductivity">Spinning productivity</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningProductivity</code></p><dl>
+<dt>Modelling note</dt><dd>Table 180 reports that spinning productivity increases with the increase of fibre length, fibre strength and fibre fineness. These dependencies are represented as weak influence annotations, not as OWL causal axioms.</dd>
+<dt>Source locator</dt><dd>JRC Annex 13.10.2, Table 179, printed page 489; table caption at line 11877.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-f86679b48076bdfe"><h4><a href="#SpinningSpeed">Spinning speed</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningSpeed</code></p><dl>
+<dt>Modelling note</dt><dd>Higher spinning speeds can cause breakages and may negatively influence yarn strength depending on process conditions.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-2fc5c205758d079b"><h4><a href="#SpinningTension">Spinning tension</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SpinningTension</code></p><dl>
+<dt>Modelling note</dt><dd>Controlling optimal spinning tension is important for yarn strength and uniformity; uneven tension can cause breakages during subsequent processing.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a9f2365b6bc37f5f"><h4><a href="#StorageConditionParameter">Storage condition parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#StorageConditionParameter</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-8b2a05e8e8aedb82"><h4><a href="#StorageProcess">Storage process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#StorageProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Storage conditions such as excessive humidity or direct sunlight may affect textile durability. Detailed environmental conditions are represented in the Textile Context module.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a00cdc2656fa83d3"><h4><a href="#SyntheticFibreChemicalRecyclingProcess">Synthetic-fibre chemical recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#SyntheticFibreChemicalRecyclingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 9.2.5.1, Table 50, printed pages 137-138; table caption at line 3774; supporting discussion on printed page 139, lines 3782-3804.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-7efed5294c9c2edf"><h4><a href="#TargetFabricDensity">Target fabric density</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TargetFabricDensity</code></p><dl>
+<dt>Modelling note</dt><dd>Fabric density is related to thread count or loop density. Its effects on breathability, handle and appearance are mediated by fabric type and construction.</dd>
+<dt>Modelling note</dt><dd>The process-side target remains distinct from the resulting characteristic represented in Textile Structure.</dd>
+<dt>Modelling note</dt><dd>This class is not declared equivalent to txtstr:ThreadCount. FabricDensity is process-side and may cover thread density, loop density or related construction-density settings; ThreadCount is the structure-side fabric characteristic currently represented in TEXTILE_STRUCTURE.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 493-495, lines 11902-11920; JRC Preparatory Study, relevant section, Table 182, printed page 302; caption line 9114.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-eb1349ebce574672"><h4><a href="#TargetFabricMassPerUnitArea">Target fabric mass per unit area</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TargetFabricMassPerUnitArea</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind: quantities:SUDE (surface density).</dd>
+<dt>Modelling note</dt><dd>Fabric weight is represented here as a process-side target or parameter. The influence annotations point to structure-side fabric characteristics rather than merging both concepts.</dd>
+<dt>Modelling note</dt><dd>The process-side target remains distinct from the resulting characteristic represented in Textile Structure.</dd>
+<dt>Modelling note</dt><dd>This class is not declared equivalent to txtstr:FabricMassPerUnitArea, because this module represents the process-side parameter or target setting, whereas TEXTILE_STRUCTURE represents the resulting fabric characteristic.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 493-495, lines 11902-11920; JRC Preparatory Study, relevant section, Table 182, printed page 302; caption line 9114.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-4b44222db663f5ec"><h4><a href="#TemperatureControl">Temperature control</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TemperatureControl</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind for a Celsius temperature value: quantities:TEMC; expected unit: units:degreeCelsius.</dd>
+<dt>Modelling note</dt><dd>Temperature control is modelled as a process parameter influencing yarn processing quality and mechanical-related characteristics.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-77524c2872f67559"><h4><a href="#TextileCareInstruction">Textile care instruction</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TextileCareInstruction</code></p><dl>
+<dt>Modelling note</dt><dd>The instruction is product information. User compliance with that instruction is represented separately as a Textile Context observation.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 6.3.2, printed page 85, lines 2144-2173; JRC Preparatory Study, Section 13.7.2.8, printed page 404, lines 10440-10458.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-153edf4a7f4c42aa"><h4><a href="#TextileEndOfLifeInstruction">Textile end-of-life instruction</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TextileEndOfLifeInstruction</code></p><dl>
+<dt>Modelling note</dt><dd>This class represents general product instructions. Substance-triggered lifecycle instructions remain represented through the SoC instruction model and should not be duplicated here.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 13.3.8, printed page 359, lines 9662-9688; JRC Preparatory Study, Section 6.3.3, printed page 86, lines 2183-2192; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546; JRC DPP Study, Section 7.3, printed page 49, end-of-life treatment information data point.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2026-05/Textiles_DPP_20260513.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-9dc0a548cea68cb0"><h4><a href="#TextileManufacturingProcess">Textile manufacturing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TextileManufacturingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3bc3dcf9443a930c"><h4><a href="#TextileProcess">Textile process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TextileProcess</code></p><dl>
+<dt>Modelling note</dt><dd>The JRC describes process families across lifecycle stages; the ontology introduces a common superclass.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b4468de15d9c907e"><h4><a href="#TextileProcessExecution">Textile process execution</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TextileProcessExecution</code></p><dl>
+<dt>Source locator</dt><dd>docs/decisions/TXT-DEC-008.md</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c1c921fd99bb4c05"><h4><a href="#ThermoMechanicalRecyclingProcess">Thermo-mechanical recycling process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ThermoMechanicalRecyclingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 9.2.5.1, Table 50, printed pages 137-138; table caption at line 3774; supporting discussion on printed page 139, lines 3782-3804.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-ada2601c17ccfddb"><h4><a href="#TwistLevel">Twist level</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TwistLevel</code></p><dl>
+<dt>Modelling note</dt><dd>Twist level may enhance yarn tenacity and pilling resistance, diminish yarn softness and elasticity, and increase spirality. Yarn strength increases with twist to a peak and may then decrease.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d336873045b7a159"><h4><a href="#TwistNumber">Twist number</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#TwistNumber</code></p><dl>
+<dt>Modelling note</dt><dd>The number of twists is treated as a process parameter closely related to twist level. Its effects are context-dependent and mediated by fibre characteristics.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-9f5eb01d41415d17"><h4><a href="#UseAndCareProcess">Use and care process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#UseAndCareProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e1e27628f6492e4f"><h4><a href="#UseWearProcess">Use or wear process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#UseWearProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#reconstructedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-149a5ced92c48473"><h4><a href="#WashingProcess">Washing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#WashingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Washing conditions may influence colour fastness and dimensional stability during use and care.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-25d84eb53c43684d"><h4><a href="#WashingTemperature">Washing temperature</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#WashingTemperature</code></p><dl>
+<dt>Modelling note</dt><dd>Expected SI quantity kind for a Celsius temperature value: quantities:TEMC; expected unit: units:degreeCelsius.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 9.2.2.2, printed page 125, lines 3296-3327; JRC Preparatory Study, Section 13.7.2, printed pages 394-395, lines 10227-10248.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-fa4ff7d55f589c3c"><h4><a href="#WeavePatternSpecification">Weave pattern specification</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#WeavePatternSpecification</code></p><dl>
+<dt>Modelling note</dt><dd>The JRC identifies weave pattern as one of the weaving parameters affecting fabric characteristics. The relation is represented as weak influence annotations rather than as deterministic OWL axioms.</dd>
+<dt>Modelling note</dt><dd>The process-side target remains distinct from the resulting characteristic represented in Textile Structure.</dd>
+<dt>Modelling note</dt><dd>Weave pattern is a fabric construction parameter that may affect visual appearance, permeability, drape and handle. The relation is represented as weak influence because the direction depends on the specific weave and yarns.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 493-495, lines 11902-11920; JRC Preparatory Study, relevant section, Table 182, printed page 302; caption line 9114.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-68b12d861a993220"><h4><a href="#WeavingProcess">Weaving process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#WeavingProcess</code></p><dl>
+<dt>Modelling note</dt><dd>Weaving is generally used for relatively more rigid and stronger fabrics, depending on yarns, weave pattern and product application.</dd>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-1e85f801d2040576"><h4><a href="#WetProcessingProcess">Wet processing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#WetProcessingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 9.2.1.1, printed page 110, lines 2889-2910; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#stronglyImpliedEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-88e4aabac81d21c6"><h4><a href="#YarnConditioning">Yarn conditioning</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#YarnConditioning</code></p><dl>
+<dt>Modelling note</dt><dd>Proper yarn conditioning can enhance flexibility, strength and evenness.</dd>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a69698bb7736134e"><h4><a href="#YarnManufacturingProcess">Yarn manufacturing process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#YarnManufacturingProcess</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Evidence status</dt><dd>https://w3id.org/eudpp/textile-connector#explicitEvidence</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-0e495c1b8ccc5166"><h4><a href="#airJetSpinning">Air-jet spinning</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#airJetSpinning</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-0e2060490b75b309"><h4><a href="#appliesTo">applies to</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#appliesTo</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process participation pattern; domain motivation from JRC Section 3.3.1, Table 8</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3df24c4df5daee98"><h4><a href="#concernsProduct">concerns product</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#concernsProduct</code></p><dl>
+<dt>Source locator</dt><dd>clearer replacement for the ambiguous local name concerns.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-cfb0f1f565bea530"><h4><a href="#executesProcessType">executes process type</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#executesProcessType</code></p><dl>
+<dt>Source locator</dt><dd>docs/decisions/TXT-DEC-007.md</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d7c1ebe3d26889ad"><h4><a href="#flatDripDrying">Flat drip drying</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#flatDripDrying</code></p><dl>
+<dt>Source locator</dt><dd>Issue 17; ISO 7000 registration 3101, registered 2011-10-16; ISO 3758:2023.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>References</dt><dd>https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3101</dd>
+<dt>References</dt><dd>https://www.iso.org/standard/74401.html</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d05556c24d96dbff"><h4><a href="#hasCareInstruction">has care instruction</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasCareInstruction</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 6.3.2, printed page 85, lines 2144-2173; JRC Preparatory Study, Section 13.7.2.8, printed page 404, lines 10440-10458.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedRelation</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-b6d60475620e1092"><h4><a href="#hasCareSymbol">has care symbol</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasCareSymbol</code></p><dl>
+<dt>Source locator</dt><dd>Issue 17, instruction-to-symbol modelling extension.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-807dcea440285515"><h4><a href="#hasCategoricalValue">has categorical value</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasCategoricalValue</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process value pattern: controlled categorical values are represented as SKOS concepts rather than free text</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c4d273638a133e6e"><h4><a href="#hasEndOfLifeInstruction">has end-of-life instruction</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasEndOfLifeInstruction</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 13.3.8, printed page 359, lines 9662-9688; JRC Preparatory Study, Section 6.3.3, printed page 86, lines 2183-2192; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546; JRC DPP Study, Section 7.3, printed page 49, end-of-life treatment information data point.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedRelation</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2026-05/Textiles_DPP_20260513.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-ef287a4f68cd359e"><h4><a href="#hasFabricManufacturingMethod">has fabric manufacturing method</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasFabricManufacturingMethod</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process parameter/method modelling pattern; domain motivation from JRC Table 8 and Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e2f18ead8c3c4949"><h4><a href="#hasProcessExecution">has process execution</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasProcessExecution</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process execution pattern; domain motivation from JRC Section 3.3.1, Table 8</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-36ec71590346d012"><h4><a href="#hasProcessMethod">has process method</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasProcessMethod</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process parameter/method modelling pattern; domain motivation from JRC Table 8 and Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d02ac4ecf277928e"><h4><a href="#hasProcessParameter">has process parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasProcessParameter</code></p><dl>
+<dt>Source locator</dt><dd>concrete value belongs to a parameter setting.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-ea7a6a416c10e6d8"><h4><a href="#hasProcessParameterSetting">has process parameter setting</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasProcessParameterSetting</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process parameter/method modelling pattern; domain motivation from JRC Table 8 and Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e6438d689170c0a1"><h4><a href="#hasQuantitativeValue">has quantitative value</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasQuantitativeValue</code></p><dl>
+<dt>Source locator</dt><dd>docs/decisions/TXT-DEC-003.md</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-a1c117e85e4e6936"><h4><a href="#hasSpinningMethod">has spinning method</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasSpinningMethod</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process parameter/method modelling pattern; domain motivation from JRC Table 8 and Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-206a292eda99b777"><h4><a href="#hasTextualValue">has textual value</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#hasTextualValue</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process value pattern, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-8a334ae0e4e4d62f"><h4><a href="#isRepresentedByProductEvent">is represented by product event</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#isRepresentedByProductEvent</code></p><dl>
+<dt>Modelling note</dt><dd>This bridge does not assert that a process execution is itself an event. It links the execution to an event resource that records or represents it.</dd>
+<dt>Source locator</dt><dd>CIRPASS Textile Ontology modelling specification, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-04fdd25b89dc197a"><h4><a href="#knittingMethod">Knitting</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#knittingMethod</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#directExtraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-355cadcf470ab594"><h4><a href="#nonwovenMethod">Nonwoven manufacturing</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#nonwovenMethod</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, Table 8, printed pages 27-29; table caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#directExtraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3dcc5260019b8748"><h4><a href="#normalWashMaximum70C">Normal wash at maximum 70 degrees Celsius</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#normalWashMaximum70C</code></p><dl>
+<dt>Source locator</dt><dd>Issue 17; ISO 7000 registration 3096, registered 2011-10-16; ISO 3758:2023.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>References</dt><dd>https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Agrs%3A7000%3A3096</dd>
+<dt>References</dt><dd>https://www.iso.org/standard/74401.html</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-3379bf65b2a8fc6f"><h4><a href="#parameterOfProcess">parameter of process</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#parameterOfProcess</code></p><dl>
+<dt>Source locator</dt><dd>Inverse of the corrected hasProcessParameter pattern</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-7b039df0e909a329"><h4><a href="#producesOutput">produces output</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#producesOutput</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-021d068233b357b9"><h4><a href="#representsProcessExecution">represents process execution</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#representsProcessExecution</code></p><dl>
+<dt>Modelling note</dt><dd>This bridge does not assert that a process execution is itself an event. It links the execution to an event resource that records or represents it.</dd>
+<dt>Source locator</dt><dd>CIRPASS Textile Ontology modelling specification, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-1bf24c6fc062f4a2"><h4><a href="#ringSpinning">Ring spinning</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#ringSpinning</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-5ea961980ec8187f"><h4><a href="#rotorOpenEndSpinning">Rotor open-end spinning</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#rotorOpenEndSpinning</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 13.10.2, printed pages 492-493, lines 11889-11901; JRC Preparatory Study, relevant section, Table 181, printed page 302; caption line 9113.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#adaptedDefinition</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-dcc022d140ac05da"><h4><a href="#settingForProcessParameter">setting for process parameter</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#settingForProcessParameter</code></p><dl>
+<dt>Source locator</dt><dd>Textile Process parameter/method modelling pattern; domain motivation from JRC Table 8 and Table 181</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-00f9564856cd485e"><h4><a href="#typicallyUsesChemicalFunction">typically uses chemical function</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#typicallyUsesChemicalFunction</code></p><dl>
+<dt>Source locator</dt><dd>CIRPASS Textile Ontology modelling specification, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-5b771208c17ba6bd"><h4><a href="#typicallyUsesChemicalUseCategory">typically uses chemical use category</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#typicallyUsesChemicalUseCategory</code></p><dl>
+<dt>Source locator</dt><dd>CIRPASS Textile Ontology modelling specification, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-d8e1f5fe41dbf690"><h4><a href="#usesChemicalFunction">uses chemical function</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#usesChemicalFunction</code></p><dl>
+<dt>Source locator</dt><dd>CIRPASS Textile Ontology modelling specification, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-e1e8863d9aaa048a"><h4><a href="#usesChemicalSubstance">uses chemical substance</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#usesChemicalSubstance</code></p><dl>
+<dt>Source locator</dt><dd>JRC Preparatory Study, Section 3.3.1, printed pages 27, 29, lines 536-547; JRC Preparatory Study, Section 3.3.1, Table 8, printed page 27; caption line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-92f7c7a22fe0ba20"><h4><a href="#usesChemicalUseCategory">uses chemical use category</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#usesChemicalUseCategory</code></p><dl>
+<dt>Source locator</dt><dd>CIRPASS Textile Ontology modelling specification, version 1.1.0.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#projectDecision</dd>
+<dt>Source</dt><dd>https://w3id.org/eudpp/textile-ontology</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-c3a0a749fe029584"><h4><a href="#usesInput">uses input</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#usesInput</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#modellingAbstraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
+<div id="resource-annotations-2a8811edfeca4f72"><h4><a href="#weavingMethod">Weaving</a></h4>
+<p><code>https://w3id.org/eudpp/textile-process#weavingMethod</code></p><dl>
+<dt>Source locator</dt><dd>JRC Section 3.3.1, Table 8, printed pages 27-29; table caption at line 546.</dd>
+<dt>Evidence classification</dt><dd>https://w3id.org/eudpp/textile-connector#directExtraction</dd>
+<dt>Source</dt><dd>https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf</dd>
+<dt>Defined by</dt><dd>https://w3id.org/eudpp/textile-process</dd>
+</dl></div>
 </div>
-<div class="entity" id="typicallyUsesChemicalUseCategory">
-<h3>typically uses chemical use category <sup class="type-ap" title="annotation property">ap</sup></h3>
-<p><strong>IRI:</strong> <code>https://w3id.org/eudpp/textile-process#typicallyUsesChemicalUseCategory</code></p>
-<div class="comment"><p>Weak annotation relation indicating that a textile process type typically uses a chemical from a use category represented in Textile Associated Materials.</p></div>
-<p><strong>Defined by:</strong> <code>https://w3id.org/eudpp/textile-process</code></p>
-<p><strong>Source:</strong> <code>https://w3id.org/eudpp/textile-ontology</code></p>
-<p class="backlink"><a href="#toc">Back to table of contents</a></p>
-</div>
-</div>
-<!-- END canonical annotation-property documentation -->
+<!-- END canonical resource provenance and modelling annotations -->
 <div id="legend">
 <h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 <div   class="entity">

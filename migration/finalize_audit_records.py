@@ -1,4 +1,5 @@
 """Record successful audit gates and the complete local change inventory."""
+from migration.public_records import output_path as working_path
 import collections
 import json
 import subprocess
@@ -9,7 +10,7 @@ from scripts import validate_public as v
 
 
 def write(path,value):
-    (m.ROOT/path).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8',newline='\n')
+    working_path(m.ROOT, path).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8',newline='\n')
 
 
 def inventory_since(commit):
@@ -27,7 +28,7 @@ def inventory_since(commit):
 
 
 def record():
-    pytest_path=m.ROOT/'migration/validation-pytest.xml'
+    pytest_path=working_path(m.ROOT, 'migration/validation-pytest.xml')
     tree=ET.parse(pytest_path);suites=list(tree.getroot().iter('testsuite'))
     counts={key:sum(int(s.attrib.get(key,0)) for s in suites) for key in ('tests','failures','errors','skipped')}
     assert counts=={'tests':164,'failures':0,'errors':0,'skipped':0},counts
@@ -36,7 +37,7 @@ def record():
     runtime={name:json.loads((m.ROOT/f'audit-{name}-result.json').read_text('utf8')) for name in ('partial','complete')}
     keys=('examples_conformant','shacl_scenarios','reasoning_scenarios','rdfs_negative_control')
     for result in runtime.values():assert [result[k] for k in keys]==[11,16,6,'passed']
-    report=json.loads((m.ROOT/'migration/validation-results.json').read_text('utf8'))
+    report=json.loads(working_path(m.ROOT, 'migration/validation-results.json').read_text('utf8'))
     report['pytest']=counts
     report['accepted_implementation']='5bac1a2cba2332b3e5ad7d45d305fbb786ee59f2'
     report['public_validation_modes']={name:{key:result[key] for key in keys} for name,result in runtime.items()}
@@ -49,14 +50,14 @@ def record():
        'historical_and_core_bytes':'unchanged','creators':'unchanged',
        'constraint_coverage':'targeted; not claimed to be complete',
        'temporary_directory_note':'Sandbox runs encountered four temporary-directory setup errors, including with a fresh workspace directory; the successful full run used approved normal Windows access.'}
-    inv=json.loads((m.ROOT/'migration/change-inventory.json').read_text('utf8'))
+    inv=json.loads(working_path(m.ROOT, 'migration/change-inventory.json').read_text('utf8'))
     inv['accepted_implementation']=report['accepted_implementation']
     for suffix,commit in [('accepted_baseline',inv['accepted_baseline']),('preparation',inv['preparation_commit']),('accepted_implementation',inv['accepted_implementation'])]:
         entries=inventory_since(commit)
         inv['entries_since_'+suffix]=entries
         inv['summary_since_'+suffix]=dict(sorted(collections.Counter(row['status'] for row in entries).items()))
     write('migration/change-inventory.json',inv)
-    path=m.ROOT/'migration/AUDIT_CORRECTIONS.md'
+    path=working_path(m.ROOT, 'migration/AUDIT_CORRECTIONS.md')
     text=path.read_text('utf8')
     marker='Machine-readable results are in [validation results](validation-results.json)'
     if 'The full suite passes **164 tests**' not in text:

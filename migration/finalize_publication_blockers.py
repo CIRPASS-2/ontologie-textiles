@@ -1,4 +1,5 @@
 """Record publication-blocker checks after full successful regression runs."""
+from migration.public_records import output_path as working_path
 import collections
 import hashlib
 import json
@@ -15,16 +16,16 @@ BASELINE='1866acd9f998976481dcfaba3b531c016822b87f'
 
 
 def write(name,value):
-    (ROOT/name).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8',newline='\n')
+    working_path(ROOT, name).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8',newline='\n')
 
 
 def record():
-    tree=ET.parse(ROOT/'migration/validation-pytest.xml')
+    tree=ET.parse(working_path(ROOT, 'migration/validation-pytest.xml'))
     suites=list(tree.getroot().iter('testsuite'))
     counts={key:sum(int(s.attrib.get(key,0)) for s in suites) for key in ('tests','failures','errors','skipped')}
     assert counts==dict(tests=180,failures=0,errors=0,skipped=0),counts
     for suite in suites:suite.attrib.pop('hostname',None)
-    (ROOT/'migration/validation-pytest.xml').write_bytes(ET.tostring(tree.getroot(),encoding='utf8',xml_declaration=True)+b'\n')
+    working_path(ROOT, 'migration/validation-pytest.xml').write_bytes(ET.tostring(tree.getroot(),encoding='utf8',xml_declaration=True)+b'\n')
     protected=('ontology','mireot','dependencies','migration/core-sources','migration/historical',
                'shacl','examples','traceability','widoco/sections','diagrams')
     names=subprocess.check_output(['git','ls-tree','-r','--name-only',BASELINE,'--',*protected],text=True,cwd=ROOT).splitlines()
@@ -52,8 +53,8 @@ def record():
             exports+=1
     changes=subprocess.check_output(['git','diff','--name-only',BASELINE,'--','docs/widoco'],text=True,cwd=ROOT).splitlines()
     assert sorted(changes)==['docs/widoco/connector/sections/crossref-en.html','docs/widoco/context/sections/crossref-en.html'],changes
-    before=json.loads((ROOT/'migration/widoco-links-before.json').read_text('utf8'))
-    after=json.loads((ROOT/'migration/widoco-links-after.json').read_text('utf8'))
+    before=json.loads(working_path(ROOT, 'migration/widoco-links-before.json').read_text('utf8'))
+    after=json.loads(working_path(ROOT, 'migration/widoco-links-after.json').read_text('utf8'))
     assert collections.Counter(row['url'] for row in before['errors'])==dict(sourceLocator=20,sourceType=20,typicallyQualifiesProcess=9)
     assert not after['errors']
     keys=('examples_conformant','shacl_scenarios','reasoning_scenarios','rdfs_negative_control')
@@ -69,11 +70,11 @@ def record():
                 broken_links_before=len(before['errors']),broken_links_after=0,
                 local_only=True,redirects_modified=False)
     write('migration/publication-blocker-results.json',result)
-    report=json.loads((ROOT/'migration/validation-results.json').read_text('utf8'))
+    report=json.loads(working_path(ROOT, 'migration/validation-results.json').read_text('utf8'))
     report['pytest']=counts;report['public_validation_modes']=modes
     report['publication_blockers']={key:value for key,value in result.items() if key!='protected_file_sha256'}
     write('migration/validation-results.json',report)
-    inv=json.loads((ROOT/'migration/change-inventory.json').read_text('utf8'))
+    inv=json.loads(working_path(ROOT, 'migration/change-inventory.json').read_text('utf8'))
     inv['publication_blocker_baseline']=BASELINE
     entries=inventory_since(BASELINE)
     inv['entries_since_publication_blocker_baseline']=entries

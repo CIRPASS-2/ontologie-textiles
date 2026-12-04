@@ -7,7 +7,7 @@
     "http://purl.org/dc/terms/bibliographicCitation": [
       {
         "@language": "en",
-        "@value": "EU DPP Textile Indicator Ontology. Version 2.0.0 candidate."
+        "@value": "EU DPP Textile Indicator Ontology. Version 2.1.0."
       }
     ],
     "http://purl.org/dc/terms/created": [
@@ -62,7 +62,7 @@
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-10-27"
+        "@value": "2026-12-04"
       }
     ],
     "http://purl.org/dc/terms/title": [
@@ -102,7 +102,10 @@
         "@id": "https://w3id.org/eudpp/textile-assessment"
       },
       {
-        "@id": "https://w3id.org/eudpp/textile-connector"
+        "@id": "https://w3id.org/eudpp/textile-common"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-core"
       },
       {
         "@id": "https://w3id.org/eudpp/textile-dpp-mireot"
@@ -113,17 +116,116 @@
     ],
     "http://www.w3.org/2002/07/owl#priorVersion": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator/1.1.2"
+        "@id": "https://w3id.org/eudpp/textile-indicator/2.0.0"
       }
     ],
     "http://www.w3.org/2002/07/owl#versionIRI": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator/2.0.0"
+        "@id": "https://w3id.org/eudpp/textile-indicator/2.1.0"
       }
     ],
     "http://www.w3.org/2002/07/owl#versionInfo": [
       {
-        "@value": "Version 2.0.0 candidate"
+        "@value": "Version 2.1.0"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#concernsFailureMode",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to a textile failure mode that it interprets or uses in its derivation."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "concerns failure mode"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-durability#FailureMode"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "JRC Preparatory Study, Section 9.2.1.5, printed page 121, lines 3177-3180."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceAfterNCycles",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Derived performance indicator reporting a performance state or level after a stated number and type of use, wash, abrasion, ageing or other cycles."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Performance after N cycles"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5231-5238."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
       }
     ]
   },
@@ -175,6 +277,58 @@
     ]
   },
   {
+    "@id": "https://w3id.org/eudpp/textile-indicator#calculationAssumption",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Textual statement of an assumption used in calculating, estimating or interpreting an indicator."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "calculation assumption"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "JRC Section 11.1.1, printed page 185, lines 5239-5243."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/eudpp/textile-indicator#informsEstimateOf",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
@@ -218,53 +372,6 @@
       {
         "@language": "en",
         "@value": "JRC Preparatory Study, Section 9.2.1.5, printed page 121, lines 3168-3181."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#ProductReplacementFrequency",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Replacement frequency is not a direct measure of intrinsic durability because disposal and replacement also depend on fit, perceived value, fashion and other contextual factors."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Product replacement frequency"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#UseRelatedIndicator"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Preparatory Study, Section 5.8, printed page 73, lines 1695-1710; JRC Preparatory Study, Section 6.4.1, printed pages 88-89, lines 2281-2294."
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceType": [
@@ -323,22 +430,19 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceAfterNCycles",
+    "@id": "https://w3id.org/eudpp/textile-indicator#RobustnessScore",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Derived performance indicator reporting a performance state or level after a stated number and type of use, wash, abrasion, ageing or other cycles."
+        "@value": "Score produced by a robustness scoring method from selected textile test and visual-inspection results; it is proxy information for physical durability and is not a service-lifetime value."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -349,7 +453,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Performance after N cycles"
+        "@value": "Robustness score"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
@@ -360,433 +464,17 @@
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
       {
         "@language": "en",
-        "@value": "JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5231-5238."
+        "@value": "JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5228-5246; JRC Preparatory Study, Section 11.1.1.1, printed pages 185-186, lines 5251-5286; JRC Preparatory Study, Section 11.1.1.1, Table 71, printed page 186; caption line 5284."
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceType": [
       {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceRetentionRate",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
+        "@id": "https://w3id.org/eudpp/textile-connector#adaptedDefinition"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
+    "https://w3id.org/eudpp/textile-connector#typicallyContributesTo": [
       {
-        "@language": "en",
-        "@value": "Calculated indicator expressing retained performance relative to an initial or reference performance value under stated calculation rules."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Performance retention rate"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5231-5243."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#DegradationRate",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Calculated indicator expressing change in a performance parameter or degradation phenomenon per stated unit of time, use, cycle or exposure."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Degradation rate"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Section 11.1.1, printed page 185, lines 5231-5243."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#isStructuredByMeasurementParameter",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Relates a series or trajectory indicator to the measurement parameter used as its organising axis."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "is structured by measurement parameter"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-assessment#MeasurementParameter"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "_:cbb56c7c9b0751963ca43928a539dec044fa3caa55bb3ec2d9c3943b52cc4ce3a3",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
-    ],
-    "http://www.w3.org/2002/07/owl#members": [
-      {
-        "@list": [
-          {
-            "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-          },
-          {
-            "@id": "https://w3id.org/eudpp/textile-assessment#AssessmentResult"
-          },
-          {
-            "@id": "https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter"
-          },
-          {
-            "@id": "https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon"
-          },
-          {
-            "@id": "https://w3id.org/eudpp/textile-durability#FailureMode"
-          },
-          {
-            "@id": "https://w3id.org/eudpp/textile-connector#QuantitativeValue"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#concernsFailureMode",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Relates an indicator to a textile failure mode that it interprets or uses in its derivation."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "concerns failure mode"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-durability#FailureMode"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Preparatory Study, Section 9.2.1.5, printed page 121, lines 3177-3180."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#DurabilityIndicator",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/relation": [
-      {
-        "@id": "https://w3id.org/eudpp#QualityIndicator"
-      }
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Indicator used to express or interpret durability-related evidence about a textile product."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Durability indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#hasQuantitativeValue",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Relates an indicator to the quantitative value that expresses its reported or calculated value."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "has quantitative value"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#QuantitativeValue"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#concernsDegradationPhenomenon",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Relates an indicator to an observed textile degradation phenomenon that it interprets."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "concerns degradation phenomenon"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#calculationDescription",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Textual description of the calculation, aggregation or interpretation procedure used for an indicator."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "calculation description"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://www.w3.org/2001/XMLSchema#string"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+        "@id": "https://w3id.org/eudpp/textile-durability#IntrinsicDurability"
       }
     ]
   },
@@ -825,99 +513,6 @@
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
         "@id": "https://w3id.org/eudpp/textile-assessment#PerformanceThreshold"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Durability indicator expressing a derived level, score, rate, retention or trajectory of a durability-related performance parameter."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Performance indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#DurabilityIndicator"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#hasReferencePeriod",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Relates an indicator to the structured temporal interval to which it applies."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "has reference period"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#ReferencePeriod"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -980,59 +575,7 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#calculationAssumption",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Textual statement of an assumption used in calculating, estimating or interpreting an indicator."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "calculation assumption"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://www.w3.org/2001/XMLSchema#string"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Section 11.1.1, printed page 185, lines 5239-5243."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#UseRelatedIndicator",
+    "@id": "https://w3id.org/eudpp/textile-indicator#LifetimeIndicator",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
@@ -1047,7 +590,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Indicator concerning actual or expected product use, use-cycle count or replacement behaviour."
+        "@value": "Durability indicator expressing, estimating or interpreting a product lifespan or duration of service."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1058,163 +601,18 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Use-related indicator"
+        "@value": "Lifetime indicator"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+        "@id": "https://w3id.org/eudpp/textile-indicator#DurabilityIndicator"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
       {
         "@language": "en",
-        "@value": "JRC Preparatory Study, Section 5.8, printed page 73, lines 1705-1710; JRC Preparatory Study, Section 6.4.1, printed pages 88-89, lines 2281-2294."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#RobustnessScore",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Score produced by a robustness scoring method from selected textile test and visual-inspection results; it is proxy information for physical durability and is not a service-lifetime value."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Robustness score"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5228-5246; JRC Preparatory Study, Section 11.1.1.1, printed pages 185-186, lines 5251-5286; JRC Preparatory Study, Section 11.1.1.1, Table 71, printed page 186; caption line 5284."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#adaptedDefinition"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#typicallyContributesTo": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-durability#IntrinsicDurability"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#EstimatedLifetime",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
-      },
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "An estimated lifetime is not a directly measured property and must identify its evidence, method and assumptions."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Estimated lifetime"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#LifetimeOfProduct"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "JRC Preparatory Study, Section 9.2.1.5, printed page 121, lines 3168-3181; JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5231-5243."
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceType": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/eudpp/textile-indicator#isQualifiedByParameterSetting",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/source": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-ontology"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Relates an indicator to the concrete measurement-parameter setting that qualifies its meaning, such as a number and type of cycles."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "is qualified by parameter setting"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-assessment#MeasurementParameterSetting"
-      }
-    ],
-    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
-      {
-        "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+        "@value": "JRC Section 5.8, printed page 73, lines 1695-1715; Section 9.2.1.5, printed page 121, lines 3168-3179."
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceType": [
@@ -1248,6 +646,55 @@
       {
         "@language": "en",
         "@value": "Indicator"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#supportsAssessmentOf",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to a durability concept whose assessment it supports without asserting equivalence."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "supports assessment of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-durability#Durability"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -1315,7 +762,84 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#concernsDurabilityAspect",
+    "@id": "https://w3id.org/eudpp/textile-indicator#ProductReplacementFrequency",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Replacement frequency is not a direct measure of intrinsic durability because disposal and replacement also depend on fit, perceived value, fashion and other contextual factors."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Product replacement frequency"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#UseRelatedIndicator"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "JRC Preparatory Study, Section 5.8, printed page 73, lines 1695-1710; JRC Preparatory Study, Section 6.4.1, printed pages 88-89, lines 2281-2294."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "_:cbb56c7c9b0751963ca43928a539dec044fa3caa55bb3ec2d9c3943b52cc4ce3a3",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+    ],
+    "http://www.w3.org/2002/07/owl#members": [
+      {
+        "@list": [
+          {
+            "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+          },
+          {
+            "@id": "https://w3id.org/eudpp/textile-assessment#AssessmentResult"
+          },
+          {
+            "@id": "https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter"
+          },
+          {
+            "@id": "https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon"
+          },
+          {
+            "@id": "https://w3id.org/eudpp/textile-durability#FailureMode"
+          },
+          {
+            "@id": "https://w3id.org/eudpp/textile-connector#QuantitativeValue"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#isIndicatorOf",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
@@ -1327,7 +851,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates an indicator to the durability concept whose interpretation it supports."
+        "@value": "Relates an indicator to the product that it describes or interprets."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
@@ -1343,12 +867,17 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "concerns durability aspect"
+        "@value": "is indicator of"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "https://w3id.org/eudpp/textile-durability#Durability"
+        "@id": "https://w3id.org/eudpp/textile-core#TextileProduct"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#concernsProduct"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -1364,7 +893,7 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#hasIndicator",
+    "@id": "https://w3id.org/eudpp/textile-indicator#concernsPerformanceParameter",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
@@ -1376,12 +905,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates a product to an indicator that describes or interprets it."
+        "@value": "Relates an indicator to the durability-related performance parameter that it interprets."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "https://w3id.org/eudpp#Product"
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1392,17 +921,159 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "has indicator"
+        "@value": "concerns performance parameter"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
+        "@id": "https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#concernsProduct",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to the product that it describes or interprets."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
         "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
       }
     ],
-    "http://www.w3.org/2002/07/owl#inverseOf": [
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator#isIndicatorOf"
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "concerns product"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-core#TextileProduct"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#isStructuredByMeasurementParameter",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates a series or trajectory indicator to the measurement parameter used as its organising axis."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "is structured by measurement parameter"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-assessment#MeasurementParameter"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#hasReferencePeriod",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to the structured temporal interval to which it applies."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has reference period"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#ReferencePeriod"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -1485,7 +1156,7 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#concernsPerformanceParameter",
+    "@id": "https://w3id.org/eudpp/textile-indicator#hasIndicator",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
@@ -1497,12 +1168,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates an indicator to the durability-related performance parameter that it interprets."
+        "@value": "Relates a product to an indicator that describes or interprets it."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+        "@id": "https://w3id.org/eudpp/textile-core#TextileProduct"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1513,12 +1184,17 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "concerns performance parameter"
+        "@value": "has indicator"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter"
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#inverseOf": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#isIndicatorOf"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -1588,7 +1264,7 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#LifetimeIndicator",
+    "@id": "https://w3id.org/eudpp/textile-indicator#EstimatedLifetime",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
@@ -1603,7 +1279,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Durability indicator expressing, estimating or interpreting a product lifespan or duration of service."
+        "@value": "An estimated lifetime is not a directly measured property and must identify its evidence, method and assumptions."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1614,18 +1290,18 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Lifetime indicator"
+        "@value": "Estimated lifetime"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator#DurabilityIndicator"
+        "@id": "https://w3id.org/eudpp/textile-indicator#LifetimeOfProduct"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
       {
         "@language": "en",
-        "@value": "JRC Section 5.8, printed page 73, lines 1695-1715; Section 9.2.1.5, printed page 121, lines 3168-3179."
+        "@value": "JRC Preparatory Study, Section 9.2.1.5, printed page 121, lines 3168-3181; JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5231-5243."
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceType": [
@@ -1684,9 +1360,56 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#isIndicatorOf",
+    "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceRetentionRate",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Calculated indicator expressing retained performance relative to an initial or reference performance value under stated calculation rules."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Performance retention rate"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "JRC Preparatory Study, Section 11.1.1, printed page 185, lines 5231-5243."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#calculationDescription",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#DatatypeProperty"
     ],
     "http://purl.org/dc/terms/source": [
       {
@@ -1696,7 +1419,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates an indicator to the product that it describes or interprets."
+        "@value": "Textual description of the calculation, aggregation or interpretation procedure used for an indicator."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
@@ -1712,17 +1435,304 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "is indicator of"
+        "@value": "calculation description"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "https://w3id.org/eudpp#Product"
+        "@id": "http://www.w3.org/2001/XMLSchema#string"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator#concernsProduct"
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#concernsDegradationPhenomenon",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to an observed textile degradation phenomenon that it interprets."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "concerns degradation phenomenon"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#hasQuantitativeValue",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to the quantitative value that expresses its reported or calculated value."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has quantitative value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#QuantitativeValue"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#concernsDurabilityAspect",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to the durability concept whose interpretation it supports."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "concerns durability aspect"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-durability#Durability"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#contributesToIndicator",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to a broader indicator to which it contributes."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "contributes to indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#UseRelatedIndicator",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Indicator concerning actual or expected product use, use-cycle count or replacement behaviour."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Use-related indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceLocator": [
+      {
+        "@language": "en",
+        "@value": "JRC Preparatory Study, Section 5.8, printed page 73, lines 1705-1710; JRC Preparatory Study, Section 6.4.1, printed pages 88-89, lines 2281-2294."
+      }
+    ],
+    "https://w3id.org/eudpp/textile-connector#sourceType": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-connector#modellingAbstraction"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/eudpp/textile-indicator#isQualifiedByParameterSetting",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-ontology"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Relates an indicator to the concrete measurement-parameter setting that qualifies its meaning, such as a number and type of cycles."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-indicator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "is qualified by parameter setting"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/eudpp/textile-assessment#MeasurementParameterSetting"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -1785,9 +1795,9 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#contributesToIndicator",
+    "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://purl.org/dc/terms/source": [
       {
@@ -1797,12 +1807,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates an indicator to a broader indicator to which it contributes."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+        "@value": "Durability indicator expressing a derived level, score, rate, retention or trajectory of a durability-related performance parameter."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1813,12 +1818,12 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "contributes to indicator"
+        "@value": "Performance indicator"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+        "@id": "https://w3id.org/eudpp/textile-indicator#DurabilityIndicator"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
@@ -1834,11 +1839,14 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#concernsProduct",
+    "@id": "https://w3id.org/eudpp/textile-indicator#DegradationRate",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf"
+      },
       {
         "@id": "https://w3id.org/eudpp/textile-ontology"
       }
@@ -1846,12 +1854,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates an indicator to the product that it describes or interprets."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+        "@value": "Calculated indicator expressing change in a performance parameter or degradation phenomenon per stated unit of time, use, cycle or exposure."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1862,18 +1865,18 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "concerns product"
+        "@value": "Degradation rate"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/eudpp#Product"
+        "@id": "https://w3id.org/eudpp/textile-indicator#PerformanceIndicator"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [
       {
         "@language": "en",
-        "@value": "CIRPASS Textile Ontology modelling specification, version 1.1.0."
+        "@value": "JRC Section 11.1.1, printed page 185, lines 5231-5243."
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceType": [
@@ -1883,9 +1886,14 @@
     ]
   },
   {
-    "@id": "https://w3id.org/eudpp/textile-indicator#supportsAssessmentOf",
+    "@id": "https://w3id.org/eudpp/textile-indicator#DurabilityIndicator",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://purl.org/dc/terms/relation": [
+      {
+        "@id": "https://w3id.org/eudpp#QualityIndicator"
+      }
     ],
     "http://purl.org/dc/terms/source": [
       {
@@ -1895,12 +1903,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Relates an indicator to a durability concept whose assessment it supports without asserting equivalence."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
+        "@value": "Indicator used to express or interpret durability-related evidence about a textile product."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -1911,12 +1914,12 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "supports assessment of"
+        "@value": "Durability indicator"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/eudpp/textile-durability#Durability"
+        "@id": "https://w3id.org/eudpp/textile-indicator#Indicator"
       }
     ],
     "https://w3id.org/eudpp/textile-connector#sourceLocator": [

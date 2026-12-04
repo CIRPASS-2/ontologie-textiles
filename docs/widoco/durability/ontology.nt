@@ -101,12 +101,12 @@
 <https://w3id.org/eudpp/textile-durability#Discolouration> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#adaptedDefinition> .
 <https://w3id.org/eudpp/textile-durability#Durability> <http://purl.org/dc/terms/source> <https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2025-12/Textile-Prep-Study_3rd-Milestone_20251212.pdf> .
 <https://w3id.org/eudpp/textile-durability#Durability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/eudpp/textile-durability#Durability> <http://www.w3.org/2000/01/rdf-schema#comment> "Ability of a product to maintain over time its function and performance under specified conditions of use, maintenance and repair."@en .
+<https://w3id.org/eudpp/textile-durability#Durability> <http://www.w3.org/2000/01/rdf-schema#comment> "Ability of a textile product to maintain over time its function and performance under specified conditions of use, maintenance and repair, with regard to the material, construction and appearance characteristics relevant to its intended use."@en .
 <https://w3id.org/eudpp/textile-durability#Durability> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#Durability> <http://www.w3.org/2000/01/rdf-schema#label> "Durability"@en .
 <https://w3id.org/eudpp/textile-durability#Durability> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/eudpp#Durability> .
 <https://w3id.org/eudpp/textile-durability#Durability> <https://w3id.org/eudpp/textile-connector#evidenceStatus> <https://w3id.org/eudpp/textile-connector#explicitEvidence> .
-<https://w3id.org/eudpp/textile-durability#Durability> <https://w3id.org/eudpp/textile-connector#modellingNote> "Through the alignment txtdur:Durability rdfs:subClassOf dpp:Durability, this class inherits dpp:QualityIndicator and dpp:QuantitativeProperty. This is an inherited EU DPP Core commitment: it does not make a durability instance a numeric value. Numerical observations and results remain represented through Textile Assessment and txtcon:QuantitativeValue."@en .
+<https://w3id.org/eudpp/textile-durability#Durability> <https://w3id.org/eudpp/textile-connector#modellingNote> "Through the alignment txtdur:Durability rdfs:subClassOf dpp:Durability, this class inherits dpp:QualityIndicator and dpp:QuantitativeProperty. This is an inherited EU DPP Core commitment: it does not make a durability instance a numeric value. Numerical observations and results remain represented through Textile Assessment and txtcon:QuantitativeValue. This is a project-specific textile-context refinement informed by the JRC Textile Preparatory Study, not a verbatim JRC or regulatory definition. Appearance means retention of observable product characteristics, not aesthetic preference or emotional attachment. Relevant characteristics depend on the textile product and its intended use; examples include strength, abrasion resistance, pilling behaviour, colour fastness, dimensional stability and seam performance. These characteristics and their assessment results provide evidence for interpreting durability; an individual test result or robustness score does not automatically establish overall durability or service lifetime. IntrinsicDurability represents the physical and measurable dimension of textile durability. Durability remains distinct from observed performance parameters, failure modes and assessment results. Supporting context: JRC Section 9.2.1.1, printed page 110, lines 2890-2911; Section 9.2.1.3, printed pages 112-115, lines 2968-3055; Section 13.10.1.1, printed pages 468-469, lines 11065-11094. The detailed JRC discussion concerns apparel; applying this general interpretation to other textile products is a project modelling generalization."@en .
 <https://w3id.org/eudpp/textile-durability#Durability> <https://w3id.org/eudpp/textile-connector#sourceLocator> "JRC Annex 13.10.1, printed page 468, lines 11065-11067."@en .
 <https://w3id.org/eudpp/textile-durability#Durability> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#adaptedDefinition> .
 <https://w3id.org/eudpp/textile-durability#ElasticityLoss> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
@@ -265,6 +265,7 @@
 <https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#comment> "Observable phenomenon indicating physical deterioration of a textile material or product. It is distinct from the performance characteristic used to assess resistance to that deterioration."@en .
 <https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#label> "Observed degradation phenomenon"@en .
+<https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter> .
 <https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> <https://w3id.org/eudpp/textile-connector#sourceLocator> "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en .
 <https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#modellingAbstraction> .
 <https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
@@ -368,12 +369,12 @@
 <https://w3id.org/eudpp/textile-durability#SurfaceDegradationPhenomenon> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#modellingAbstraction> .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://www.w3.org/2000/01/rdf-schema#comment> "Category of failure modes primarily affecting the textile surface. Borderline surface phenomena that are also assessed as performance parameters should remain under ObservedDegradationPhenomenon to preserve the module disjointness pattern."@en .
+<https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://www.w3.org/2000/01/rdf-schema#comment> "Category of failure modes primarily affecting the textile surface. Surface degradation phenomena used as inspection targets remain under ObservedDegradationPhenomenon and are not thereby observed performance parameters."@en .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://www.w3.org/2000/01/rdf-schema#label> "Surface failure mode"@en .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/eudpp/textile-durability#FailureMode> .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <https://w3id.org/eudpp/textile-connector#evidenceStatus> <https://w3id.org/eudpp/textile-connector#reconstructedEvidence> .
-<https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <https://w3id.org/eudpp/textile-connector#modellingNote> "This class is available for strict failure modes. Pilling and fuzzing/matting are intentionally kept as observed degradation phenomena when they are used as inspection parameters."@en .
+<https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <https://w3id.org/eudpp/textile-connector#modellingNote> "This class is available for strict failure modes. Pilling and fuzzing/matting remain observed degradation phenomena when inspected or assessed; assessment-target use does not change their classification."@en .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <https://w3id.org/eudpp/textile-connector#sourceLocator> "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en .
 <https://w3id.org/eudpp/textile-durability#SurfaceFailureMode> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#modellingAbstraction> .
 <https://w3id.org/eudpp/textile-durability#SurfacePerformanceParameter> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
@@ -460,7 +461,7 @@
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a textile product to a durability aspect relevant to its assessment or declaration."@en .
-<https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp#Product> .
+<https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp/textile-core#TextileProduct> .
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/2000/01/rdf-schema#label> "has durability aspect"@en .
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/eudpp/textile-durability#Durability> .
@@ -468,8 +469,8 @@
 <https://w3id.org/eudpp/textile-durability#hasDurabilityAspect> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#modellingAbstraction> .
 <https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a textile product or product observation to external damage occurring during use."@en .
-<https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp#Product> .
+<https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a textile product to an external damage characteristic occurring during use. A concrete observation, assessment execution and assessment result are represented separately in the textile context and assessment modules."@en .
+<https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp/textile-core#TextileProduct> .
 <https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#label> "has external damage"@en .
 <https://w3id.org/eudpp/textile-durability#hasExternalDamage> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/eudpp/textile-durability#ExternalDamage> .
@@ -487,7 +488,7 @@
 <https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a textile product to a failure mode observed, expected or considered relevant for that product."@en .
-<https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp#Product> .
+<https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp/textile-core#TextileProduct> .
 <https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/2000/01/rdf-schema#label> "has failure mode"@en .
 <https://w3id.org/eudpp/textile-durability#hasFailureMode> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/eudpp/textile-durability#FailureMode> .
@@ -496,7 +497,7 @@
 <https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a product to a degradation phenomenon observed or considered relevant for that product. A concrete observation, test and result should be represented in the textile assessment module."@en .
-<https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp#Product> .
+<https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp/textile-core#TextileProduct> .
 <https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#label> "has observed degradation phenomenon"@en .
 <https://w3id.org/eudpp/textile-durability#hasObservedDegradationPhenomenon> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/eudpp/textile-durability#ObservedDegradationPhenomenon> .
@@ -505,7 +506,7 @@
 <https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a textile product to an observed performance parameter relevant to its durability assessment."@en .
-<https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp#Product> .
+<https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/eudpp/textile-core#TextileProduct> .
 <https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/eudpp/textile-durability> .
 <https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/2000/01/rdf-schema#label> "has observed performance parameter"@en .
 <https://w3id.org/eudpp/textile-durability#hasObservedPerformanceParameter> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter> .
@@ -550,7 +551,7 @@
 <https://w3id.org/eudpp/textile-durability#typicalProgressionTo> <http://www.w3.org/2000/01/rdf-schema#label> "typical progression to"@en .
 <https://w3id.org/eudpp/textile-durability#typicalProgressionTo> <https://w3id.org/eudpp/textile-connector#sourceLocator> "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en .
 <https://w3id.org/eudpp/textile-durability#typicalProgressionTo> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#modellingAbstraction> .
-<https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/bibliographicCitation> "EU DPP Textile Durability Ontology. Version 2.0.0 candidate."@en .
+<https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/bibliographicCitation> "EU DPP Textile Durability Ontology. Version 2.1.0."@en .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/created> "2026-03-06"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/creator> "Andreas Schneider"@en .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/creator> "BOUGACHA Racem"@en .
@@ -561,7 +562,7 @@
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/description> "Ontology module for textile durability constructs, durability-related performance characteristics, degradation phenomena, external damage and failure modes. Test methods, observations, measurement results, thresholds and values remain in the textile assessment module."@en .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/issued> "2026-03-06"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
-<https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/modified> "2026-10-27"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/modified> "2026-12-04"^^<http://www.w3.org/2001/XMLSchema#date> .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/source> <https://w3id.org/eudpp/textile-ontology> .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/dc/terms/title> "EU DPP Textile Durability Ontology"@en .
 <https://w3id.org/eudpp/textile-durability> <http://purl.org/vocab/vann/preferredNamespacePrefix> "txtdur" .
@@ -569,17 +570,18 @@
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment methods, measurement results, thresholds and quantitative values are intentionally outside this module and should be represented in the textile assessment module."@en .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "If durability parameter names or failure-mode names are needed as controlled data values in application profiles, a separate SKOS codelist can be derived from this OWL hierarchy without replacing the OWL classes."@en .
-<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "ObservedDegradationPhenomenon is not declared disjoint with ObservedPerformanceParameter, because degradation phenomena such as pilling can also be handled as observed performance parameters in inspection contexts."@en .
+<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "ObservedDegradationPhenomenon is disjoint with ObservedPerformanceParameter. A degradation phenomenon may be an inspection or assessment target without being a performance characteristic. Represent the phenomenon and the characteristic used to assess resistance to it as separate individuals, even when they concern the same textile product."@en .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "The alignment to dpp:Durability entails that textile durability is also a dpp:QualityIndicator and dpp:QuantitativeProperty. This inherited classification denotes a measurable quality characteristic and remains distinct from txtcon:QuantitativeValue."@en .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "The module covers tactile, functional, structural, visual and surface degradation concepts such as RoughOrStiffFabric, LossOfComfort, ElasticityLoss, FuzzingOrMatting, ColourDepthEvenness and FabricSmoothness."@en .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "The module keeps Durability and IntrinsicDurability as explicit OWL classes and represents observed performance parameters and failure modes as OWL classes rather than SKOS concepts."@en .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#comment> "This module represents durability constructs, observed performance parameter types and failure mode types as OWL classes. It intentionally does not introduce SKOS codelists for these concepts in the core ontology."@en .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2000/01/rdf-schema#label> "EU DPP Textile Durability Ontology"@en .
-<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/eudpp/textile-connector> .
+<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/eudpp/textile-common> .
+<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/eudpp/textile-core> .
 <https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/eudpp/textile-dpp-mireot> .
-<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/eudpp/textile-durability/1.1.2> .
-<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/eudpp/textile-durability/2.0.0> .
-<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#versionInfo> "Version 2.0.0 candidate" .
+<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#priorVersion> <https://w3id.org/eudpp/textile-durability/2.0.0> .
+<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/eudpp/textile-durability/2.1.0> .
+<https://w3id.org/eudpp/textile-durability> <http://www.w3.org/2002/07/owl#versionInfo> "Version 2.1.0" .
 <https://w3id.org/eudpp/textile-durability> <https://w3id.org/eudpp/textile-connector#sourceLocator> "CIRPASS Textile Ontology modelling specification, version 1.1.0."@en .
 <https://w3id.org/eudpp/textile-durability> <https://w3id.org/eudpp/textile-connector#sourceType> <https://w3id.org/eudpp/textile-connector#projectDecision> .
 _:cb0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/eudpp/textile-durability#ObservedPerformanceParameter> .
