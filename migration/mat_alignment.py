@@ -146,9 +146,12 @@ def cumulative_protected_hashes(original_names, packaged, areas):
             if name==EXAMPLE:data=expected_example(data)
             from migration.issue29_fabric_mass import expected_bytes
             data=expected_bytes(data,name)
-            if name=='catalog-v001.xml' and (ROOT/'VERSION').read_text('utf8').strip()=='2.1.0':
-                from scripts.release_metadata import expected_catalogue
-                data=expected_catalogue(data)
+            if (ROOT/'VERSION').read_text('utf8').strip()=='2.1.0':
+                from scripts.release_metadata import DPP_PATH, expected_catalogue, expected_dpp_bytes
+                if name=='catalog-v001.xml':
+                    data=expected_catalogue(data)
+                elif name==DPP_PATH:
+                    data=expected_dpp_bytes(data)
             assert (ROOT/name).read_bytes()==data, name
     import re
     guide=(ROOT/'examples/README.md').read_text('utf8')

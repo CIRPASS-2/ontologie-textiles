@@ -65,6 +65,51 @@ def test_all_runtime_version_iris_have_unique_catalogue_targets():
             assert ontology not in identities and version not in versions
             identities[ontology]=path;versions[version]=path
             if path.name!='si-textile-mireot.ttl':
-                assert str(version)==str(ontology)+('/2.1.0' if area=='ontology' else '/2.0.0')
+                current=area=='ontology' or path.name=='dpp-textile-mireot.ttl'
+                assert str(version)==str(ontology)+('/2.1.0' if current else '/2.0.0')
                 assert catalog[str(version)]==path.relative_to(ROOT).as_posix()
     assert len(identities)==len(versions)==20
+
+
+def test_dpp_mireot_identity_is_distinct_from_the_historical_2_0_0_extract():
+    import subprocess
+    from rdflib.compare import graph_diff, to_isomorphic
+    from scripts import release_metadata as release
+    from migration.integration_contract import BASELINE
+    ontology=URIRef(release.DPP_IRI)
+    current_raw=(ROOT/release.DPP_PATH).read_bytes()
+    historical_raw=subprocess.check_output(['git','show',BASELINE+':'+release.DPP_PATH],cwd=ROOT)
+    current=Graph().parse(data=current_raw.decode('utf8'),format='turtle')
+    historical=Graph().parse(data=historical_raw.decode('utf8'),format='turtle')
+    assert len(current)==103 and len(historical)==96
+    assert set(historical.objects(ontology,OWL.versionIRI))=={URIRef(release.DPP_IRI+'/2.0.0')}
+    assert set(current.objects(ontology,OWL.versionIRI))=={URIRef(release.DPP_IRI+'/2.1.0')}
+    assert set(current.objects(ontology,OWL.versionInfo))=={Literal('Version 2.1.0')}
+    assert set(current.objects(ontology,DCTERMS.modified))=={Literal(release.DPP_DATE,datatype=XSD.date)}
+    _,added,removed=graph_diff(to_isomorphic(current),to_isomorphic(historical))
+    header={DCTERMS.modified,OWL.versionIRI,OWL.versionInfo}
+    assert {p for s,p,_ in removed}==header and all(s==ontology for s,_,_ in removed) and len(removed)==3
+    commodity=URIRef('https://w3id.org/eudpp#commodityCode')
+    assert {t for t in added if t[0]!=ontology}=={t for t in current if t[0]==commodity}
+    assert len(added)==3+7 and {p for s,p,_ in added if s==ontology}==header
+    assert set(current.objects(ontology,OWL.imports))==set(historical.objects(ontology,OWL.imports))
+    catalog={entry.attrib['name']:entry.attrib['uri'] for entry in ET.parse(ROOT/'catalog-v001.xml').getroot()}
+    assert catalog[release.DPP_IRI]==catalog[release.DPP_IRI+'/2.1.0']==release.DPP_PATH
+    assert release.DPP_IRI+'/2.0.0' not in catalog
+
+
+def test_dpp_identity_transition_rejects_unapproved_headers():
+    from scripts import release_metadata as release
+    current=(ROOT/release.DPP_PATH).read_bytes()
+    with pytest.raises(ValueError,match='DPP MIREOT header precondition'):
+        release.expected_dpp_bytes(current)
+    original=release.baseline_bytes(release.DPP_PATH)
+    changed=original.replace(b'owl:versionInfo "Version 2.0.0 candidate"',b'owl:versionInfo "Version 2.0.1"')
+    with pytest.raises(ValueError,match='DPP MIREOT header precondition'):
+        release.expected_dpp_bytes(changed)
+    graph=Graph().parse(data=original.decode('utf8'),format='turtle')
+    graph.add((URIRef(release.DPP_IRI),OWL.versionIRI,URIRef(release.DPP_IRI+'/2.2.0')))
+    with pytest.raises(ValueError,match='DPP MIREOT header precondition'):
+        release.expected_dpp_graph(graph)
+    with pytest.raises(ValueError,match='DPP catalogue route precondition'):
+        release.expected_dpp_catalogue((ROOT/'catalog-v001.xml').read_bytes())

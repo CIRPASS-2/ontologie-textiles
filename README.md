@@ -47,8 +47,10 @@ network entry point declare version IRIs ending in `/2.1.0`; persistent ontology
 IRIs, term namespaces and imports remain unchanged. The retained modules cite
 2.0.0 as their previous published version. Common is first published under its
 own identity and retains its explicit replacement link to Connector 2.0.0.
-Connector remains a separate compatibility resource. Six CORE subsets retain
-2.0.0 identities and SI retains 1.1.2; the runtime closure still has 20 graphs.
+Connector remains a separate compatibility resource. The DPP CORE subset declares
+`textile-dpp-mireot/2.1.0`, distinct from the 96-triple 2.0.0 extract; the five
+other rebuilt CORE subsets retain 2.0.0 identities and SI retains 1.1.2; the
+runtime closure still has 20 graphs.
 The [complete reference](docs/widoco/complete/index-en.html) documents all twelve
 modules of the canonical network. Its RDF downloads are the canonical network
 entry point with twelve imports; the merged rendering input is temporary and
