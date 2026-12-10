@@ -370,6 +370,8 @@ def validate():
             source_triples = set(source.triples((prop, None, None)))
             p1.require(len(source_triples) == 7 and not list(old.triples((prop, None, None))), 'Issue 15 MIREOT precondition')
             for triple in source_triples: old.add(triple)
+            if releasing:
+                old = release.expected_dpp_graph(old)
             actual = p1.parse_turtle((ROOT/name).read_text(encoding='utf8'), name)
             p1.require(isomorphic(actual, old), 'Protected DPP MIREOT graph changed beyond issue 15')
         else:

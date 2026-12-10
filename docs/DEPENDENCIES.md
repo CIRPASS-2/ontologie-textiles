@@ -15,8 +15,10 @@ a reference snapshot; it is not part of the active closure or an extracted subse
 | MAT | `mat.owl` | `https://w3id.org/eudpp/MAT` | 11 |
 
 SI retains its approved 59-triple subset and 1.1.2 identity. See
-[SI provenance](../dependencies/SI_REFERENCE_POINT.md). Six rebuilt subsets
-have 2.0.0 candidate identities, distinct from upstream version numbers.
+[SI provenance](../dependencies/SI_REFERENCE_POINT.md). The DPP subset declares
+local extraction version 2.1.0 because it adds the issue #15 declaration to the
+96-triple 2.0.0 extract; the five other rebuilt subsets have 2.0.0 candidate
+identities. These local versions are distinct from upstream version numbers.
 Exact subject selections are in [extraction scopes](../migration/extraction-scopes.json).
 Tests compare their complete copied subgraphs, including anonymous axioms,
 against the supplied sources. New Textile definitions are outside MIREOT.
@@ -27,7 +29,8 @@ An upstream module version, a local source snapshot and a local extraction
 version identify different things. The source files above are the accepted local
 snapshots; their byte identities are recorded in
 [SHA256SUMS](../dependencies/current-core/SHA256SUMS). The local rebuilt MIREOT
-version is 2.0.0 and is not an upstream CORE version. No upstream Git commit is
+versions (DPP 2.1.0, the other five 2.0.0) are not upstream CORE versions; for
+example, the DPP subset is extracted from P_DPP 2.2.0. No upstream Git commit is
 asserted here: the accepted evidence identifies supplied snapshot bytes and
 embedded module metadata.
 

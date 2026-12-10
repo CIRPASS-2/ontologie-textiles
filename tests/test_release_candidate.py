@@ -44,6 +44,7 @@ def test_exact_release_headers_preserve_every_other_triple_and_source_byte():
         for s, p, o in {t for t in current if t[0]==ontology} ^ {t for t in restored if t[0]==ontology}:
             assert s == ontology and p in allowed, (path, s, p, o)
         assert set(current.objects(ontology, OWL.imports)) == set(restored.objects(ontology, OWL.imports))
+    assert (ROOT/release.DPP_PATH).read_bytes() == release.expected_dpp_bytes(release.baseline_bytes(release.DPP_PATH))
     assert (ROOT/'catalog-v001.xml').read_bytes() == release.expected_catalogue(release.baseline_bytes('catalog-v001.xml'))
 
 
@@ -66,7 +67,7 @@ def test_historical_scientific_example_shape_and_cleanup_inputs_are_preserved():
             if member.isfile():
                 expected.add(member.name)
                 original = archive.extractfile(member).read()
-                if member.name == 'examples/README.md':
+                if member.name in ('examples/README.md', release.DPP_PATH):
                     original = release.preserved_bytes(original, member.name)
                 assert (ROOT/member.name).read_bytes() == original, member.name
     current = {p.relative_to(ROOT).as_posix() for area in areas
@@ -133,6 +134,35 @@ def test_release_presentation_and_independent_profile_identity():
 
 
 ADJUSTMENT_BASELINE = 'ca18f7b19681ad3dd7105f30d8467b00a1607f32'
+# Exact approved edits to protected contracts for the DPP MIREOT 2.1.0 identity.
+DPP_IDENTITY_CONTRACT_EDITS = {
+    'migration/mat_alignment.py': ((
+        b"            if name=='catalog-v001.xml' and (ROOT/'VERSION').read_text('utf8').strip()=='2.1.0':\n"
+        b"                from scripts.release_metadata import expected_catalogue\n"
+        b"                data=expected_catalogue(data)\n",
+        b"            if (ROOT/'VERSION').read_text('utf8').strip()=='2.1.0':\n"
+        b"                from scripts.release_metadata import DPP_PATH, expected_catalogue, expected_dpp_bytes\n"
+        b"                if name=='catalog-v001.xml':\n"
+        b"                    data=expected_catalogue(data)\n"
+        b"                elif name==DPP_PATH:\n"
+        b"                    data=expected_dpp_bytes(data)\n"),),
+    'migration/phase4_contract.py': ((
+        b"            for triple in source_triples: old.add(triple)\n",
+        b"            for triple in source_triples: old.add(triple)\n"
+        b"            if releasing:\n"
+        b"                old = release.expected_dpp_graph(old)\n"),),
+    'migration/refresh_publication.py': ((
+        b"The local rebuilt MIREOT\\nversion is 2.0.0 and is not an upstream CORE version. No upstream",
+        b"The local rebuilt MIREOT\\nversions (DPP 2.1.0, the other five 2.0.0) are not upstream CORE versions; for\\n"
+        b"example, the DPP subset is extracted from P_DPP 2.2.0. No upstream"),),
+}
+
+
+def approved_dpp_contract_bytes(raw, path):
+    for old, new in DPP_IDENTITY_CONTRACT_EDITS.get(path, ()):
+        assert raw.count(old) == 1, path
+        raw = raw.replace(old, new)
+    return raw
 
 
 def test_adjustment_preserves_all_canonical_protected_and_individual_documentation_bytes():
@@ -147,8 +177,11 @@ def test_adjustment_preserves_all_canonical_protected_and_individual_documentati
             if member.name.startswith(('docs/widoco/complete/', 'widoco/sections/complete/')) or member.name == 'docs/widoco/index.html': continue
             expected.add(member.name)
             original = archive.extractfile(member).read()
-            if member.name == 'examples/README.md':
+            if member.name in ('examples/README.md', release.DPP_PATH):
                 original = release.preserved_bytes(original, member.name)
+            if member.name == 'catalog-v001.xml':
+                original = release.expected_dpp_catalogue(original)
+            original = approved_dpp_contract_bytes(original, member.name)
             assert (ROOT/member.name).read_bytes() == original, member.name
     assert expected
     # The complete cross-reference body and all diagram nodes/edges are reused.

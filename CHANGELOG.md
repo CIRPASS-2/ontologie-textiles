@@ -16,6 +16,15 @@ excluded from RDF distribution. Internal working records remain archived
 outside the current package; stable TXT-DEC pointers and scientific provenance
 are preserved. Publication and tagging remain pending.
 
+DPP MIREOT identity correction (2026-12-10): the current DPP bounded extract,
+which adds the approved issue #15 `dpp:commodityCode` declaration (103 triples),
+now declares `https://w3id.org/eudpp/textile-dpp-mireot/2.1.0` instead of reusing
+the `/2.0.0` version IRI of the different 96-triple Textile 2.0.0 extract. The
+active catalogue maps the stable IRI and `/2.1.0` to the current extract and no
+longer maps `/2.0.0`. The historical 2.0.0 graph, catalogues and checksums are
+unchanged. Term IRIs, logical axioms, imports and the upstream P_DPP 2.2.0
+reference are unchanged; no CORE dependency was re-extracted.
+
 Compatibility implications of the semantic corrections:
 
 - Issue #26 specialises textile-specific property domains/ranges, including

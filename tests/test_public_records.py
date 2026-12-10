@@ -37,7 +37,7 @@ def test_protected_resources_and_retained_decision_files_are_byte_unchanged():
             if member.isfile():
                 names.add(member.name)
                 original = archive.extractfile(member).read()
-                if member.name == 'examples/README.md':
+                if member.name in ('examples/README.md', 'mireot/dpp-textile-mireot.ttl'):
                     from scripts.release_metadata import preserved_bytes
                     original = preserved_bytes(original, member.name)
                 if member.name == 'shacl/README.md':
